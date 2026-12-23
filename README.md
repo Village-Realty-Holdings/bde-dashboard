@@ -44,6 +44,55 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Sign-in with Awayday ID
+
+People sign in with the app's own Microsoft Entra registration, and Atlas decides who gets in. The app stores no users, roles or passwords. This follows the official [Awayday ID setup](https://github.com/Village-Realty-Holdings/awayday-react-ui/blob/main/packages/awayday-id/SETUP.md) for `@village-realty-holdings/awayday-id`, pinned to `0.0.31`.
+
+| File | Purpose |
+| --- | --- |
+| `src/lib/access.ts` | The catalog. App slug `bde-dashboard` with one permission, `app:access`. Roles: `member` (`app:access`) and `admin`, the access admin (`app:access` plus `access:view`, `access:assignments:manage`, `access:roles:manage`). |
+| `src/lib/awayday-id.ts` | `createAwaydayIdApp({ access, requiredPermission: "app:access" })` |
+| `src/proxy.ts` | The gate in front of every page and API route. Signed-out pages redirect to `/sign-in`, signed-out `/api/*` calls get 401, and missing `app:access` gets 403. `/sign-in`, `/auth/start`, `/auth/callback` and sign-out stay reachable signed out; `_next/static`, `_next/image` and `favicon.ico` are excluded by the matcher. |
+| `src/app/auth/start`, `src/app/auth/callback`, `src/app/api/awayday/id/sign-out` | One-line route re-exports |
+| `src/app/sign-in/page.tsx` | The sign-in page, with a link to `/auth/start` |
+| `.npmrc` | Atlas registry lines. The token is read from the environment, never written. |
+
+### Install
+
+The package comes from the private Atlas registry. `AWAYDAY_PACKAGES_TOKEN` is only for install and build: in Cloudflare Workers Builds it is a **build** variable, never a runtime secret.
+
+```bash
+export AWAYDAY_PACKAGES_TOKEN=<packages-token>
+npm install @village-realty-holdings/awayday-id@0.0.31
+```
+
+### Configuration
+
+Copy `.env.example` to `.env.local` for `next dev`, or to `.dev.vars` for `npm run preview` (workerd). Both are git-ignored. Never commit real values.
+
+| Variable | Kind | Value |
+| --- | --- | --- |
+| `ATLAS_API_KEY` | runtime secret | Atlas API key for the environment (dev keys start `atk_dev_`) |
+| `AWAYDAY_ID_SESSION_SECRET` | runtime secret | `openssl rand -hex 32`, a different one per environment. Required in staging and production. Never derive it from the API key. |
+| `AWAYDAY_ID_ENVIRONMENT` | runtime | `next dev` is always `dev`. Set `dev` for local `npm run preview` and `staging` on staging; leave it unset in production. |
+| `APP_ORIGIN` | runtime | `https://…` public origin, no path. Required outside `dev`. |
+| `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID` | runtime | From the single-tenant Entra app registration |
+| `ENTRA_CLIENT_SECRET` | runtime secret | Entra client secret |
+
+In Entra, add a **Web** redirect URI per environment: `<app-origin>/auth/callback`, plus `http://localhost:3000/auth/callback` for `next dev` (and `http://localhost:8787/auth/callback` to sign in under `npm run preview`). Request only `openid profile email`.
+
+### First dev sign-in
+
+1. An Atlas admin registers the `dev` environment under the app's **Settings → Access**, creates its dev API key, and chooses the first access admin.
+2. Fill in `.env.local`, run `npm run dev`, and open `http://localhost:3000`. You are redirected to `/sign-in`.
+3. Sign in with Microsoft. The first sign-in pushes the catalog to Atlas (`npm run awayday-id:push:dev` pushes it ahead of time). The chosen first admin gets the `admin` role.
+4. Add other people by email on the environment's access page in Atlas. Someone without a role is refused and shown their Awayday ID.
+
+### Checks
+
+- Without credentials: `npm run lint`, `npx tsc --noEmit`, and `npx opennextjs-cloudflare build`, then `npm run preview`. Signed out, `/` should redirect to `/sign-in`, `/api/*` should answer 401, and `/sign-in` and static assets should load.
+- With live Entra and Atlas (dev): a person with a role lands on the page they asked for; a person without a role is refused; sign-out returns to `/sign-in`, and the next page load asks to sign in again.
+
 ## Deploying To Production
 
 | Command                           | Action                                       |

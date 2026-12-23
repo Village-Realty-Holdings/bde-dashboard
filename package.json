@@ -13,6 +13,7 @@
 	},
 	"dependencies": {
 		"@opennextjs/cloudflare": "1.21.2",
+		"@village-realty-holdings/awayday-id": "0.0.31",
 		"next": "16.5.3",
 		"react": "19.2.1",
 		"react-dom": "19.2.1"
@@ -37,6 +38,8 @@
 		"dev": "next dev",
 		"lint": "eslint",
 		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-		"start": "next start"
+		"start": "next start",
+		"awayday-id:push": "awayday-id push src/lib/access.ts --if-configured",
+		"awayday-id:push:dev": "awayday-id push src/lib/access.ts --environment dev --optional --load-env .env.local"
 	}
 }
