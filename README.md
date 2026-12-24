@@ -119,7 +119,8 @@ Why `@neondatabase/serverless` and not Prisma:
 | --- | --- | --- |
 | `DATABASE_URL` | runtime secret | Neon connection string for the least-privilege `bde_view` role (`v1/sql/04_read_only_role_template.sql`, kept outside the repo) |
 | `PARITY_SECRET` | runtime secret | `openssl rand -hex 32`. Shared by the cron and `/api/parity`. |
-| `BDEVIEW_URL`, `BDEVIEW_ACCESS_KEY` | tests only | The old Neon site (its URL is in the handoff) and its access key, for the parity tests. Never runtime variables. |
+| `BDEVIEW_ACCESS_KEY` | tests only | The old Neon site's access key, for the parity tests. Never a runtime variable. |
+| `BDEVIEW_URL` | tests only, optional | The old Neon site. Defaults to `https://br-morning-union-b5yznxmz-bdeview.compute.c-7.us-east-2.aws.neon.tech/`. |
 
 OpenNext copies values from `.env*` files into the build output (`.open-next/`). Build anything you deploy from a checkout without real `.env` files, as Workers Builds does, and set runtime secrets on the Worker.
 
@@ -132,7 +133,7 @@ Run from the repo root.
 | Page md5 | `npm run test:bde` | nothing |
 | Commission engine = spec example 6.12-B | `node v1/tests/commission_engine_spec_test.mjs bde-view/page.html` | the handoff package in `v1/` (local only: the fixture holds commission plan parameters) |
 | Served page is byte-identical | `node bde-view/tests/page_checksum.mjs http://localhost:3000/ --state bde-view/tests/new.auth.json` | a signed-in session |
-| APIs match the old site | `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/api_parity.mjs` | `DATABASE_URL`, `BDEVIEW_URL`, `BDEVIEW_ACCESS_KEY`, a signed-in session |
+| APIs match the old site | `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/api_parity.mjs` | `DATABASE_URL`, `BDEVIEW_ACCESS_KEY`, a signed-in session |
 | What users see matches the old site (105 views) | `node bde-view/tests/capture_old.mjs`, then `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/visual_parity.mjs` | as above, plus `npx playwright install chromium` |
 
 - **Signed-in session:** run `node bde-view/tests/save_auth_state.mjs` and sign in yourself in the window that opens; it saves the session to `bde-view/tests/new.auth.json`.

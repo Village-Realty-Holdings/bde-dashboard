@@ -1,7 +1,7 @@
 // Compares the data APIs of the OLD host (Neon Function) and the NEW host at the same moment.
 // The payload changes hourly (ContactPoint scrapes), so run both fetches back to back with ?refresh=1.
 // Usage: NEW="http://localhost:3000/" NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/api_parity.mjs
-// The old host and its key come from .env (BDEVIEW_URL, BDEVIEW_ACCESS_KEY); see _env.mjs. The key is never printed.
+// The old host and its key come from .env (BDEVIEW_ACCESS_KEY; BDEVIEW_URL optional); see _env.mjs. The key is never printed.
 // What must match: every top-level key, the order and type of every array position, row counts, and row content by id.
 import { NEW_BASE, newCookie, oldLabel, oldUrl, redact } from "./_env.mjs";
 const OLD = oldUrl(), NEW = NEW_BASE, cookie = newCookie();

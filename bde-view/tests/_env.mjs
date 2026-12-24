@@ -1,11 +1,11 @@
 // Shared helper for the parity tests: the old Neon host and the new host, without ever printing the access key.
-// Reads .env from the repo root: BDEVIEW_URL (the old site) and BDEVIEW_ACCESS_KEY (its key; never put it on the command line).
+// Reads .env from the repo root: BDEVIEW_ACCESS_KEY (the old site's key; never put it on the command line) and,
+// optionally, BDEVIEW_URL to point at a different old host.
 import { existsSync, readFileSync } from "node:fs";
 const envFile = new URL("../../.env", import.meta.url);
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-export const OLD_BASE = process.env.BDEVIEW_URL || "";
-if (!OLD_BASE) throw new Error("BDEVIEW_URL (the old Neon site) is not set in .env");
+export const OLD_BASE = process.env.BDEVIEW_URL || "https://br-morning-union-b5yznxmz-bdeview.compute.c-7.us-east-2.aws.neon.tech/";
 export const NEW_BASE = process.env.NEW || "http://localhost:3000/";
 
 // The old host's URL with ?k=<key>. Pass it to fetch/goto only; print oldLabel instead.
