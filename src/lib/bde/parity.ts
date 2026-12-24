@@ -1,14 +1,13 @@
-import loadBdeEngine from "@/generated/bde-engine"
-
 import { getData, sql } from "./db"
+import { BDE } from "./engine"
 import { PARITY_SQL } from "./sql"
 
-// Ported from parity() in the Neon Function (v1 source/index.mjs). Runs the page's own engine (inline script 0
-// of bde-view/page.html, extracted at build time because Workers cannot run new Function) on a fresh payload and
+// Ported from parity() in the Neon Function (v1 source/index.mjs). Runs the BDE engine (./engine, the typed port
+// of inline script 0 of bde-view/page.html, checked by bde-view/tests/engine_equivalence.mjs) on a fresh payload and
 // compares it with the BD Dashboard's saved pace (bd_dashboard.pace_snapshot) and with independent SQL for YTD
 // signups, opportunities, time to sale and response time. Writes one row to bde_dashboard.parity_log.
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- the engine is untyped page JavaScript */
+/* eslint-disable @typescript-eslint/no-explicit-any -- snapshot and SQL rows are untyped JSON */
 type Row = Record<string, any>
 
 // The Neon server read every column as text; the driver here parses json columns itself.
@@ -19,9 +18,7 @@ let parityAt = 0
 export async function parity() {
 	if (Date.now() - parityAt < 10 * 60 * 1000) return { skipped: "ran in the last 10 minutes" }
 	parityAt = Date.now()
-	const G: Row = {}
-	loadBdeEngine(G, G)
-	const B = G.BDE
+	const B = BDE
 	const md = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver" }).format(new Date())
 	const [y, m, d] = md.split("-").map(Number),
 		today = B.toDay(y, m - 1, d)
