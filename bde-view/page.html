@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDE View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>:root{--bg:#edf2f3;--surface:#fff;--surface-2:#f6f9fa;--ink:#12303a;--muted:#5b7480;--line:#d3dee1;--harbor:#0e4f5f;--harbor-ink:#fff;--sea:#3a9c9f;--sea-soft:#b9dcdd;--brass:#b4873a;--good:#1e9a6a;--warn:#d3951a;--bad:#cc3f55;--good-bg:#ddf2e8;--warn-bg:#fbefd4;--bad-bg:#f8dde2;--mute-bg:#eef2f3;--focus:#2e7fd6;--bar:#0e4f5f;--bar-ly:#b9dcdd;--shadow:0 1px 2px #12303a0f,0 4px 14px #12303a0d;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}@media (prefers-color-scheme:dark){:root{--bg:#0b1b21;--surface:#122830;--surface-2:#163039;--ink:#e3edf0;--muted:#8ea6ae;--line:#24434c;--harbor:#1a5d6d;--harbor-ink:#f2fafb;--sea:#5fc0c2;--sea-soft:#2b5c60;--brass:#d9ae5f;--good:#3cc08b;--warn:#e8b23e;--bad:#ee6b80;--good-bg:#16392d;--warn-bg:#3a3018;--bad-bg:#40202a;--mute-bg:#1a333b;--bar:#5fc0c2;--bar-ly:#2e4d54;--shadow:none;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;font:14px/1.45 Manrope,Segoe UI,system-ui,sans-serif}button,input,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.wrap{max-width:1480px;margin:0 auto;padding:0 24px}.mast{background:var(--harbor);color:var(--harbor-ink)}.mast .wrap{flex-wrap:wrap;align-items:center;gap:20px;min-height:64px;display:flex}.mast h1{letter-spacing:-.01em;margin:0;font-size:20px;font-weight:800}.mast .grow{flex:1}.fresh{opacity:.85;text-align:right;font-size:12.5px}.btn{border:1px solid var(--line);background:var(--surface);cursor:pointer;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}.btn:hover{border-color:var(--sea)}.mast .btn{color:var(--harbor-ink);background:0 0;border-color:#ffffff59}.mast .btn:hover{border-color:#fff}.filters{z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow);position:sticky;top:0}.filters .wrap{flex-wrap:wrap;align-items:flex-end;gap:10px 14px;padding-top:12px;padding-bottom:12px;display:flex}.f{flex-direction:column;gap:4px;min-width:0;display:flex}.f>span{color:var(--muted);font-size:11.5px;font-weight:600}.seg{border:1px solid var(--line);background:var(--surface-2);border-radius:9px;display:inline-flex;overflow:hidden}.seg button{cursor:pointer;color:var(--muted);white-space:nowrap;background:0 0;border:0;padding:7px 11px;font-size:13px;font-weight:600}.seg button[aria-pressed=true]{background:var(--harbor);color:var(--harbor-ink)}.sel,.dt{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;min-width:120px;padding:7px 10px;font-size:13px;font-weight:600}.dt{width:140px;min-width:0}.ms{position:relative}.ms>button{border:1px solid var(--line);background:var(--surface-2);text-align:left;cursor:pointer;white-space:nowrap;text-overflow:ellipsis;border-radius:8px;min-width:150px;max-width:220px;padding:7px 30px 7px 10px;font-size:13px;font-weight:600;position:relative;overflow:hidden}.ms>button:after,.sel{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-repeat:no-repeat;background-size:5px 5px}.sel{appearance:none;padding-right:28px}.ms>button:after{content:"";position:absolute;inset:0}.pop{z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:10px;flex-direction:column;width:300px;max-height:420px;display:flex;position:absolute;top:calc(100% + 6px);left:0;box-shadow:0 12px 30px #0000002e}.pop input[type=search]{border:1px solid var(--line);background:var(--surface-2);border-radius:7px;margin:10px;padding:7px 9px}.pop .opts{padding:0 6px 6px;overflow:auto}.pop label{cursor:pointer;border-radius:6px;align-items:center;gap:8px;padding:6px 8px;font-size:13px;display:flex}.pop label:hover{background:var(--surface-2)}.pop label small{color:var(--muted);margin-left:auto}.pop .acts{border-top:1px solid var(--line);gap:8px;padding:8px 10px;display:flex}.clear{color:var(--sea);cursor:pointer;background:0 0;border:0;padding:8px 2px;font-size:13px;font-weight:700}.tabs{border-bottom:1px solid var(--line);gap:4px;margin:20px 0 16px;display:flex;overflow-x:auto}.tabs button{color:var(--muted);cursor:pointer;white-space:nowrap;background:0 0;border:0;border-bottom:3px solid #0000;margin-bottom:-1px;padding:10px 14px;font-size:14px;font-weight:700}.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--harbor)}[hidden]{display:none!important}.panel{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;min-width:0;padding:18px 20px}.panel h2{margin:0 0 2px;font-size:15px;font-weight:800}.panel .note{color:var(--muted);margin:0 0 14px;font-size:12.5px}.grid{gap:16px;margin-bottom:16px;display:grid}.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:1000px){.g2,.g2e{grid-template-columns:1fr}}.pace-head{flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:16px;display:flex}.pace-head .big{letter-spacing:-.02em;font-size:40px;font-weight:800;line-height:1}.pace-head .of{color:var(--muted);font-size:16px;font-weight:600}.pill{border-radius:999px;align-items:center;gap:6px;padding:4px 10px;font-size:13px;font-weight:800;display:inline-flex}.pill.good{background:var(--good-bg);color:var(--good)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.mute{background:var(--mute-bg);color:var(--muted)}.track{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;height:30px;margin:26px 0 30px;position:relative}.track .fill{background:var(--harbor);border-radius:7px 0 0 7px;transition:width .5s;position:absolute;inset:0 auto 0 0}.track .mk{background:var(--brass);width:2px;position:absolute;top:-8px;bottom:-8px}.track .mk span{white-space:nowrap;color:var(--brass);font-size:11.5px;font-weight:700;position:absolute;transform:translate(-50%)}.track .mk.exp span{top:-18px}.track .mk.bud span{bottom:-20px}.track .mk.bud{background:var(--ink);opacity:.5}.track .mk.bud span{color:var(--muted)}.stats{border-top:1px solid var(--line);grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 -24px -22px;display:grid}.stats>div{border-right:1px solid var(--line);padding:14px 18px}.stats>div:last-child{border-right:0}.stats b{letter-spacing:-.01em;font-size:22px;font-weight:800;display:block}.stats span{color:var(--muted);font-size:12px;font-weight:600}.stats em{margin-left:4px;font-size:12px;font-style:normal;font-weight:700}.up{color:var(--good)}.down{color:var(--bad)}@media (max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats>div:nth-child(3n){border-right:0}.stats>div{border-bottom:1px solid var(--line)}}@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pace-head .big{font-size:32px}}.bars{flex-direction:column;gap:7px;display:flex}.bar{cursor:default;grid-template-columns:140px minmax(0,1fr) 128px;align-items:center;gap:10px;font-size:13px;display:grid}.bar.click{cursor:pointer;border-radius:6px}.bar.click:hover{background:var(--surface-2)}.bar .lab{white-space:nowrap;text-overflow:ellipsis;font-weight:700;overflow:hidden}.bar .tr{background:var(--surface-2);border-radius:4px;height:14px;position:relative;overflow:hidden}.bar .tr i{border-radius:4px;position:absolute;inset:0 auto 0 0}.bar .tr .hund{background:var(--ink);opacity:.35;width:1.5px;position:absolute;top:0;bottom:0}.bar .val{text-align:right;color:var(--muted);white-space:nowrap;font-weight:600}.bar .val b{color:var(--ink)}.tw{margin:0 -4px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);padding:8px 10px}th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);background:var(--surface);font-size:12px;font-weight:700;position:sticky;top:0}th.sort{cursor:pointer;-webkit-user-select:none;user-select:none}th.sort:hover{color:var(--ink)}th.sort[data-dir=asc]:after{content:" ▲";font-size:9px}th.sort[data-dir=desc]:after{content:" ▼";font-size:9px}tbody tr:hover td{background:var(--surface-2)}tr.tot td{background:var(--surface-2);border-top:2px solid var(--line);font-weight:800}td.l,th.l{text-align:left}.dim{color:var(--muted)}.dot{vertical-align:1px;border-radius:50%;width:8px;height:8px;margin-right:6px;display:inline-block}.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.dot.mute{background:var(--line)}.c-good{color:var(--good);font-weight:700}.c-warn{color:var(--warn);font-weight:700}.c-bad{color:var(--bad);font-weight:700}.ls h3{color:var(--harbor);margin:18px 0 6px;font-size:15px;font-weight:800}@media (prefers-color-scheme:dark){.ls h3{color:var(--sea)}}.ls h3 small{color:var(--muted);margin-left:6px;font-size:13px;font-weight:600}.ls table{border:1px solid var(--line);table-layout:fixed;min-width:1100px;font-size:13px}.ls col.first{width:200px}.ls thead th{background:var(--harbor);color:var(--harbor-ink);text-align:center;white-space:normal;padding:9px 4px;font-size:12px;line-height:1.2;position:static}.ls thead th:first-child{text-align:left;padding-left:10px}.ls td{text-align:center;border:1px solid var(--line);white-space:nowrap;padding:9px 3px}.ls td:first-child{white-space:normal;padding-left:10px}.ls .dot{width:7px;height:7px;margin-right:4px}.ls td:first-child{text-align:left;font-weight:700}.ls td:last-child,.ls th:last-child{background:var(--surface-2);font-weight:800}.ls thead th:last-child{background:var(--harbor)}.ls td b{font-weight:800}.meta{color:var(--muted);margin:0 0 4px;font-size:13px}.heat td{text-align:center;border:2px solid var(--surface);border-radius:4px;min-width:58px;padding:7px 4px;font-size:12.5px;font-weight:700}.heat td:first-child{text-align:left;border:0;min-width:200px;font-weight:700}.heat th{text-align:center}.heat .muted{opacity:.55}.legend{color:var(--muted);flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;display:flex}.legend i{vertical-align:-2px;border-radius:3px;width:12px;height:12px;margin-right:5px;display:inline-block}.chart{height:300px;position:relative}.chart.sm{height:250px}.toolbar{flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;display:flex}.toolbar .grow{flex:1}.search{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;min-width:240px;padding:7px 10px}.empty{text-align:center;color:var(--muted);padding:30px}.loading{text-align:center;color:var(--muted);padding:80px 0;font-weight:600}.err{background:var(--bad-bg);color:var(--bad);border-radius:10px;margin:20px 0;padding:14px 18px;font-weight:600}a{color:var(--sea)}.foot{color:var(--muted);padding:24px 0 40px;font-size:12px}@media (max-width:720px){.filters{position:static}.seg{max-width:100%;overflow-x:auto}.wrap{padding:0 14px}.mast .wrap{padding-top:10px;padding-bottom:10px}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}:root{--line:#dce4e7;--bg:#f2f5f6;--r:8px;--ink-2:#3d5862}@media (prefers-color-scheme:dark){:root{--line:#22404a;--bg:#0a181d;--ink-2:#b9cbd1}}:root{--cat1:#0e4f5f;--cat2:#c8871e;--cat3:#2e7fd6;--cat4:#cc3f55;--cat5:#7e5bc2;--cat6:#1e9a6a;--cat7:#8a9ba2;--ly:#8a9ba2}@media (prefers-color-scheme:dark){:root{--cat1:#5fc0c2;--cat2:#e8b23e;--cat3:#7b9cff;--cat4:#ee6b80;--cat5:#d48fe0;--cat6:#3cc08b;--cat7:#9fb2b9;--ly:#b9cbd1}}body{letter-spacing:-.003em;font-size:13.5px}.mast .wrap{gap:12px;min-height:58px}.mast h1{letter-spacing:-.015em;font-size:17px}.mast .sub{opacity:.7;font-size:12px}.fresh{font-size:12px;line-height:1.35}.btn{border-radius:6px;height:32px;padding:0 12px;font-size:12.5px;font-weight:700}.filters{box-shadow:none}.filters .wrap{gap:8px 10px;padding-top:10px;padding-bottom:10px}.f{gap:3px}.f>span{letter-spacing:.01em;font-size:11px}.seg{background:var(--surface);border-radius:7px}.seg button{height:30px;padding:0 10px;font-size:12.5px}.sel,.dt,.ms>button{background-color:var(--surface);border-radius:6px;height:32px;padding-top:0;padding-bottom:0;font-size:12.5px}.sel{min-width:104px}.ms>button{min-width:132px}.clear{height:32px;padding:0 4px;font-size:12.5px}.tabs{gap:2px;margin:18px 0 14px}.tabs button{border-bottom-width:2px;padding:8px 12px;font-size:13.5px}.panel{border-radius:var(--r);box-shadow:none;padding:18px 20px}.panel h2{letter-spacing:-.01em;font-size:14px}.panel .note{font-size:12px;line-height:1.45}.grid{gap:14px;margin-bottom:14px}.pace{padding:22px 24px}.pace-head{gap:4px 16px;margin-bottom:6px}.pace-head .big{letter-spacing:-.035em;font-size:44px}.pace-head .of{font-size:15px}.pill{border-radius:5px;padding:3px 9px;font-size:12px}.track{background:var(--mute-bg);border:0;border-radius:6px;height:12px;margin:34px 0}.track .fill{border-radius:6px}.track .mk{border-radius:1px;width:2px;top:-9px;bottom:-9px}.track .mk.exp span{font-size:11.5px;top:-21px}.track .mk.bud span{font-size:11.5px;bottom:-22px}.stats{margin:0 -24px -22px}.stats>div{padding:14px 20px}.stats span{font-size:11.5px}.stats b{letter-spacing:-.025em;margin-top:2px;font-size:24px}.stats em{margin-left:0;font-size:11.5px;display:inline-block}.bars{gap:9px}.bar{grid-template-columns:150px minmax(0,1fr) 120px;font-size:12.5px}.bar .lab{color:var(--ink-2);font-weight:600}.bar .tr{background:var(--mute-bg);border-radius:5px;height:10px}.bar .tr i{border-radius:5px}.bar .tr .hund{opacity:.55;background:var(--ink);width:2px}.bar .val{font-size:12px}table{font-size:12.5px}th,td{border-bottom-color:var(--line);padding:7px 8px}thead th{letter-spacing:.01em;border-bottom:1px solid var(--line);font-size:11px}tr.tot td{border-top:1px solid var(--ink-2)}.ls h3{margin:20px 0 8px;font-size:14px}.ls table{font-size:12.5px}.ls thead th{padding:9px 4px;font-size:11.5px;font-weight:700}.ls td{padding:8px 3px}.heat td{border:2px solid var(--surface);border-radius:4px;min-width:54px;padding:6px 4px;font-size:12px}.heat td:first-child{color:var(--ink-2);font-weight:600}.legend{font-size:11.5px}.chart{height:290px}.chart.tall{height:460px}.chat{box-shadow:none}.chat-head{min-height:58px}.chat-head h2{font-size:15px}.msg.bot .viz{border-radius:var(--r)}.msg.bot .viz .cv{height:220px}body.chat-open{padding-right:440px}.chat{background:var(--surface);border-left:1px solid var(--line);z-index:50;flex-direction:column;width:440px;display:flex;position:fixed;top:0;bottom:0;right:0;box-shadow:-8px 0 30px #12303a14}.chat[hidden]{display:none}.chat-head{background:var(--harbor);color:var(--harbor-ink);align-items:center;gap:10px;min-height:64px;padding:14px 16px;display:flex}.chat-head h2{margin:0;font-size:16px;font-weight:800}.chat-head p{opacity:.8;margin:2px 0 0;font-size:12px}.chat-head button{color:var(--harbor-ink);cursor:pointer;background:0 0;border:1px solid #ffffff59;border-radius:8px;margin-left:auto;padding:5px 10px;font-weight:700}.chat-log{flex-direction:column;flex:1;gap:14px;padding:16px;display:flex;overflow-y:auto}.chat-empty{color:var(--muted);font-size:13px}.chat-empty b{color:var(--ink);margin-bottom:6px;font-size:14px;display:block}.chips{flex-direction:column;gap:8px;margin-top:12px;display:flex}.chips button{text-align:left;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}.chips button:hover{border-color:var(--sea)}.msg{max-width:100%;font-size:13.5px;line-height:1.5}.msg.user{background:var(--harbor);color:var(--harbor-ink);white-space:pre-wrap;border-radius:14px 14px 4px;align-self:flex-end;max-width:85%;padding:9px 13px}.msg.bot{align-self:stretch}.msg.bot p{margin:0 0 8px}.msg.bot ul{margin:0 0 8px;padding-left:18px}.msg.bot li{margin:2px 0}.msg.bot .viz{border:1px solid var(--line);background:var(--surface);border-radius:10px;margin:4px 0 10px;padding:10px 10px 6px}.msg.bot .viz h4{margin:0 0 6px;font-size:12.5px;font-weight:800}.msg.bot .viz .cv{height:210px;position:relative}.msg.bot .viz table{font-size:12px}.msg.bot .viz th,.msg.bot .viz td{padding:5px 6px}.msg.bot details{color:var(--muted);margin-top:6px;font-size:12px}.msg.bot details summary{cursor:pointer;font-weight:600}.msg.bot details pre{white-space:pre-wrap;background:var(--surface-2);border-radius:6px;max-height:180px;margin:6px 0;padding:8px;font-size:11px;overflow:auto}.msg.err{color:var(--bad);font-weight:600}.thinking{color:var(--muted);align-items:center;gap:8px;font-size:13px;font-weight:600;display:flex}.thinking i{background:var(--sea);border-radius:50%;width:6px;height:6px;animation:1.2s infinite blink}.thinking i:nth-child(2){animation-delay:.2s}.thinking i:nth-child(3){animation-delay:.4s}@keyframes blink{0%,80%,to{opacity:.25}40%{opacity:1}}.chat-form{border-top:1px solid var(--line);align-items:flex-end;gap:8px;padding:12px;display:flex}.chat-form textarea{resize:none;border:1px solid var(--line);background:var(--surface-2);font:inherit;border-radius:10px;flex:1;min-height:40px;max-height:120px;padding:9px 11px;font-size:13.5px}.chat-form button{background:var(--harbor);color:var(--harbor-ink);cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:800}.chat-form button:disabled{opacity:.5;cursor:default}.chat-foot{color:var(--muted);padding:0 12px 10px;font-size:11px}.chat-foot a{cursor:pointer}@media (max-width:1100px){body.chat-open{padding-right:0}.chat{width:100%;max-width:100%}}@media (prefers-reduced-motion:reduce){.thinking i{opacity:.7;animation:none}}a.cp{color:var(--sea);font-weight:600;text-decoration:none}a.cp:hover{text-decoration:underline}a.cp .ext{opacity:.7;margin-left:4px;font-size:10px}.tabs .tsep{background:var(--line);flex:none;width:1px;margin:8px 6px}.presets{flex-wrap:wrap;gap:6px;padding:0 10px 8px;display:flex}.presets .btn{height:28px;font-size:12px}.kpis{gap:14px;margin-bottom:14px;display:grid}.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.k6{grid-template-columns:repeat(6,minmax(0,1fr))}.k5{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:1100px){.k4,.k6,.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}.att{padding:16px 18px}.att h3{color:var(--muted);margin:0;font-size:12.5px;font-weight:700}.att .num{align-items:baseline;gap:10px;margin:6px 0 10px;display:flex}.att .num b{letter-spacing:-.03em;font-size:32px;font-weight:800;line-height:1}.att .num span{color:var(--muted);font-size:12.5px;font-weight:600}.minitrack{background:var(--mute-bg);border-radius:4px;height:8px;margin:4px 0 8px;position:relative}.minitrack i{border-radius:4px;position:absolute;inset:0 auto 0 0}.minitrack u{background:var(--brass);border-radius:1px;width:2px;position:absolute;top:-4px;bottom:-4px}.att .foot2{color:var(--muted);justify-content:space-between;font-size:12px;font-weight:600;display:flex}.kc{padding:16px 18px}.kc h3{color:var(--muted);margin:0;font-size:12px;font-weight:700}.kc b{letter-spacing:-.03em;margin:6px 0 4px;font-size:26px;font-weight:800;line-height:1.1;display:block}.kc .d{font-size:12px;font-weight:700}.kc .ly{color:var(--muted);margin-left:6px;font-size:11.5px;font-weight:600}.rk td{vertical-align:middle}.cellbar{justify-content:flex-end;align-items:center;gap:8px;display:flex}.cellbar i{border-radius:4px;min-width:2px;height:8px;display:inline-block}.lb td{padding:6px 8px}.lb th{white-space:normal;vertical-align:bottom;line-height:1.25}.rkc{flex-direction:column;align-items:flex-end;line-height:1.2;display:flex}.rkc b{font-size:13px;font-weight:800}.rkc small{color:var(--muted);font-size:11px;font-weight:600}.mv{text-align:center;border-radius:4px;min-width:34px;padding:2px 5px;font-size:11px;font-weight:800;display:inline-block}.mv.up{background:var(--good-bg);color:var(--good)}.mv.dn{background:var(--bad-bg);color:var(--bad)}.mv.eq{background:var(--warn-bg);color:var(--warn)}.mv.na{background:var(--mute-bg);color:var(--muted)}.ovr{font-size:15px;font-weight:800}.chip{border-radius:5px;padding:3px 8px;font-size:12px;font-weight:700;display:inline-block}.chip.good{background:var(--good-bg);color:var(--good)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.mute{background:var(--mute-bg);color:var(--muted)}tr.grp td{background:var(--surface-2);cursor:pointer;font-weight:800}tr.grp td:first-child:before{content:"▸";width:14px;color:var(--muted);display:inline-block}tr.grp.open td:first-child:before{content:"▾"}tr.sub td:first-child{padding-left:24px}.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px;display:grid}@media (max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}.tile{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-align:left;cursor:pointer;padding:12px 14px}.tile:hover{border-color:var(--sea)}.tile[aria-pressed=true]{border-color:var(--harbor);box-shadow:inset 0 0 0 1px var(--harbor)}.tile b{letter-spacing:-.02em;font-size:22px;font-weight:800;display:block}.tile span{color:var(--muted);font-size:12px;font-weight:600}.selm{border:1px solid var(--line);background:var(--surface);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-repeat:no-repeat;background-size:5px 5px;border-radius:6px;height:32px;padding:0 28px 0 10px;font-size:12.5px;font-weight:700}[data-drill]{cursor:pointer}td[data-drill]:hover,.kc[data-drill]:hover b,.att[data-drill]:hover b,.stats>div[data-drill]:hover b,.pace-head [data-drill]:hover{text-underline-offset:3px;-webkit-text-decoration:underline dotted;text-decoration:underline dotted;text-decoration-thickness:1.5px}td[data-drill]:hover{background:var(--surface-2)}.panel[data-drill]:hover{border-color:var(--sea)}.drhint{color:var(--muted);margin:-6px 0 12px;font-size:12px}.dr-back{z-index:80;background:#0a181d73;justify-content:center;align-items:flex-start;padding:4vh 16px;display:flex;position:fixed;inset:0}.dr-back[hidden]{display:none}.dr{background:var(--surface);border:1px solid var(--line);border-radius:10px;flex-direction:column;width:min(1180px,100%);max-height:92vh;display:flex;box-shadow:0 20px 60px #00000040}.dr-head{border-bottom:1px solid var(--line);align-items:flex-start;gap:12px;padding:18px 22px 12px;display:flex}.dr-head h2{letter-spacing:-.01em;margin:0;font-size:17px;font-weight:800}.dr-head p{color:var(--muted);margin:3px 0 0;font-size:12px}.dr-head .btn{margin-left:auto}.dr-calc{border-bottom:1px solid var(--line);background:var(--surface-2);grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;padding:12px 22px;display:grid}.dr-calc div{color:var(--muted);font-size:12px}.dr-calc b{color:var(--ink);letter-spacing:-.02em;margin:1px 0 2px;font-size:19px;font-weight:800;display:block}.dr-calc i{font-style:normal;line-height:1.35;display:block}.dr-tools{flex-wrap:wrap;align-items:center;gap:10px;padding:12px 22px 8px;display:flex}.dr-tools .grow{flex:1}.dr-body{flex:1;min-height:120px;padding:0 18px 18px;overflow:auto}.dr-body table{font-size:12.5px}.dr-body tr.tot td{position:sticky;bottom:0}.dr-body th{cursor:pointer;-webkit-user-select:none;user-select:none;white-space:nowrap}.dr-body th:after,th.gsort:after,th.sort:not([data-dir]):after{content:" ↕";opacity:.35;font-size:9px}.dr-body th[data-dir=asc]:after,th.gsort[data-dir=asc]:after{content:" ▲";opacity:1}.dr-body th[data-dir=desc]:after,th.gsort[data-dir=desc]:after{content:" ▼";opacity:1}th.gsort{cursor:pointer;-webkit-user-select:none;user-select:none}th.gsort:hover,.dr-body th:hover{color:var(--ink)}.dr-body tr.open{cursor:pointer}.dr-body tr.open:hover td{background:var(--surface-2)}.dr-body tr.open td:first-child b{color:var(--sea)}#drBackBtn{margin-right:2px}#ldDeep .ldhead{flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;display:flex}#ldDeep .ldctl{flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;display:flex}#ldDeep .ldctl>span{color:var(--muted);font-size:12px;font-weight:700}#ldDeep td.sc{font-variant-numeric:tabular-nums;cursor:pointer;font-weight:700}#ldDeep td.sc.good{background:var(--good-bg);color:var(--good)}#ldDeep td.sc.warn{background:var(--warn-bg);color:var(--warn)}#ldDeep td.sc.bad{background:var(--bad-bg);color:var(--bad)}#ldDeep tbody tr[data-t]{cursor:pointer}#ldDeep tr.ldsel td{box-shadow:inset 0 2px 0 var(--sea),inset 0 -2px 0 var(--sea)}#ldDeep tr.ldsel td:first-child{box-shadow:inset 3px 0 0 var(--sea),inset 0 2px 0 var(--sea),inset 0 -2px 0 var(--sea)}#ldDeep td.reason{white-space:normal;text-align:left;min-width:300px;max-width:620px;line-height:1.4}#ldDeep tr.ldrow{cursor:pointer}#ldDeep tr.ldrow:hover td{background:var(--surface-2)}#ldDeep tr.ldx td{background:var(--surface-2);white-space:normal;text-align:left;padding:12px 16px}#ldDeep .ldgrid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px 20px;display:grid}#ldDeep .ldgrid>div{font-size:12.5px;line-height:1.45}#ldDeep .ldgrid b{align-items:center;gap:8px;margin-bottom:3px;font-size:12px;display:flex}#ldDeep .ldgrid .chip{font-size:11px}#ldDeep .ldsplit{grid-template-columns:1fr;gap:18px;display:grid}#ldDeep .ldsub{flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 8px;display:flex}#ldDeep .ldsub h3{margin:0;font-size:15px}#ldDeep .ldsub .grow{flex:1}#ldDeep .legend{color:var(--muted);font-size:11.5px}#ldDeep .legend i{border-radius:2px;width:10px;height:10px;margin:0 4px -1px 10px;display:inline-block}.tf{background:var(--mute-bg);color:var(--ink-2);letter-spacing:0;vertical-align:2px;white-space:nowrap;border-radius:999px;margin-left:8px;padding:1px 8px;font-size:11px;font-weight:700;display:inline-block}.tf.fixed{border:1px solid var(--line);color:var(--muted);background:0 0}.kc h3 .tf{margin:4px 0 0;padding:0 7px;font-size:10px;display:table}#paceTbl td .chip{text-align:center;min-width:52px}#paceTbl td.gap{font-weight:700}#paceTbl .sub2{color:var(--muted);font-size:11px;font-weight:500;display:block}.rkb{background:var(--mute-bg);color:var(--ink-2);white-space:nowrap;vertical-align:1px;letter-spacing:0;border-radius:999px;margin-left:6px;padding:0 6px;font-size:10.5px;font-weight:700;line-height:17px;display:inline-block}.rkb.top{background:var(--good-bg);color:var(--good)}.rkb.bot{background:var(--bad-bg);color:var(--bad)}.bar .lab .rkb{margin-left:4px;padding:0 5px;font-size:9.5px;line-height:15px}.li2-sec{border:2px solid var(--sea);background:var(--sea);border-radius:12px;margin:0 0 14px;padding:14px 16px 6px}@supports (color:color-mix(in lab, red, red)){.li2-sec{background:color-mix(in srgb,var(--sea) 4%,transparent)}}.li2-sec>.li2-flag{letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--sea);border-radius:999px;margin-bottom:8px;padding:2px 10px;font-size:11px;font-weight:800;display:inline-block}.li2-divider{color:var(--muted);letter-spacing:.05em;text-transform:uppercase;align-items:center;gap:12px;margin:22px 0 14px;font-size:12px;font-weight:800;display:flex}.li2-divider:before,.li2-divider:after{content:"";border-top:2px dashed var(--line);flex:1}.lit{font-variant-numeric:tabular-nums;border-radius:7px;flex-direction:column;justify-content:center;align-items:center;min-width:74px;padding:4px 8px;font-size:13px;font-weight:800;line-height:1.15;display:inline-flex}.lit small{opacity:.85;font-size:10.5px;font-weight:700}.lit .st{font-size:10px;font-weight:700}.lirk{background:var(--ink);min-width:34px;color:var(--surface);text-align:center;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:800;display:inline-block}.litier{white-space:nowrap;border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:800;display:inline-block}.litier.top{background:var(--good-bg);color:var(--good)}.litier.mid{background:var(--mute-bg);color:var(--ink-2)}.litier.bot{background:var(--bad-bg);color:var(--bad)}.liheat{font-variant-numeric:tabular-nums;border-radius:6px;flex-direction:column;align-items:flex-end;min-width:70px;padding:4px 8px;font-weight:800;display:inline-flex}.liheat small{opacity:.8;font-size:10.5px;font-weight:700}#tLi2 tbody tr{cursor:pointer}#tLi2 tbody tr:hover td{background:var(--surface-2)}#tLi2 tr.lisel td{box-shadow:inset 0 2px 0 var(--sea),inset 0 -2px 0 var(--sea)}#tLi2 td{vertical-align:middle}#tLi2 .bdsub{color:var(--muted);font-size:11px;font-weight:500;display:block}.licorr{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 14px;margin:6px 0 4px;display:grid}.licorr div{background:var(--surface-2);color:var(--muted);border-radius:8px;padding:8px 10px;font-size:12px}.licorr b{color:var(--ink);margin:1px 0;font-size:17px;display:block}.lic-head{flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;margin-bottom:10px;display:flex}.lic-head h2{margin:0}.lic-head .meta{color:var(--muted);font-size:12.5px}.lic-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;display:grid}.lic{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px}.lic h3{margin:0;font-size:14px}.lic .dir{color:var(--muted);font-size:11.5px}.lic .big{justify-content:space-between;align-items:center;margin:8px 0 4px;display:flex}.lic .big b{letter-spacing:-.02em;font-size:28px;font-weight:800}.lic .big b small{color:var(--muted);font-size:13px;font-weight:700}.lic .badge{border-radius:8px;flex-direction:column;align-items:center;padding:5px 10px;font-size:18px;font-weight:800;line-height:1;display:flex}.lic .badge small{margin-top:2px;font-size:10px;font-weight:700}.lic .lbl{color:var(--muted);margin-bottom:6px;font-size:11px}.libar{background:linear-gradient(90deg,#005c83 0 25%,#b5dce1 25% 50%,#f2ce3d 50% 75%,#f9972b 75%);border-radius:6px;height:8px;margin:6px 0 2px;position:relative}.libar i{background:var(--ink);border-radius:2px;width:4px;height:16px;position:absolute;top:-4px;transform:translate(-2px)}.libar-l{color:var(--muted);justify-content:space-between;margin-bottom:6px;font-size:10.5px;display:flex}.lic .row{border-top:1px solid var(--line);justify-content:space-between;align-items:center;padding:5px 0;font-size:12.5px;display:flex}.lic .row span:first-child{color:var(--muted)}.lic .row b{font-variant-numeric:tabular-nums}.lic .chip2{border-radius:5px;margin-left:6px;padding:1px 6px;font-size:11px;font-weight:800;display:inline-block}.likey{color:var(--muted);flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px;font-size:11.5px;display:flex}.likey i{vertical-align:-1px;border-radius:3px;width:22px;height:10px;margin-right:4px;display:inline-block}.limv{white-space:nowrap;font-weight:800}.limv.up{color:var(--good)}.limv.down{color:var(--bad)}.limv.flat{color:var(--muted)}.liq-legend{flex-wrap:wrap;gap:14px;margin:4px 0 8px;font-size:12px;display:flex}.liq-legend i{vertical-align:-1px;border-radius:50%;width:10px;height:10px;margin-right:5px;display:inline-block}.lidx{white-space:nowrap;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800;display:inline-block}#li2Card [data-lrk]{cursor:pointer}#li2Card [data-lrk]:hover{outline:2px solid var(--sea);outline-offset:1px}.li2pop{z-index:1000;background:#0a192073;justify-content:center;align-items:center;padding:20px;display:flex;position:fixed;inset:0}.li2pop-box{background:var(--surface);color:var(--ink);border-radius:12px;flex-direction:column;width:100%;max-width:820px;max-height:88vh;padding:16px 18px;display:flex;box-shadow:0 18px 50px #0000004d}.li2pop-head{justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;display:flex}.li2pop-head h3{margin:0;font-size:16px}.li2pop .chip2{border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:800;display:inline-block}#tLi2Pop tbody tr{cursor:pointer}#tLi2Pop tbody tr:hover td{background:var(--surface-2)}#tLi2Pop tr.lisel td{background:var(--sea)}@supports (color:color-mix(in lab, red, red)){#tLi2Pop tr.lisel td{background:color-mix(in srgb,var(--sea) 16%,transparent)}}#tLi2Pop tr.lisel td{font-weight:700}#tOv td.hc{font-variant-numeric:tabular-nums;font-weight:700}#tOv tr.ovall td{background:var(--surface-2);font-weight:800}#tOv tr.grp td.l{cursor:pointer}.ovlvl{flex-wrap:wrap;align-items:center;gap:10px;display:flex}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark;font-family:Arial,Helvetica,sans-serif}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:var(--bg);color:var(--ink);font-weight:500}.access-error{max-width:36rem;margin:3rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif}.access-error h1{margin-bottom:1rem;font-size:1.5rem;font-weight:700}.access-error p{margin-bottom:1rem}.access-error .btn{align-items:center;text-decoration:none;display:inline-flex}.dashboard-shell{height:100dvh}.shell-main{flex-direction:column;min-width:0;height:100%;display:flex}.dashboard-shell[data-chat-open=true] .shell-main{padding-right:440px}.shell-tabs{width:100%}.shell-tabs .tabs{margin-bottom:0;overflow-y:hidden}.shell-view{flex-direction:column;flex:1;min-height:0;display:flex}.shell-deals-scroll{flex:1;min-height:0;position:relative;overflow:auto}.shell-deals{padding-top:16px;padding-bottom:16px}.shell-drill-hint{padding-top:16px}.shell-drill-hint .drhint{margin:0}.shell-deal-name{text-overflow:ellipsis;max-width:320px;overflow:hidden}.shell-deals .toolbar .seg{max-width:100%;overflow-x:auto}.shell-quality-bars{flex-direction:column;gap:8px;max-height:580px;margin-bottom:12px;display:flex;overflow:auto}.shell-quality-bar{width:100%;color:var(--ink);text-align:left;cursor:pointer;background:0 0;border:0;border-radius:6px;grid-template-columns:minmax(70px,1fr) minmax(60px,2fr) auto;align-items:center;gap:10px;padding:6px;display:grid}.shell-quality-bar:hover{background:var(--surface-2)}.shell-quality-bar>span:first-child{text-overflow:ellipsis;overflow:hidden}.shell-quality-track{background:var(--surface-2);border-radius:3px;height:18px}.shell-quality-track i{background:var(--warn);border-radius:3px;height:100%;display:block}.shell-quality-description{white-space:normal}.shell-quality-records{max-height:560px;overflow:auto}.shell-quality-dialog{border:1px solid var(--line);background:var(--surface);width:min(1200px,100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);color:var(--ink);border-radius:12px;margin:auto;padding:0}.shell-quality-dialog::backdrop{background:#00000073}.shell-quality-dialog-content{padding:20px}.shell-quality-dialog h2{margin:0;font-size:18px}.shell-lost-bar{grid-template-columns:minmax(100px,1.4fr) minmax(35px,1fr) auto}.shell-lost-bar>b{white-space:nowrap}.shell-lost-quality{letter-spacing:-.02em;cursor:pointer;background:0 0;border:0;margin:10px 0 4px;padding:0;font-size:44px;font-weight:800;display:block}.shell-lost td.c-bad .shell-text-button{color:var(--bad)}.shell-lost-calculations{flex-wrap:wrap;gap:20px;margin:16px 0;display:flex}.shell-lost-calculations>div{flex-direction:column;gap:4px;display:flex}.shell-lost-calculations b{font-size:24px}.shell-lost-calculations span:last-child{color:var(--muted);font-size:12px}.dashboard-shell .fresh{white-space:pre-line}.dashboard-shell .filters .wrap{padding-top:12px;padding-bottom:12px}.dashboard-shell .grow{flex:1}.shell-apply{background:var(--harbor);color:var(--harbor-ink);border-color:var(--harbor)}.shell-notice{color:var(--ink);background:var(--surface);margin:0;padding:8px 24px}.shell-text-button{color:var(--sea);cursor:pointer;font:inherit;background:0 0;border:0;padding:0}.shell-chart-legend{flex-wrap:wrap;gap:8px;display:flex}.shell-chart-legend button{color:var(--muted);cursor:pointer;font:inherit;background:0 0;border:0;font-size:11px}.shell-chart-legend button[aria-pressed=false]{opacity:.5}.shell-chart-legend span{border-radius:50%;width:8px;height:8px;margin-right:4px;display:inline-block}.shell-chat-chart{width:100%;color:var(--muted);font-size:11px}.shell-chat-chart text{fill:currentColor}.shell-sr-only{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.shell-metric-button{appearance:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-width:0}.shell-metric-button:hover,.shell-metric-button:focus-visible{border-color:var(--sea)}.shell-metric-button b{display:block}.shell-analytics{width:100%}.shell-analytics .grid,.shell-analytics .panel,.shell-native-chart{min-width:0}.shell-analytics .panel{margin-bottom:16px}.shell-main .foot{padding:24px 24px 40px}.shell-analytics td:first-child{text-align:left}.shell-analytics button,.shell-quality-dialog button{touch-action:manipulation}.shell-native-chart .toolbar{flex-wrap:wrap;gap:6px}.shell-chart-scroll{max-width:100%;overflow:auto}.shell-chart-scroll svg{width:100%;max-height:340px;color:var(--muted);display:block}.shell-chart-scroll text{fill:var(--muted);font-size:11px}.shell-chart-grid{stroke:var(--line)}.shell-chart-scroll{position:relative}.shell-native-chart .btn.shell-legend.is-on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.shell-native-chart .btn.shell-legend.is-off{opacity:.45}.shell-native-chart .btn.shell-legend-reset{color:var(--sea)}.shell-chart-hit{fill:#0000}.shell-chart-scroll text.shell-axis-tick,.shell-chart-scroll text.shell-axis-label{fill:var(--ink-2);font-size:12px;font-weight:600}.shell-chart-scroll text.shell-bar-value{fill:var(--ink);pointer-events:none;font-size:11.5px;font-weight:700}.shell-bar-active{filter:brightness(1.18)}.shell-chart-tip{z-index:5;pointer-events:none;background:var(--surface);min-width:150px;max-width:280px;color:var(--ink);border:1px solid var(--line);border-radius:8px;gap:3px;padding:8px 10px;font-size:12px;font-weight:600;display:grid;position:absolute;top:4px;transform:translate(-50%);box-shadow:0 6px 18px #00000029}.shell-chart-tip b{margin-bottom:2px;font-size:12.5px;font-weight:800}.shell-chart-tip span{color:var(--muted);white-space:nowrap;align-items:center;gap:6px;display:flex}.shell-chart-tip span.on{color:var(--ink);font-weight:800}.shell-chart-tip em{font-variant-numeric:tabular-nums;margin-left:auto;padding-left:14px;font-style:normal}.shell-chart-tip .shell-series-dot{margin-right:0}.shell-chart-scroll [role=button]{cursor:pointer}.shell-chart-scroll [role=button]:focus-visible{outline:2px solid var(--ink)}.shell-series-dot{background:currentColor;width:9px;height:9px;margin-right:5px;display:inline-block}.series-0{color:var(--cat1)}.series-1{color:var(--cat2)}.series-2{color:var(--cat3)}.series-3{color:var(--cat4)}.series-4{color:var(--cat5)}.series-5{color:var(--cat6)}.series-6{color:var(--cat7)}@media (max-width:1100px){.dashboard-shell[data-chat-open=true] .shell-main{padding-right:0}}.dashboard-shell{--row-pad-y:9px;--row-pad-x:10px;--head-ink:var(--ink-2)}.dashboard-shell .panel{border-radius:10px;padding:18px 20px}.dashboard-shell .panel h2{letter-spacing:-.01em;color:var(--ink);font-size:15px;font-weight:800}.dashboard-shell .panel .note{color:var(--muted);font-size:12.5px;line-height:1.5}.dashboard-shell table{font-size:13.5px}.dashboard-shell th,.dashboard-shell td{padding:var(--row-pad-y) var(--row-pad-x);vertical-align:middle}.dashboard-shell td{color:var(--ink);font-weight:500}.dashboard-shell thead th{color:var(--head-ink);letter-spacing:.01em;vertical-align:bottom;background:var(--surface);border-bottom:1px solid var(--ink-2);font-size:12px;font-weight:700;line-height:1.3}@supports (color:color-mix(in lab, red, red)){.dashboard-shell thead th{border-bottom:1px solid color-mix(in srgb, var(--ink-2) 28%, var(--line))}}.dashboard-shell thead th .shell-text-button,.dashboard-shell thead th .lead-sort{color:inherit;font-weight:inherit;font-size:inherit;letter-spacing:inherit;text-align:inherit;line-height:inherit}.dashboard-shell thead th .shell-text-button:hover,.dashboard-shell thead th .lead-sort:hover{color:var(--ink)}.dashboard-shell tbody tr:hover td{background:var(--surface-2)}.dashboard-shell tr.tot td{background:var(--surface-2);border-top:1px solid var(--ink-2);font-weight:800}.dashboard-shell td .dim,.dashboard-shell td small{font-weight:500}.dashboard-shell .bdsub{color:var(--muted);margin-top:1px;font-size:11.5px;font-weight:500;display:block}.dashboard-shell td .shell-text-button{color:inherit;font-weight:inherit}.dashboard-shell td .shell-text-button:hover{color:var(--sea);text-underline-offset:3px;-webkit-text-decoration:underline dotted;text-decoration:underline dotted}.dashboard-shell .kc h3,.dashboard-shell .perf-attainment h3,.dashboard-shell .lic h3{color:var(--ink-2);letter-spacing:.01em;margin:0;font-size:12.5px;font-weight:700}.dashboard-shell .kc b,.dashboard-shell .perf-large,.dashboard-shell .lic .big b{letter-spacing:-.025em;color:var(--ink);font-size:28px;font-weight:800;line-height:1.1}.dashboard-shell .kc b{margin:8px 0 4px}.dashboard-shell .kc .ly{color:var(--muted);margin-left:0;font-size:12px;font-weight:600;display:block}.dashboard-shell .kc .ly .up,.dashboard-shell .kc .ly .down{font-weight:700}.dashboard-shell .tile b{letter-spacing:-.02em;font-size:24px}.dashboard-shell .tile span{color:var(--ink-2);font-size:12px}.dashboard-shell .shell-quality-bars{grid-template-columns:fit-content(42%) minmax(90px,1fr) max-content;align-content:start;gap:2px 12px;display:grid}.dashboard-shell .shell-quality-bars>.empty{grid-column:1/-1}.dashboard-shell .shell-quality-bar,.dashboard-shell .shell-quality-bars .shell-lost-bar{grid-column:1/-1;grid-template-columns:subgrid;column-gap:12px;padding:6px 8px;font-size:13px}.dashboard-shell .shell-quality-bar>span:first-child{white-space:nowrap;color:var(--ink-2);font-weight:600}.dashboard-shell .shell-quality-bar>b,.dashboard-shell .shell-quality-bar>span:last-child:not(.shell-quality-track){text-align:right;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}.dashboard-shell .shell-quality-track{background:var(--mute-bg);border-radius:6px;height:12px;overflow:hidden}.dashboard-shell .shell-quality-track i{background:var(--bar);border-radius:6px}.dashboard-shell .shell-quality-bars.is-issues .shell-quality-track i{background:var(--warn)}.dashboard-shell .bar .lab{color:var(--ink-2);font-weight:600}.dashboard-shell .shell-chart-scroll text.shell-axis-label{font-size:11.5px}.dashboard-shell .shell-name-cell{text-align:left;grid-template-columns:max-content max-content;align-items:center;column-gap:10px;display:inline-grid}.dashboard-shell .shell-name-cell b{font-weight:700}.dashboard-shell table:has(.perf-heat) thead th:not(:first-child){text-align:center}.dashboard-shell table:has(.perf-heat) td:not(:first-child){padding-left:4px;padding-right:4px}.shell-chart-scroll svg .shell-bar{transition:opacity .15s}.shell-chart-scroll svg.has-line .shell-bar{opacity:.72}.shell-chart-scroll svg.line-focus .shell-bar{opacity:.18}.shell-chart-scroll svg.line-focus .shell-bar-value{opacity:0}.shell-chart-scroll .shell-line-halo{stroke:var(--surface);stroke-width:6px;stroke-linejoin:round;stroke-linecap:round}.shell-chart-scroll .shell-line-point{stroke:var(--surface);stroke-width:2px}.shell-chart-scroll .shell-line-hit{stroke:#0000;stroke-width:16px;pointer-events:stroke;cursor:pointer}.shell-chart-scroll text.shell-line-value{fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;font-size:11.5px;font-weight:800;display:none}.shell-chart-scroll svg.line-focus text.shell-line-value{display:block}.dashboard-shell .shell-lost>.grid{align-items:start}.dashboard-shell .shell-quality-bars.is-lost{grid-template-columns:fit-content(38%) minmax(90px,1fr) max-content max-content;column-gap:14px}.dashboard-shell .shell-quality-bars.is-lost .shell-quality-bar{column-gap:14px}.dashboard-shell .shell-lost-head{grid-column:1/-1;grid-template-columns:subgrid;border-bottom:1px solid var(--line);color:var(--muted);white-space:nowrap;column-gap:14px;margin-bottom:2px;padding:0 8px 6px;font-size:11.5px;font-weight:700;display:grid}.dashboard-shell .shell-lost-head span:nth-child(n+3){text-align:right}.dashboard-shell .shell-quality-bar>b.shell-lost-count{color:var(--ink-2);font-weight:600}.dashboard-shell .shell-quality-bars.is-lost+h2{margin-top:22px}.dashboard-shell .shell-lost .panel>h2+.note+.shell-lost-quality{margin-top:2px}.dashboard-shell td.l>.shell-text-button{text-align:left}.dashboard-shell .shell-chart-scroll{padding-top:14px}.dashboard-shell .shell-chart-scroll svg{overflow:visible}.dashboard-shell .shell-chart-tip{top:18px}.dashboard-shell .shell-pace-bars{flex-direction:column;gap:4px;display:flex}.dashboard-shell .shell-pace-bars>.bar{width:100%;font:inherit;color:inherit;text-align:left;background:0 0;border:0;border-radius:6px;grid-template-columns:clamp(165px,34%,220px) minmax(0,1fr) 124px;padding:4px 6px;font-size:13px}.dashboard-shell .shell-pace-bars>.bar:hover{background:var(--surface-2)}.dashboard-shell .shell-pace-bars .lab{color:var(--ink);align-items:center;gap:6px;font-weight:700;display:flex;overflow:hidden}.dashboard-shell .shell-pace-bars .lab .rkb{flex-shrink:0;margin-left:0}.dashboard-shell .shell-pace-bars .tr{background:var(--mute-bg);border-radius:6px;height:12px}.dashboard-shell .shell-pace-bars .tr i{border-radius:6px}.dashboard-shell .shell-pace-bars .val{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:600}.dashboard-shell .shell-pace-bars .val b{color:var(--ink);font-weight:800}.dashboard-shell .shell-pace-bars-sep{color:var(--muted);margin:12px 0 4px;font-size:12.5px;font-weight:800}@media (max-width:760px){.dashboard-shell .shell-pace-bars>.bar{grid-template-columns:150px minmax(0,1fr) 110px}}.shell-chart-scroll svg.shell-hbars{max-height:none}.shell-hbars .shell-axis-label{fill:var(--ink-2);font-size:12px}.shell-hbars .shell-hbar-value{fill:var(--ink);font-size:10.5px;font-weight:700}.shell-hbars g[role=button]{cursor:pointer}.shell-hbars g[role=button]:hover .shell-bar,.shell-hbars g[role=button]:focus .shell-bar{filter:brightness(.9)}.dashboard-shell .shell-preview{background:var(--brass-bg,var(--warn-bg));color:var(--ink);border:1px solid var(--brass,var(--warn))}.dashboard-shell .shell-preview a{color:var(--ink);margin-left:6px;font-weight:700;text-decoration:underline}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}
+</style>
+<style>
+/* BDE View additions, built only from the BD Dashboard's tokens */
+.q1{background:#005c83;color:#fff}.q2{background:#b5dce1;color:#12303a}.q3{background:#f2ce3d;color:#12303a}.q4{background:#f9972b;color:#12303a}.q0{background:var(--mute-bg);color:var(--muted)}
+.lic[data-drill]:hover{border-color:var(--sea)}
+.lic .badge{cursor:pointer}
+.reason{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.reason:first-of-type{border-top:0}
+.kc .sub2{color:var(--muted);font-size:12px;font-weight:600}
+.heat td[data-drill]:hover{outline:2px solid var(--sea);outline-offset:-2px}
+tr.me td{background:color-mix(in srgb,var(--sea) 14%,transparent)!important;font-weight:800}
+.dr-body td a{font-weight:700}
+.lic .row b .chip2.q1{color:#fff}.lic .row b .chip2.q2,.lic .row b .chip2.q3,.lic .row b .chip2.q4{color:#12303a}
+.panel.pace{margin-bottom:14px}
+#shopBtn{min-width:220px;max-width:320px}
+.pop .opts button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.pop .opts button small{color:var(--muted);margin-left:auto;font-weight:600;white-space:nowrap}
+.pop .opts button:hover,.pop .opts button.act{background:var(--surface-2)}
+.pop .opts button.cur{color:var(--sea)}
+.drviews{display:flex;flex-wrap:wrap;gap:8px;padding:12px 22px 0}
+.drviews .btn[aria-pressed=true]{border-color:var(--harbor);box-shadow:inset 0 0 0 1px var(--harbor)}
+.mast h1 small{font-weight:600;opacity:.7;font-size:13px;margin-left:8px}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div><h1>BDE View<small id="shopName"></small></h1><div class="sub" id="mastSub">Loading…</div></div>
+  <div class="grow"></div>
+  <button class="btn" id="refreshBtn" title="Pull the latest data from Neon">Refresh</button>
+</div></header>
+<div class="filters"><div class="wrap">
+  <div class="f"><span>Region</span><select class="sel" id="fRegion" aria-label="Region filter"><option value="">All regions</option></select></div>
+  <div class="f"><span>Shop</span><select class="sel" id="fShop" aria-label="Shop filter"><option value="">All shops</option></select></div>
+  <div class="f"><span>Rep</span><div class="ms" id="shopMs"><button type="button" id="shopBtn" aria-haspopup="listbox">Loading…</button><div class="pop" id="shopPop" hidden><input type="search" id="shopQ" placeholder="Search rep, shop or region" aria-label="Search reps" autocomplete="off"><div class="opts" id="shopOpts" role="listbox"></div></div></div></div>
+  <div class="f" id="frameBox"><span>Time frame</span><div class="seg" id="frames"></div></div>
+</div></div>
+<main class="wrap">
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <p class="drhint">Click any number to see how it's calculated and the deals behind it.</p>
+  <div id="view"><div class="loading">Loading your numbers…</div></div>
+  <div class="foot" id="foot"></div>
+</main>
+<div class="dr-back" id="dr" hidden>
+  <div class="dr" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+    <div class="dr-head"><div><h2 id="drTitle"></h2><p id="drSub"></p></div><button class="btn" id="drClose">Close</button></div>
+    <div class="dr-calc" id="drCalc"></div>
+    <div class="drviews" id="drViews" hidden></div><div class="dr-tools"><input class="search" id="drSearch" type="search" placeholder="Search"><span class="grow"></span><span class="dim" id="drCount"></span><button class="btn" id="drCsv">Download CSV</button></div>
+    <div class="dr-body"><table id="drTbl"></table></div>
+  </div>
+</div>
+<style>
+/* v5: one-row scorecard, active pipeline, closing, lost deals */
+:root{--ap:#8fc1e3;--ap-ink:#2b6e99;--c-sig:#1e9a6a;--c-out:#3a9c9f;--c-work:#8fc1e3;--c-lost:#cc3f55;--c-oth:#b9c7cc}
+@media (prefers-color-scheme:dark){:root{--ap:#4f8fb8;--ap-ink:#9fd0f0;--c-sig:#3cc08b;--c-out:#5fc0c2;--c-work:#4f8fb8;--c-lost:#ee6b80;--c-oth:#4a6570}}
+.lic-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lic-grid .lic{padding:11px 12px;min-width:0}
+.lic-grid .lic h3{font-size:13px;line-height:1.25;min-height:2.5em}
+.lic-grid .lic .big b{font-size:24px}
+.lic-grid .lic .lbl{font-size:11.5px}
+@media (max-width:1250px){.lic-grid .lic .big b{font-size:20px}.lic-grid .lic .badge{font-size:15px;padding:4px 7px}.lic-grid .lic h3{font-size:12.5px}}@media (max-width:760px){.lic-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.cardhead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 16px;margin-bottom:8px}
+.cardhead h2{margin:0}
+.cardtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cardtools .lab2{font-size:12px;color:var(--muted);font-weight:700}
+.vchart{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 6px;margin-top:10px}
+.vchart .yax{position:relative;height:220px;font-size:11px;color:var(--muted)}
+.vchart .yax span{position:absolute;right:0;transform:translateY(50%)}
+.vchart .plot{position:relative;height:220px;border-bottom:1px solid var(--line)}
+.vchart .plot .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.vchart .cols{position:absolute;inset:0;display:flex;align-items:flex-end;gap:10px;padding:0 6px}
+.vchart .col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;border-radius:6px 6px 0 0}
+.vchart .col:hover{background:var(--surface-2)}
+.vchart .col .v{font-size:12px;font-weight:800;margin-bottom:3px;white-space:nowrap}
+.vchart .col .b{width:min(78%,72px);background:var(--ap);border-radius:4px 4px 0 0;min-height:1px}
+.vchart .col .stk{width:min(78%,60px);display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden}
+.vchart .col .stk i{display:block;width:100%}
+.vchart .col .stk i:hover{filter:brightness(1.12)}
+.vchart .xl{grid-column:2;display:flex;gap:10px;padding:6px 6px 0}
+.vchart .xl span{flex:1;min-width:0;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.hstk{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.hstk .r{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px}
+.hstk .r .lab{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hstk .r .tr{display:flex;height:20px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.hstk .r .tr i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;cursor:pointer;min-width:0;overflow:hidden}
+.hstk .r .tr i:hover{filter:brightness(1.12)}
+.hstk .r .tot{text-align:right;font-weight:800}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);font-weight:600}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dltools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.dltools input{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:7px 10px;font-size:13px;min-width:220px}
+#dlTbl th{cursor:pointer;user-select:none}
+#dlTbl th[data-dir=asc]:after{content:" ▲";font-size:9px}
+#dlTbl th[data-dir=desc]:after{content:" ▼";font-size:9px}
+.outc{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.outc.sig{background:var(--good-bg);color:var(--good)}.outc.lost{background:var(--bad-bg);color:var(--bad)}.outc.act{background:var(--mute-bg);color:var(--ap-ink)}.outc.oth{background:var(--mute-bg);color:var(--muted)}
+.qbig{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;cursor:pointer}
+.g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media (max-width:900px){.g21{grid-template-columns:1fr}.hstk .r{grid-template-columns:110px minmax(0,1fr) 36px}}
+.bar .tr i.gray{background:var(--c-oth)!important}
+.ph-head{display:flex;align-items:center;gap:8px}.ph-head h2{margin:0}
+.phsum{margin:10px 0 0;font-size:12.5px;color:var(--muted)}.phsum b{color:var(--ink)}.phsum i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 2px}
+.phctl{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:10px}.phctl .seg{flex-wrap:wrap}
+.phtools{display:flex;gap:8px;align-items:center;margin-top:6px}
+.lgdb{display:flex;gap:6px}.lgdb .btn{cursor:default;display:inline-flex;align-items:center;gap:6px}.lgdb i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.pch .col .stk{width:66%}
+.vchart .col.dimc{opacity:.35}.vchart .col.selc .stk{box-shadow:0 0 0 2px var(--harbor)}
+.chipx{border:0;background:none;cursor:pointer;margin-left:6px;padding:0;font-weight:800;color:inherit}
+@media (max-width:760px){.phctl{align-items:flex-start}}
+.pace .stats{grid-template-columns:repeat(7,minmax(0,1fr))}.pace .stats>div{padding:14px 14px}@media (max-width:1000px){.pace .stats{grid-template-columns:repeat(4,minmax(0,1fr))}.pace .stats>div:nth-child(3n){border-right:1px solid var(--line)}.pace .stats>div:nth-child(4n){border-right:0}}@media (max-width:560px){.pace .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pace .stats>div:nth-child(n){border-right:0}}
+/* v6: rep view + Commission */
+.filters .sel{min-width:140px;max-width:250px}
+.tf.est{background:var(--warn-bg);color:var(--warn)}
+.tile b small{font-size:12px;color:var(--muted);font-weight:700}
+.accrow{margin:14px 0 6px}
+.acchead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-bottom:7px}
+.accbar{position:relative;height:14px;background:var(--surface-2);border-radius:7px;border:1px solid var(--line)}
+.accbar i{position:absolute;left:0;top:0;bottom:0;background:var(--sea);border-radius:7px}
+.accbar u{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);opacity:.55}
+.accbar u.t{background:var(--brass);opacity:.95}
+.acclbl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:7px}
+.cm-foot{margin-top:14px}
+.ms .opts small{white-space:normal}
+.pvbox{background:var(--warn-bg);color:var(--ink);border:1px solid var(--warn);border-radius:10px;padding:12px 16px;font-size:13.5px}
+.pvin{display:inline-flex;gap:6px;align-items:center;margin-left:8px;white-space:nowrap;color:var(--ink)}
+.pvin input{width:90px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--surface);color:var(--ink)}
+</style>
+<script>/* BDE View calculation engine. Pure functions, no DOM.
+   Every rule follows DATA-AND-METRICS-GUIDE V2 (BD Dashboard, 1 Dec 2026). Section numbers in comments. */
+(function (G) {
+  "use strict";
+  const DAY = 86400000;
+  const OPEN_STAGES = ["Leads - Not Contacted", "Contacted Leads", "Follow-up At a Later Time", "Overdue", "Rental Agreement Sent"];
+  const SGL = ["Internal Referral", "Addition or Return", "Cold Outreach", "Owner Referral", "HOA/CAM", "Realtor Referral", "Events"];
+  const MGL = ["Direct Mail", "Online", "Ads", "Email Mktg", "Physical Ads", "Previous Guest"];
+
+  /* ---------- days (7.1, 7.2) ---------- */
+  const toDay = (y, m, d) => Math.round(Date.UTC(y, m, d) / DAY);
+  const ymd = (n) => { const t = new Date(n * DAY); return [t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()]; };
+  const mStart = (n) => { const [y, m] = ymd(n); return toDay(y, m, 1); };
+  const mEnd = (n) => { const [y, m] = ymd(n); return toDay(y, m + 1, 1) - 1; };
+  const addMonths = (n, k) => { const [y, m] = ymd(n); return toDay(y, m + k, 1); };
+  const mKey = (n) => { const [y, m] = ymd(n); return y + "-" + String(m + 1).padStart(2, "0"); };
+  const shiftYear = (n) => { const [y, m, d] = ymd(n); return toDay(y - 1, m, d); };
+  const wdBefore = (n) => { const f = Math.floor(n / 7), r = n - f * 7; return f * 5 + [0, 1, 2, 2, 2, 3, 4, 5][r]; };
+  const wd = (a, b) => (b < a ? 0 : wdBefore(b + 1) - wdBefore(a));
+  const localToday = () => { const d = new Date(); return toDay(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const median = (arr) => {
+    if (!arr.length) return null;
+    const s = arr.slice().sort((a, b) => a - b), h = s.length >> 1;
+    return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+  };
+  const pctIdx = (sorted, p) => sorted[Math.floor(p * (sorted.length - 1))];
+  const isIntegrated = (o) => o.s != null && o.s < o.c;
+
+  /* ---------- time frames (7.3) ---------- */
+  const FRAMES = [["mtd", "This month"], ["lm", "Last month"], ["qtd", "QTD"], ["tq", "This quarter"], ["lq", "Last quarter"], ["ytd", "YTD"], ["ty", "This year"], ["ttm", "TTM"]];
+  function periodFor(key, today) {
+    const [y, m] = ymd(today), q = Math.floor(m / 3) * 3;
+    const r = {
+      mtd: [toDay(y, m, 1), toDay(y, m + 1, 1) - 1],
+      lm: [toDay(y, m - 1, 1), toDay(y, m, 1) - 1],
+      qtd: [toDay(y, q, 1), toDay(y, m + 1, 1) - 1],
+      tq: [toDay(y, q, 1), toDay(y, q + 3, 1) - 1],
+      lq: [toDay(y, q - 3, 1), toDay(y, q, 1) - 1],
+      ytd: [toDay(y, 0, 1), toDay(y, m + 1, 1) - 1],
+      ty: [toDay(y, 0, 1), toDay(y + 1, 0, 1) - 1],
+      ly: [toDay(y - 1, 0, 1), toDay(y, 0, 1) - 1],
+      ttm: [toDay(y, m - 11, 1), toDay(y, m + 1, 1) - 1],
+    }[key] || [toDay(y, m, 1), toDay(y, m + 1, 1) - 1];
+    return windowFor(r[0], r[1], today, key);
+  }
+  function windowFor(start, end, today, key) {
+    return { key: key || "custom", start, end, asOf: Math.min(today, end), elapsedEnd: end < today ? end : today - 1, ongoing: end >= today };
+  }
+
+  /* ---------- payload decode (6) ---------- */
+  function decode(p) {
+    if (!p || !Array.isArray(p.rows) || !Array.isArray(p.shops)) throw new Error("The data payload is missing rows or shops.");
+    const shopSet = new Set(p.shops.map((s) => s.shop));
+    const due = new Map((p.due || []).map((d) => [d[0], d[1]]));
+    const opps = [];
+    for (const r of p.rows) {
+      if (r[5] == null || !shopSet.has(r[1])) continue;
+      opps.push({ id: r[0], shop: r[1], name: r[2] || "", stage: r[3], status: r[4], c: r[5], s: r[6], ra: r[7], v: r[8], beds: r[9], lost: r[10],
+        src: r[11] || "Unknown", slk: r[12], ft: r[13] == null ? null : Number(r[13]), prior: !!Number(r[14] || 0), bulk: !!Number(r[15] || 0), lsb: !!r[16], sr: r[17], loc: r[18], due: due.has(r[0]) ? due.get(r[0]) : null });
+    }
+    const budget = {};
+    for (const [shop, month, units] of p.budget || []) { (budget[shop] ||= {})[month] = Number(units) || 0; }
+    const calls = (p.calls || []).map((c) => ({ shop: c[0], d: c[1], overall: c[2], rapport: c[3], diagnosis: c[4], cash: c[5], care: c[6], communication: c[7], closing: c[8] }));
+    const rproj = (p.rproj || []).map((r) => ({ id: r[0], shop: r[1], d: r[2], name: r[3], v: r[4], loc: r[5] }));
+    const notfit = (p.notfit || []).map((n) => ({ shop: n[0], d: n[1], src: n[2], n: Number(n[3]) || 0 }));
+    return { opps, budget, calls, rproj, notfit, shops: p.shops.slice(), generatedAt: p.generatedAt, dataLoadedAt: p.dataLoadedAt, touchRefreshedAt: p.touchRefreshedAt };
+  }
+
+  /* ---------- engine ---------- */
+  function createEngine(payload, today) {
+    const D = decode(payload);
+    today = today == null ? localToday() : today;
+    const shopsAll = D.shops.map((s) => s.shop);
+    const byShop = {}, callsBy = {}, rprojBy = {}, notfitBy = {};
+    for (const s of shopsAll) { byShop[s] = []; callsBy[s] = []; rprojBy[s] = []; notfitBy[s] = []; }
+    for (const o of D.opps) byShop[o.shop].push(o);
+    for (const c of D.calls) callsBy[c.shop] && callsBy[c.shop].push(c);
+    for (const r of D.rproj) rprojBy[r.shop] && rprojBy[r.shop].push(r);
+    for (const n of D.notfit) notfitBy[n.shop] && notfitBy[n.shop].push(n);
+
+    /* 7.5 month-end-weighted signing curve */
+    const tm = mStart(today), oldest = addMonths(tm, -24);
+    const months = new Map();
+    for (const o of D.opps) {
+      if (o.s == null || o.s < oldest || o.s >= tm) continue;
+      const ms = mStart(o.s);
+      let rec = months.get(ms); if (!rec) months.set(ms, (rec = []));
+      rec.push(wd(ms, o.s) / wd(ms, mEnd(ms)));
+    }
+    const curveMonths = [...months.values()].filter((a) => a.length >= 20).map((a) => a.sort((x, y) => x - y));
+    const curveMemo = new Map();
+    function curve(e, n) {
+      if (e <= 0) return 0;
+      if (e >= n) return 1;
+      if (!curveMonths.length) return e / n;
+      const k = e * 100 + n; if (curveMemo.has(k)) return curveMemo.get(k);
+      const x = e / n + 1e-9; let sum = 0;
+      for (const a of curveMonths) { let lo = 0, hi = a.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (a[mid] <= x) lo = mid + 1; else hi = mid; } sum += lo / a.length; }
+      const v = sum / curveMonths.length; curveMemo.set(k, v); return v;
+    }
+
+    /* 7.6 budget for a window */
+    function budgetFor(shops, start, end, elapsedEnd) {
+      let full = 0, exp = 0;
+      for (let ms = mStart(start); ms <= end; ms = addMonths(ms, 1)) {
+        const me = mEnd(ms), key = mKey(ms);
+        let b = 0; for (const s of shops) b += (D.budget[s] && D.budget[s][key]) || 0;
+        if (!b) continue;
+        const wm = wd(ms, me), first = Math.max(start, ms);
+        const a0 = wd(ms, first - 1), a1 = wd(ms, Math.min(end, me));
+        const ae = elapsedEnd < first ? a0 : Math.min(wd(ms, Math.min(elapsedEnd, me)), a1);
+        full += b * Math.max(curve(a1, wm) - curve(a0, wm), 0);
+        exp += b * Math.max(curve(ae, wm) - curve(a0, wm), 0);
+      }
+      return { full, exp };
+    }
+    function budgetBreakdown(shops, start, end, elapsedEnd) {
+      const out = [];
+      for (let ms = mStart(start); ms <= end; ms = addMonths(ms, 1)) {
+        const me = mEnd(ms), key = mKey(ms);
+        let b = 0; for (const s of shops) b += (D.budget[s] && D.budget[s][key]) || 0;
+        const wm = wd(ms, me), first = Math.max(start, ms);
+        const a0 = wd(ms, first - 1), a1 = wd(ms, Math.min(end, me));
+        const ae = elapsedEnd < first ? a0 : Math.min(wd(ms, Math.min(elapsedEnd, me)), a1);
+        const fShare = Math.max(curve(a1, wm) - curve(a0, wm), 0), eShare = Math.max(curve(ae, wm) - curve(a0, wm), 0);
+        out.push({ ms, key, budget: b, wm, a0, a1, ae, fShare, eShare, full: b * fShare, exp: b * eShare });
+      }
+      return out;
+    }
+    const hasBudgetMonth = (shop, ms) => !!(D.budget[shop] && D.budget[shop][mKey(ms)]);
+
+    /* basic counts (8.1) */
+    const inW = (d, a, b) => d != null && d >= a && d <= b;
+    const signups = (opps, a, b) => opps.filter((o) => inW(o.s, a, b));
+    const created = (opps, a, b) => opps.filter((o) => inW(o.c, a, b));
+    const signDays = (sigs) => sigs.filter((o) => o.s > o.c).map((o) => o.s - o.c);
+
+    /* 8.3 response time */
+    const eligibleOpps = (opps, a, b) => opps.filter((o) => inW(o.c, a, b) && o.ft != null && o.ft >= 1 && !o.prior && !o.bulk && !isIntegrated(o));
+    const eligibleMins = (opps, a, b) => opps.filter((o) => inW(o.c, a, b) && o.ft != null && o.ft >= 1 && !o.prior && !o.bulk && !isIntegrated(o)).map((o) => o.ft);
+    function responseCap(minsList) {
+      const all = [].concat(...minsList).sort((x, y) => x - y);
+      return all.length ? Math.min(4320, pctIdx(all, 0.95)) : 4320;
+    }
+    const cappedMedian = (mins, cap) => median(mins.map((x) => Math.min(x, cap)));
+
+    /* 8.7 call score */
+    function callAvg(shop, a, b, key = "overall") {
+      const v = callsBy[shop].filter((c) => inW(c.d, a, b) && c[key] != null).map((c) => Number(c[key]));
+      return { avg: v.length ? v.reduce((x, y) => x + y, 0) / v.length : null, n: v.length };
+    }
+
+    /* 8.9 pipeline sufficiency */
+    const t12cache = {};
+    function t12(shop) {
+      if (t12cache[shop]) return t12cache[shop];
+      const a = today - 364, opps = byShop[shop];
+      const sig = signups(opps, a, today), opp = created(opps, a, today);
+      const days = signDays(sig).sort((x, y) => x - y);
+      return (t12cache[shop] = { sig: sig.length, opp: opp.length, conv: opp.length ? sig.length / opp.length : 0, p75: days.length ? pctIdx(days, 0.75) : 30 });
+    }
+    function sufficiency(shop, ps, pe) {
+      const bud = budgetFor([shop], ps, pe, pe).full;
+      const signed = signups(byShop[shop], ps, Math.min(pe, today)).length;
+      let counted = 0; const deals = [];
+      const t = t12(shop);
+      if (pe >= today) {
+        for (const o of byShop[shop]) {
+          if (o.status !== "open" || !OPEN_STAGES.includes(o.stage)) continue;
+          let ok;
+          if (o.stage === "Follow-up At a Later Time" && o.due != null) ok = o.due >= today && o.due <= pe;
+          else {
+            const win = ["Leads - Not Contacted", "Contacted Leads", "Rental Agreement Sent"].includes(o.stage) ? Math.max(t.p75, 45) : t.p75;
+            ok = Math.max(today, ps) - o.c <= win;
+          }
+          if (ok) { counted++; deals.push(o); }
+        }
+      }
+      const exp = counted * t.conv;
+      return { bud, signed, counted, conv: t.conv, p75: t.p75, exp, value: bud > 0 ? (signed + exp) / bud : null, deals };
+    }
+
+    /* 8.10 realtor projection coverage */
+    let rpcAll = null;
+    function rpcModel() {
+      if (rpcAll) return rpcAll;
+      const a = today - 364, a30 = today - 29, per = {};
+      let P = 0, RS = 0, RL = 0;
+      for (const s of shopsAll) {
+        const p12 = rprojBy[s].filter((r) => inW(r.d, a, today)).length;
+        const sent30 = rprojBy[s].filter((r) => inW(r.d, a30, today)).length;
+        const sig = signups(byShop[s], a, today);
+        const rrSig12 = sig.filter((o) => o.src === "Realtor Referral").length;
+        const rrLeads12 = created(byShop[s], a, today).filter((o) => o.src === "Realtor Referral").length;
+        per[s] = { p12, sent30, sig12: sig.length, rrSig12, rrLeads12 };
+        P += p12; RS += rrSig12; RL += rrLeads12;
+      }
+      const Y = P ? RS / P : 0, YL = P ? RL / P : 0;
+      for (const s of shopsAll) {
+        const r = per[s];
+        const loaded = Object.values(D.budget[s] || {}).filter((x) => x > 0);
+        const avgB = loaded.length ? loaded.reduce((x, y) => x + y, 0) / loaded.length : 0;
+        let budget3 = 0;
+        for (let k = 1; k <= 3; k++) { const ms = addMonths(tm, k); budget3 += hasBudgetMonth(s, ms) ? D.budget[s][mKey(ms)] : avgB; }
+        r.ySig = (r.rrSig12 + 200 * Y) / (r.p12 + 200);
+        r.share = r.sig12 ? r.rrSig12 / r.sig12 : 0;
+        r.budget3 = budget3;
+        r.need = r.ySig > 0 ? (budget3 * r.share) / 3 / r.ySig : null;
+        r.eligible = r.share >= 0.05 && r.need > 0;
+        r.coverage = r.eligible ? r.sent30 / r.need : null;
+        r.leadYield = r.p12 ? r.rrLeads12 / r.p12 : null;
+        r.lowYield = r.p12 >= 100 && r.leadYield < YL / 2;
+      }
+      return (rpcAll = { per, Y, YL });
+    }
+
+    /* ranking (8.11) */
+    function rankValues(vals, dir) { // dir 1 = higher is better, -1 = lower is better
+      const idx = vals.map((v, i) => [v, i]).filter(([v]) => v != null && !Number.isNaN(v)).sort((x, y) => (dir > 0 ? y[0] - x[0] : x[0] - y[0]));
+      const out = vals.map(() => idx.length + 1);
+      idx.forEach(([v, i], k) => { out[i] = k > 0 && idx[k - 1][0] === v ? out[idx[k - 1][1]] : k + 1; });
+      return out;
+    }
+    const tierOf = (rank, n) => (rank <= Math.ceil(n / 3) ? "Top third" : rank <= Math.ceil((2 * n) / 3) ? "Middle third" : "Bottom third");
+
+    /* leading indicators across every shop for a window */
+    function liCompute(a, b, suffRange) {
+      const rows = shopsAll.map((s) => ({ shop: s }));
+      const mins = shopsAll.map((s) => eligibleMins(byShop[s], a, b));
+      const cap = responseCap(mins);
+      const rpc = rpcModel();
+      rows.forEach((r, i) => {
+        const s = r.shop, opps = byShop[s];
+        const sig = signups(opps, a, b), opp = created(opps, a, b);
+        const bud = budgetFor([s], a, b, b).full;
+        r.call = callAvg(s, a, b).avg;
+        r.resp = cappedMedian(mins[i], cap); r.respN = mins[i].length; r.respAtCap = r.resp != null && r.resp >= cap;
+        r.sgl = bud > 0 ? opp.filter((o) => SGL.includes(o.src)).length / bud : null;
+        r.sglN = opp.filter((o) => SGL.includes(o.src)).length;
+        r.tts = median(signDays(sig));
+        const su = sufficiency(s, suffRange[0], suffRange[1]); r.suff = su.value; r.suffD = su;
+        r.rpc = rpc.per[s].coverage;
+        r.att = bud > 0 ? sig.length / bud : null;
+        r.conv = opp.length ? sig.length / opp.length : null;
+        r.signed = sig.length; r.opps = opp.length; r.bud = bud;
+      });
+      const n = rows.length;
+      const rk = { call: rankValues(rows.map((r) => r.call), 1), resp: rankValues(rows.map((r) => r.resp), -1), sgl: rankValues(rows.map((r) => r.sgl), 1),
+        tts: rankValues(rows.map((r) => r.tts), -1), suff: rankValues(rows.map((r) => r.suff), 1), rpc: rankValues(rows.map((r) => r.rpc), 1) };
+      const rpcN = rows.filter((r) => r.rpc != null).length;
+      rows.forEach((r, i) => {
+        r.rank = { call: rk.call[i], resp: rk.resp[i], sgl: rk.sgl[i], tts: rk.tts[i], suff: rk.suff[i], rpc: r.rpc != null ? rk.rpc[i] : null };
+        const four = rk.resp[i] + rk.sgl[i] + rk.tts[i] + rk.suff[i];
+        r.avgRank = r.rpc != null ? (four + rk.rpc[i]) / 5 : four / 4;
+      });
+      const ov = rankValues(rows.map((r) => r.avgRank), -1);
+      rows.forEach((r, i) => { r.overall = ov[i]; r.tier = tierOf(ov[i], n); });
+      return { rows, n, rpcN, cap, get: (s) => rows.find((r) => r.shop === s) };
+    }
+
+    /* 8.13 rank badge for a time frame */
+    function rankBadge(pr) {
+      const a = pr.start, b = pr.asOf;
+      const mins = shopsAll.map((s) => eligibleMins(byShop[s], a, b)), cap = responseCap(mins);
+      const rows = shopsAll.map((s, i) => {
+        const sig = signups(byShop[s], a, b).length, opp = created(byShop[s], a, b).length;
+        const bf = budgetFor([s], pr.start, pr.end, pr.elapsedEnd), den = pr.ongoing ? bf.exp : bf.full;
+        return { shop: s, att: den > 0 ? sig / den : null, resp: cappedMedian(mins[i], cap), conv: opp ? sig / opp : null, opps: opp, sig };
+      });
+      return overallRank(rows, [["att", 1], ["resp", -1], ["opps", 1], ["sig", 1]]);
+    }
+    function overallRank(rows, spec) {
+      const ranks = spec.map(([k, d]) => rankValues(rows.map((r) => r[k]), d));
+      rows.forEach((r, i) => { r.ranks = {}; spec.forEach(([k], j) => (r.ranks[k] = ranks[j][i])); r.avgRank = ranks.reduce((t, rr) => t + rr[i], 0) / spec.length; });
+      const ov = rankValues(rows.map((r) => r.avgRank), -1);
+      rows.forEach((r, i) => (r.overall = ov[i]));
+      return { rows, n: rows.length, get: (s) => rows.find((r) => r.shop === s) };
+    }
+
+    /* 8.12 BD leaderboard for one calendar month */
+    function leaderboard(ms) {
+      const me = mEnd(ms), b = Math.min(me, today);
+      const mins = shopsAll.map((s) => eligibleMins(byShop[s], ms, b)), cap = responseCap(mins);
+      const rows = shopsAll.map((s, i) => {
+        const sig = signups(byShop[s], ms, b).length, opp = created(byShop[s], ms, b).length, bud = budgetFor([s], ms, me, me).full;
+        return { shop: s, att: bud > 0 ? sig / bud : null, resp: cappedMedian(mins[i], cap), conv: opp ? sig / opp : null, opps: opp, sig };
+      });
+      return overallRank(rows, [["att", 1], ["resp", -1], ["opps", 1], ["sig", 1]]);
+    }
+
+    /* 8.2 pace for one shop and window */
+    function pace(shop, pr) {
+      const opps = byShop[shop];
+      const sig = signups(opps, pr.start, pr.asOf), opp = created(opps, pr.start, pr.asOf);
+      const bf = budgetFor([shop], pr.start, pr.end, pr.elapsedEnd);
+      const out = activeAgreements(shop).active.length;
+      const signed = sig.length, p = bf.exp > 0 ? signed / bf.exp : null;
+      const remainingWd = pr.ongoing ? wd(today, pr.end) : 0;
+      const needed = Math.max(bf.full - signed, 0);
+      const ly = { start: shiftYear(pr.start), asOf: shiftYear(pr.asOf) };
+      return { signed, opps: opp.length, sig, opp, budget: bf.full, expected: bf.exp, pace: p, graded: bf.exp >= 1.5,
+        attainment: bf.full > 0 ? signed / bf.full : null, projected: pr.ongoing ? (p != null ? p * bf.full : null) : signed,
+        vsExpected: signed - bf.exp, needed, remainingWd, perDay: remainingWd ? needed / remainingWd : null,
+        agreementsOut: out, ifAllSign: bf.full > 0 ? (signed + out) / bf.full : null,
+        conv: opp.length ? signed / opp.length : null, revenue: sig.reduce((t, o) => t + (Number(o.v) || 0), 0),
+        lySigned: signups(opps, ly.start, ly.asOf).length, lyOpps: created(opps, ly.start, ly.asOf).length };
+    }
+
+    /* 8.14 signups = pipeline x conversion */
+    function split(shop, pr) {
+      const P = pace(shop, pr), t = t12(shop);
+      const uc = t.conv;
+      const needed = P.budget > 0 && uc > 0 ? P.expected / uc : null;
+      const pi = needed ? P.opps / needed : null;
+      const ci = uc > 0 && P.conv != null ? P.conv / uc : null;
+      const graded = P.budget > 0 && P.graded && pi != null && ci != null;
+      const pShort = pi != null && pi < 0.95, cShort = ci != null && ci < 0.95;
+      const label = !graded ? "Not graded" : pShort && cShort ? "Both short" : pShort ? "Pipeline short" : cShort ? "Conversion short" : "Both healthy";
+      const li = liCompute(pr.start, pr.asOf, [pr.start, pr.end]), me = li.get(shop), half = li.n / 2;
+      const pipeR = [], convR = [];
+      if (needed != null) pipeR.push({ bad: P.opps < needed, text: `${fmtN(P.opps)} ${P.opps === 1 ? "opportunity" : "opportunities"} created vs ${fmtN(needed, 1)} needed for this pace` });
+      if (me.rank.sgl > half) pipeR.push({ bad: true, text: `Self-generated leads per budgeted unit ranks ${me.rank.sgl} of ${li.n}` });
+      if (P.lyOpps && P.opps < P.lyOpps) pipeR.push({ bad: true, text: `Opportunities down vs same dates last year (${fmtN(P.opps)} vs ${fmtN(P.lyOpps)})` });
+      if (me.suff != null && me.suff < 0.8) pipeR.push({ bad: true, text: `Pipeline sufficiency is ${fmtP(me.suff)} for this period` });
+      if (P.conv != null && uc > 0) convR.push({ bad: P.conv < uc, text: `Conversion ${fmtP(P.conv)} vs your usual ${fmtP(uc)} (last 12 months)` });
+      if (me.rank.resp > half) convR.push({ bad: true, text: `Response time ranks ${me.rank.resp} of ${li.n}` });
+      if (me.rank.call > half) convR.push({ bad: true, text: `Call score ranks ${me.rank.call} of ${li.n}` });
+      if (me.rank.tts > half) convR.push({ bad: true, text: `Time to sale ranks ${me.rank.tts} of ${li.n}` });
+      return { P, uc, needed, pi, ci, graded, pShort, cShort, label, pipeR, convR, li };
+    }
+
+    /* 8.5 agreements, fresh and open opportunities */
+    function activeAgreements(shop) {
+      const all = byShop[shop].filter((o) => o.stage === "Rental Agreement Sent" && o.status === "open").map((o) => ({ ...o, age: today - (o.ra ?? o.c) }));
+      return { active: all.filter((o) => o.age <= 60), stale: all.filter((o) => o.age > 60) };
+    }
+    function openDeals(shop) { return byShop[shop].filter((o) => o.status === "open" && OPEN_STAGES.includes(o.stage)); }
+    function fresh90(shop) { return openDeals(shop).filter((o) => o.c >= today - 89); }
+    function freshNotContacted(shop) { return byShop[shop].filter((o) => o.status === "open" && OPEN_STAGES.includes(o.stage) && o.stage !== "Rental Agreement Sent" && o.c >= today - 29 && o.ft == null); }
+    function quarterCoverage(shop) {
+      const q = periodFor("tq", today), bf = budgetFor([shop], q.start, q.end, q.elapsedEnd);
+      const so = signups(byShop[shop], q.start, today).length, gap = Math.max(bf.full - so, 0), f = fresh90(shop).length;
+      return { fresh: f, gap, signed: so, budget: bf.full, value: gap > 0 ? f / gap : null };
+    }
+
+    /* 8.15 lead source pacing */
+    function sourcePlan(shop, pr) {
+      const [y, m, d] = ymd(pr.start), a = toDay(y - 1, m, d), b = pr.start - 1;
+      const sigs = signups(byShop[shop], a, b), opps = created(byShop[shop], a, b);
+      const srcs = [...new Set([...SGL, ...MGL, "Unknown"])];
+      const tot = sigs.length;
+      const bf = budgetFor([shop], pr.start, pr.end, pr.elapsedEnd);
+      const rows = srcs.map((src) => {
+        const sg = sigs.filter((o) => o.src === src).length, op = opps.filter((o) => o.src === src).length;
+        return { src, sig: sg, opp: op, share: tot ? sg / tot : 0, conv: op && sg ? Math.min(sg / op, 1) : 0.3 };
+      });
+      const total = Math.round(bf.full);
+      rows.forEach((r) => { r.raw = total * r.share; r.alloc = Math.floor(r.raw); });
+      let left = total - rows.reduce((t, r) => t + r.alloc, 0);
+      rows.slice().sort((x, y) => (y.raw - Math.floor(y.raw)) - (x.raw - Math.floor(x.raw))).forEach((r) => { if (left > 0 && r.share > 0) { r.alloc++; left--; } });
+      const ratio = bf.full > 0 ? bf.exp / bf.full : 0;
+      const ps = signups(byShop[shop], pr.start, pr.asOf), po = created(byShop[shop], pr.start, pr.asOf);
+      rows.forEach((r) => {
+        r.need = r.alloc / r.conv; r.expOpps = r.need * ratio; r.expSig = r.alloc * ratio;
+        r.actOpps = po.filter((o) => o.src === r.src).length; r.actSig = ps.filter((o) => o.src === r.src).length;
+        r.type = SGL.includes(r.src) ? "SGL" : MGL.includes(r.src) ? "MGL" : "Unknown";
+      });
+      return { rows: rows.filter((r) => r.alloc > 0 || r.actOpps > 0 || r.actSig > 0), budget: bf.full, expected: bf.exp };
+    }
+
+    /* monthly grid (8.2) */
+    function monthlyGrid(shop, year) {
+      const out = [];
+      for (let m = 0; m < 12; m++) {
+        const ms = toDay(year, m, 1), me = mEnd(ms);
+        if (ms > today + 400) break;
+        const pr = windowFor(ms, me, today, "m");
+        const bf = budgetFor([shop], ms, me, pr.elapsedEnd), sig = signups(byShop[shop], ms, Math.min(me, today)).length;
+        const current = ms <= today && today <= me, future = ms > today;
+        out.push({ ms, label: new Date(ms * DAY).toLocaleString("en-US", { month: "short", timeZone: "UTC" }), signed: sig, budget: bf.full, expected: bf.exp, current, future,
+          value: future ? null : current ? (bf.exp >= 1.5 ? sig / bf.exp : null) : bf.full > 0 ? sig / bf.full : null });
+      }
+      return out;
+    }
+
+    /* data cleanup for the rep (8.15 data quality, this shop) */
+    function cleanup(shop, a, b) {
+      const sig = signups(byShop[shop], a, b), out = [];
+      const add = (what, list) => list.length && out.push({ what, list });
+      add("Signed with no contract value", sig.filter((o) => !Number(o.v)));
+      add("Signed with no bedrooms", sig.filter((o) => o.beds == null || o.beds === ""));
+      add("Signed with no agreement-sent date", sig.filter((o) => o.ra == null));
+      add("Lead source blank", created(byShop[shop], a, b).filter((o) => o.lsb));
+      add("Signed stage with no sign date", byShop[shop].filter((o) => o.stage === "Rental Agreement Signed" && o.sr == null && inW(o.c, a, b)));
+      add("Agreement out 60+ days", activeAgreements(shop).stale);
+      return out;
+    }
+
+    return { D, today, shopsAll, byShop, callsBy, rprojBy, notfitBy, curve, budgetFor, periodFor: (k) => periodFor(k, today), windowFor: (a, b) => windowFor(a, b, today),
+      signups, created, signDays, eligibleMins, eligibleOpps, budgetBreakdown, isIntegrated, responseCap, cappedMedian, callAvg, t12, sufficiency, rpcModel, rankValues, liCompute, rankBadge, leaderboard,
+      pace, split, activeAgreements, openDeals, fresh90, freshNotContacted, quarterCoverage, sourcePlan, monthlyGrid, cleanup, tierOf };
+  }
+
+  /* ---------- formatting ---------- */
+  function fmtN(v, dp = 0) { if (v == null || Number.isNaN(v)) return "–"; return Number(v).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+  function fmtP(v, dp = 0) { if (v == null || !isFinite(v)) return "–"; return (v * 100).toLocaleString("en-US", { maximumFractionDigits: dp }) + "%"; }
+  function fmtMin(m, atCap) { if (m == null) return "–"; const p = atCap ? "+" : ""; if (m < 60) return Math.round(m) + " min" + p; if (m < 1440) return (m / 60).toFixed(1) + " hr" + p; return (m / 1440).toFixed(1) + " days" + p; }
+  function fmtMoney(v) { if (v == null) return "–"; return "$" + Math.round(v).toLocaleString("en-US"); }
+  function health(v) { if (v == null || !isFinite(v)) return "mute"; return v >= 1 ? "good" : v >= 0.8 ? "warn" : "bad"; }
+  const fmtDay = (n) => (n == null ? "–" : new Date(n * DAY).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }));
+
+  G.BDE = { createEngine, decode, periodFor, windowFor, toDay, ymd, wd, mStart, mEnd, addMonths, median, FRAMES, OPEN_STAGES, SGL, MGL, fmtN, fmtP, fmtMin, fmtMoney, fmtDay, health, localToday };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+/* ---------- Commission estimate engine ----------
+   computePlan is a direct port of Appendix A of the BD Commissions & Accelerator spec
+   (same operation order, first-match lookups, quirks kept). Units come from ContactPoint;
+   each unit is credited to the shop's primary BDE for its RA month (2026 BDE roster). */
+(function (G) {
+  "use strict";
+  function computePlan(units, cfg) {
+    const K = s => (s == null ? "" : String(s)).toLowerCase();
+    const T = s => (s == null ? "" : String(s)).trim();
+    const isNum = x => typeof x === "number" && Number.isFinite(x);
+    const blank = x => x === null || x === undefined || x === "";
+    const dayNo = iso => Math.round(Date.parse(iso + "T00:00:00Z") / 86400000);
+    const NOT = "Not on master";
+    const [P1, P2, P3] = cfg.bandPct, [M1, M2, M3] = cfg.bandMult;
+    const tgt = (q, p) => Math.trunc((q * p) / 100);
+    const special = new Map(); for (const r of cfg.specialPay) if (!special.has(K(r.name))) special.set(K(r.name), r.rule);
+    const shopByKey = new Map(); for (const r of cfg.shops) if (!shopByKey.has(K(r.tabAgentKey))) shopByKey.set(K(r.tabAgentKey), r.code);
+    const tad = [...cfg.tadTier].sort((a, b) => a.beds - b.beds);
+    const bdes = cfg.bdes.filter(b => !blank(b.bde));
+    const bdeExact = new Set(bdes.map(b => K(b.quarter + "|" + b.code + "|" + b.bde)));
+    const bdeAny = new Set(bdes.map(b => K(b.quarter + "|" + b.bde)));
+    const former = new Set(cfg.formerBDE.map(K));
+    const quota = new Map(); for (const q of cfg.quotas) { const k = K(q.code + "|" + q.quarter); quota.set(k, (quota.get(k) || 0) + (isNum(q.budget) ? q.budget : 0)); }
+    const saveCr = new Map(); for (const s of cfg.saveCredit) if (!saveCr.has(K(s.shop))) saveCr.set(K(s.shop), s.credit);
+    const accCredit = new Map(); for (const a of cfg.accelCredit) if (!accCredit.has(K(a.creditKey))) accCredit.set(K(a.creditKey), a.countToward == null ? "" : String(a.countToward));
+    const remap = new Map(); for (const a of cfg.accelRemap) { const k = K(a.quarter + "|" + a.rep + "|" + a.fromCode); if (!remap.has(k)) remap.set(k, a.toCode == null ? "" : String(a.toCode)); }
+    const blocked = (rep, shop) => cfg.payOverrides.some(p => K(p.pay) === "no" && K(p.name) === K(rep) && (K(p.shop) === K(shop) || K(p.shop) === "all shops"));
+
+    const rows = units.map((u, i) => {
+      const r = { ...u };
+      r.rowNo = isNum(u.rowNo) ? u.rowNo : i + 1;
+      r.rep = u.rep == null ? "" : String(u.rep);
+      const d = blank(u.raDate) ? null : u.raDate;
+      r.creditKey = (!blank(u.unitKey) ? String(u.unitKey)
+        : "MANUAL|" + u.shop + "|" + (d || "nodate") + "|" + T(u.propertyName).toLowerCase()) + "|" + r.rep;
+      r.quotaCode = shopByKey.get(K(u.shop + "|" + r.rep)) ?? shopByKey.get(K(u.shop + "|")) ?? u.shop;
+      r.rateRule = r.rep === "" ? NOT : special.has(K(r.rep)) ? special.get(K(r.rep))
+        : (cfg.rateFor(r.rep, d) !== undefined ? "STD" : NOT);
+      r.payOverride = r.rep !== "" && blocked(r.rep, u.shop) ? "No" : "";
+      r.struckY = K(u.struck) === "y";
+      r.raDateOK = d !== null && Number(d.slice(0, 4)) === cfg.planYear;
+      r.eligible = r.rateRule !== NOT && r.payOverride !== "No" && !r.struckY && r.raDateOK;
+      r.bedsUsed = !blank(u.bedsOverride) ? u.bedsOverride : (blank(u.bedrooms) ? "" : u.bedrooms);
+      r.bedsNum = isNum(r.bedsUsed) ? r.bedsUsed : 0;
+      r.hasBeds = isNum(r.bedsUsed);
+      r.isLot = typeof r.bedsUsed === "string" && T(r.bedsUsed).toLowerCase() === "lot";
+      if (r.rateRule === "STD") {
+        const v = cfg.rateFor(r.rep, d);
+        r.rate = isNum(v) ? v : (T(v) !== "" && Number.isFinite(Number(T(v))) ? Number(T(v)) : 0);
+      } else if (r.rateRule === "TAD-TIER" && r.hasBeds) {
+        const x = Math.min(10, r.bedsNum); let p = null;
+        for (const t of tad) if (t.beds <= x) p = t.perBed;
+        r.rate = p === null ? NaN : p;
+      } else r.rate = 0;
+      const split = isNum(u.splitPct) ? u.splitPct : 1;
+      if (!r.eligible) r.calcCommission = 0;
+      else {
+        let base;
+        if (r.isLot) base = cfg.lotAmount;
+        else if (r.rateRule === "ELP-PCT") base = (isNum(u.value) && r.hasBeds) ? u.value * r.bedsNum * cfg.elpRate : 0;
+        else base = r.bedsNum * r.rate;
+        r.calcCommission = base * split;
+      }
+      r.commission = T(u.accelOnly).toUpperCase() === "Y" ? 0 : r.calcCommission;
+      r.month = r.raDateOK ? d.slice(0, 7) : "";
+      r.quarter = r.raDateOK ? d.slice(0, 4) + "-Q" + Math.ceil(Number(d.slice(5, 7)) / 3) : "";
+      r.isSave = T(u.saveKeep).toLowerCase() === "yes";
+      r.isAdd = !r.isSave && !r.struckY && r.raDateOK;
+      r.shopAdd = r.isAdd && !(isNum(u.primaryRow) && u.primaryRow === 0);
+      r.sellerElig = r.isAdd && r.eligible;
+      if (r.quarter === "" || r.rep === "") r.accelCode = r.quotaCode;
+      else if (accCredit.has(K(r.creditKey))) { const c = accCredit.get(K(r.creditKey)); r.accelCode = c === "" ? r.quotaCode : c; }
+      else if (remap.has(K(r.quarter + "|" + r.rep + "|" + r.quotaCode))) { const c = remap.get(K(r.quarter + "|" + r.rep + "|" + r.quotaCode)); r.accelCode = c === "" ? r.quotaCode : c; }
+      else r.accelCode = r.quotaCode;
+      r.seqKey = K(r.accelCode + "|" + r.rep + "|" + r.quarter);
+      r.shopQtrKey = K(r.accelCode + "|" + r.quarter);
+      r.isBDE = r.quarter !== "" && r.rep !== "" && bdeExact.has(K(r.quarter + "|" + r.accelCode + "|" + r.rep));
+      r.isAnyBDE = r.quarter !== "" && r.rep !== "" && (bdeAny.has(K(r.quarter + "|" + r.rep)) || former.has(K(r.rep)));
+      r.countsForBDE = r.sellerElig && r.isBDE;
+      r.orderKey = d !== null ? dayNo(d) * 100000 + (isNum(u.sortOrder) ? u.sortOrder : 50000 + r.rowNo) : 0;
+      r.qtrQuota = r.quarter === "" ? 0 : (quota.get(K(r.accelCode + "|" + r.quarter)) || 0);
+      r.saveCredit = (r.isSave && r.eligible && r.isBDE) ? (saveCr.get(K(u.shop)) ?? 0) : 0;
+      return r;
+    });
+
+    const cfbUnit = new Set(rows.filter(r => r.countsForBDE).map(r => K(r.shop + "|" + r.raDate + "|" + r.propertyName)));
+    for (const r of rows) r.isHelper = r.shopAdd && r.quarter !== "" && !r.isAnyBDE && !cfbUnit.has(K(r.shop + "|" + r.raDate + "|" + r.propertyName));
+    const group = key => { const m = new Map(); for (const r of rows) { const k = r[key]; if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return m; };
+    const bySeq = group("seqKey"), byShopQtr = group("shopQtrKey");
+    const before = (arr, k) => arr.filter(x => x.orderKey < k);
+    const maxSeq = arr => arr.reduce((m, x) => (isNum(x.seqNo) && x.seqNo > m ? x.seqNo : m), 0);
+    const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+
+    for (const r of rows) r.seqNo = r.countsForBDE ? bySeq.get(r.seqKey).filter(x => x.countsForBDE && x.orderKey <= r.orderKey).length : "";
+    for (const r of rows) {
+      if (!r.isHelper) { r.helperCounts = false; continue; }
+      const prior = before(byShopQtr.get(r.shopQtrKey), r.orderKey);
+      const pos = maxSeq(prior.filter(x => x.countsForBDE)) + prior.filter(x => x.isHelper).length + sum(prior, x => x.saveCredit);
+      r.helperCounts = pos < r.qtrQuota;
+    }
+    for (const r of rows) {
+      if (!(r.saveCredit > 0)) { r.saveCounts = false; r.saveCreditUsed = 0; continue; }
+      const priorQ = before(bySeq.get(r.seqKey), r.orderKey), priorS = before(byShopQtr.get(r.shopQtrKey), r.orderKey);
+      const pos = maxSeq(priorQ) + priorS.filter(x => x.helperCounts).length + sum(priorQ, x => x.saveCredit);
+      r.saveCounts = pos < tgt(r.qtrQuota, P1);
+      r.saveCreditUsed = r.saveCounts ? r.saveCredit : 0;
+    }
+    for (const r of rows) {
+      if (!r.countsForBDE) { r.helperCredit = 0; r.saveCreditBefore = 0; r.quotaPosition = ""; r.finalPosition = ""; r.tierReached = 0; r.unitTier = 0; r.band = 0; r.multiplier = 0; r.accelAmount = 0; continue; }
+      const Q = bySeq.get(r.seqKey), S = byShopQtr.get(r.shopQtrKey);
+      r.helperCredit = before(S, r.orderKey).filter(x => x.helperCounts).length;
+      r.saveCreditBefore = sum(before(Q, r.orderKey), x => x.saveCreditUsed);
+      r.quotaPosition = r.seqNo + r.helperCredit + r.saveCreditBefore;
+      r.finalPosition = Q.filter(x => x.countsForBDE).length + S.filter(x => x.helperCounts).length + sum(Q, x => x.saveCreditUsed);
+      const q = r.qtrQuota, t1 = tgt(q, P1), t2 = tgt(q, P2), t3 = tgt(q, P3);
+      r.tierReached = q <= 0 ? 0 : r.finalPosition >= t3 ? 3 : r.finalPosition >= t2 ? 2 : r.finalPosition >= t1 ? 1 : 0;
+      r.unitTier = q <= 0 ? 0 : r.quotaPosition > Math.max(t2, t1 + 1, q + 2) ? 3 : r.quotaPosition > Math.max(t1, q + 1) ? 2 : r.quotaPosition > q ? 1 : 0;
+      r.band = Math.min(r.unitTier, r.tierReached);
+      r.multiplier = [0, M1, M2, M3][r.band];
+      r.accelAmount = r.multiplier * r.calcCommission;
+    }
+    return rows;
+  }
+  const round2 = (x) => Math.sign(x) * Math.round(Number((Math.abs(x) * 100).toPrecision(15))) / 100;
+  const iso = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
+  const qOf = (isoD) => isoD.slice(0, 4) + "-Q" + Math.ceil(Number(isoD.slice(5, 7)) / 3);
+  const qStart = (q) => { const y = +q.slice(0, 4), n = +q.slice(6); return Math.round(Date.UTC(y, 3 * (n - 1), 1) / 864e5); };
+  const qEnd = (q) => { const y = +q.slice(0, 4), n = +q.slice(6); return Math.round(Date.UTC(y, 3 * n, 1) / 864e5) - 1; };
+  function planAtDay(units, cfg, d, memo) { if (!memo.has(d)) { const ds = iso(d); memo.set(d, computePlan(units.filter((u) => u.raDate && u.raDate <= ds), cfg)); } return memo.get(d); }
+  /* Pay for one rep in [a, b] (day numbers, b <= today). Commission: sum by RA date.
+     Accelerator: live run-rate, sum over quarters of A(q, min(b, qEnd)) - A(q, a - 1) (spec 2 and 7.2). */
+  function payFor(units, cfg, rep, a, b, memo = new Map()) {
+    const K = (s) => String(s || "").toLowerCase(), me = K(rep);
+    const planAt = (d) => planAtDay(units, cfg, d, memo);
+    const A = (q, d) => (d < qStart(q) ? 0 : planAt(d).filter((r) => K(r.rep) === me && r.quarter === q).reduce((s, r) => s + r.accelAmount, 0));
+    const nowRows = planAt(b).filter((r) => K(r.rep) === me);
+    const inW = nowRows.filter((r) => r.raDateOK && r.raDate >= iso(a) && r.raDate <= iso(b));
+    const commission = inW.reduce((s, r) => s + r.commission, 0);
+    const qs = []; for (let q = qOf(iso(a)); ; ) { qs.push(q); if (qEnd(q) >= b) break; const y = +q.slice(0, 4), n = +q.slice(6); q = n === 4 ? y + 1 + "-Q1" : y + "-Q" + (n + 1); }
+    const byQ = qs.map((q) => { const hi = A(q, Math.min(b, qEnd(q))), lo = A(q, a - 1); return { q, accel: hi - lo, qtd: hi }; });
+    const accelerator = byQ.reduce((s, x) => s + x.accel, 0);
+    return { commission, accelerator, total: commission + accelerator, rows: inW, allRows: nowRows, byQ, planAt };
+  }
+  G.COMM = { computePlan, payFor, planAtDay, round2, iso, qOf, qStart, qEnd };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+"use strict";
+const { fmtN, fmtP, fmtMin, fmtMoney, fmtDay, health, SGL } = BDE;
+const qs = new URLSearchParams(location.search), KEY = qs.get("k") || "";
+const TABS = [["month", "Summary"], ["card", "BD scorecard"], ["todo", "To-do"], ["pipe", "Active pipeline"], ["closing", "Signed"], ["lost", "Lost deals"], ["comm", "Commission"]];
+const S = { tab: TABS.some((x) => x[0] === qs.get("tab")) ? qs.get("tab") : "month", frame: "mtd", shop: null, fRegion: null, fShop: null, raw: null, comm: null, commErr: null, E: null, payload: null, callRows: null, callErr: null, drills: {} };
+const store = { get(k) { try { return localStorage.getItem("bde:" + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem("bde:" + k, v); } catch {} } };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cpUrl = (o) => (o.loc && o.id ? `https://app.contactpoint.ai/v2/location/${encodeURIComponent(o.loc)}/opportunities/${encodeURIComponent(o.id)}?tab=Opportunity+details` : "");
+const cp = (o) => { const u = cpUrl(o); return u ? `<a href="${u}" target="_blank" rel="noopener">${esc(o.name || "(no name)")}</a>` : esc(o.name || "(no name)"); };
+const frameLabel = (k = S.frame) => BDE.FRAMES.find((f) => f[0] === k)[1];
+const api = (p, extra = "") => `${p}?k=${encodeURIComponent(KEY)}${extra}`;
+const quart = (r, n) => (r == null ? "q0" : r <= n / 4 ? "q1" : r <= n / 2 ? "q2" : r <= (3 * n) / 4 ? "q3" : "q4");
+const rkb = (r, n, label) => `<span class="rkb${r <= n / 4 ? " top" : r > (3 * n) / 4 ? " bot" : ""}">${r}/${n}${label ? " " + label : ""}</span>`;
+const mvChip = (m) => (m == null ? `<span class="mv na">–</span>` : m > 0 ? `<span class="mv up">▲${m}</span>` : m < 0 ? `<span class="mv dn">▼${-m}</span>` : `<span class="mv eq">=</span>`);
+let dk = 0; const drill = (fn) => { const k = "d" + ++dk; S.drills[k] = fn; return `data-drill="${k}"`; };
+
+/* ---------- rep view: every number is one rep's (2026 BDE roster) ----------
+   A deal belongs to the shop's primary BDE for the month it was signed; open deals belong to today's
+   primary BDE; everything else to the month it was created. Budget follows the same roster months. */
+const ymIdx = (ym) => +String(ym).slice(0, 4) * 12 + (+String(ym).slice(5, 7) - 1);
+const dayYm = (n) => { const [y, m] = BDE.ymd(n); return y * 12 + m; };
+function rosterIdx(raw) {
+  const by = {};
+  for (const [shop, rep, label, guess, conf, f, t] of raw.roster || []) (by[shop] ||= []).push({ rep, label, guess, conf, f: ymIdx(f), t: ymIdx(t) });
+  for (const k in by) by[k].sort((a, b) => a.f - b.f);
+  const exact = (shop, m) => (by[shop] || []).find((x) => m >= x.f && m <= x.t) || null;
+  const at = (shop, m) => { const runs = by[shop]; if (!runs || !runs.length) return null; const e = exact(shop, m); if (e) return e; let p = null; for (const x of runs) if (x.t < m) p = x; return p || runs.find((x) => x.f > m) || null; };
+  return { by, exact, at };
+}
+function ownerDay(r, today) {
+  if (r[6] != null) return r[6];
+  if (r[3] === "Rental Agreement Signed" && r[17] != null) return r[17];
+  if (r[4] === "open" && BDE.OPEN_STAGES.includes(r[3])) return today;
+  return r[5];
+}
+function repPayload(raw, fRegion, fShop) {
+  const R = rosterIdx(raw), today = BDE.localToday(), dim = Object.fromEntries((raw.shops || []).map((s) => [s.shop, s]));
+  const okShop = (s) => !!dim[s] && (!fShop || s === fShop) && (!fRegion || dim[s].region === fRegion);
+  const repOf = (shop, day) => { const x = R.at(shop, dayYm(day)); return x ? x.rep : null; };
+  const home = new Map(), info = {}, touch = (rep, shop) => (info[rep] ||= new Set()).add(shop);
+  const rows = [];
+  for (const r of raw.rows || []) { if (!okShop(r[1])) continue; const rep = repOf(r[1], ownerDay(r, today)); if (!rep) continue; const x = r.slice(); x[1] = rep; rows.push(x); home.set(r[0], r[1]); }
+  const bud = new Map();
+  for (const [shop, ym, u] of raw.budget || []) { if (!okShop(shop)) continue; const x = R.at(shop, ymIdx(ym)); if (!x) continue; const k = JSON.stringify([x.rep, ym]); bud.set(k, (bud.get(k) || 0) + (Number(u) || 0)); }
+  for (const [shop, runs] of Object.entries(R.by)) if (okShop(shop)) for (const x of runs) touch(x.rep, shop);
+  const remap = (list, si, di) => (list || []).filter((x) => okShop(x[si])).map((x) => { const rep = repOf(x[si], x[di]); if (!rep) return null; const y = x.slice(); y[si] = rep; return y; }).filter(Boolean);
+  const nowM = dayYm(today);
+  const shops = Object.entries(info).map(([rep, set]) => {
+    const codes = [...set].sort(), d = codes.map((c) => dim[c]);
+    const cur = d.filter((x) => (R.exact(x.shop, nowM) || {}).rep === rep), lead = cur[0] || d[d.length - 1] || {};
+    return { shop: rep, shop_name: rep, codes, current: cur.map((x) => x.shop), names: d.map((x) => `${x.shop_name || x.shop} (${x.shop})`),
+      region: [...new Set(d.map((x) => x.region).filter(Boolean))].join(", "), bdm: lead.bdm, rvp: lead.rvp, geography: lead.geography };
+  }).sort((a, b) => a.shop.localeCompare(b.shop));
+  return { ...raw, rows, shops, budget: [...bud].map(([k, v]) => [...JSON.parse(k), v]), notfit: remap(raw.notfit, 0, 1), rproj: remap(raw.rproj, 1, 2), calls: remap(raw.calls, 0, 1), __home: home, __R: R };
+}
+function buildRep() {
+  const p = repPayload(S.raw, "", "");
+  S.payload = p; S.E = BDE.createEngine(p);
+  for (const o of S.E.D.opps) o.sh = p.__home.get(o.id) || "";
+}
+function drawFilters() {
+  const dim = S.raw.shops || [], regs = [...new Set(dim.map((s) => s.region).filter(Boolean))].sort();
+  const shops = dim.filter((s) => !S.fRegion || s.region === S.fRegion).sort((a, b) => String(a.shop_name || a.shop).localeCompare(String(b.shop_name || b.shop)));
+  document.getElementById("fRegion").innerHTML = `<option value="">All regions</option>` + regs.map((r) => `<option value="${esc(r)}"${r === S.fRegion ? " selected" : ""}>${esc(r)}</option>`).join("");
+  document.getElementById("fShop").innerHTML = `<option value="">All shops</option>` + shops.map((s) => `<option value="${esc(s.shop)}"${s.shop === S.fShop ? " selected" : ""}>${esc(s.shop_name || s.shop)} (${esc(s.shop)})</option>`).join("");
+}
+document.addEventListener("change", (e) => {
+  if (!S.raw || !["fRegion", "fShop"].includes(e.target.id)) return;
+  if (e.target.id === "fRegion") { S.fRegion = e.target.value; if (S.fShop && ((S.raw.shops.find((s) => s.shop === S.fShop) || {}).region !== S.fRegion) && S.fRegion) S.fShop = ""; }
+  else S.fShop = e.target.value;
+  store.set("fRegion", S.fRegion); store.set("fShop", S.fShop);
+  drawFilters(); initShops(); render();
+});
+
+/* ---------- data ---------- */
+async function load(force) {
+  try {
+    const r = await fetch(api("/api/data", force ? "&refresh=1" : ""));
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+    S.raw = j; S.commModel = null; if (force) { S.comm = null; S.commErr = null; S.commRefresh = true; }
+    if (S.fRegion == null) { S.fRegion = store.get("fRegion") || ""; S.fShop = store.get("fShop") || ""; }
+    if (S.fShop && !(j.shops || []).some((x) => x.shop === S.fShop)) S.fShop = "";
+    buildRep(); drawFilters(); initShops(); render();
+  } catch (e) { document.getElementById("view").innerHTML = `<div class="err">The data didn't load: ${esc(e.message)}. Check that your link includes its access key, then select Refresh.</div>`; }
+}
+function initShops() {
+  const reg = Object.fromEntries((S.raw.shops || []).map((x) => [x.shop, x.region]));
+  const reps = S.E.D.shops.filter((s) => (!S.fShop || s.codes.includes(S.fShop)) && (!S.fRegion || s.codes.some((c) => reg[c] === S.fRegion)));
+  let want = S.shop || qs.get("rep") || store.get("rep");
+  if (!S.shop && qs.get("shop")) { const x = S.payload.__R.at(qs.get("shop"), dayYm(BDE.localToday())); if (x) want = x.rep; }
+  S.shop = reps.some((s) => s.shop === want) ? want : (reps[0] || {}).shop || null;
+  S.shopList = reps; drawShopBtn();
+}
+async function loadCalls() {
+  try { const r = await fetch(api("/api/calls")); const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); S.callRows = j.rows || []; }
+  catch (e) { S.callErr = e.message; }
+  if (S.tab === "calls") render();
+}
+
+/* ---------- shell ---------- */
+function render() {
+  const E = S.E, sh = E.D.shops.find((s) => s.shop === S.shop) || {};
+  const t = (x) => (x ? new Date(x).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "–");
+  document.getElementById("shopName").textContent = S.shop || "No reps match";
+  document.getElementById("mastSub").textContent = [(sh.current && sh.current.length ? sh.current : sh.codes || []).join(", "), sh.region, sh.bdm ? "BDM " + sh.bdm : "", sh.rvp ? "RVP " + sh.rvp : "", "ContactPoint data as of " + t(S.payload.dataLoadedAt)].filter(Boolean).join(" · ");
+  document.getElementById("tabs").innerHTML = TABS.map(([k, l]) => `<button role="tab" aria-selected="${S.tab === k}" data-tab="${k}">${l}</button>`).join("");
+  const fixed = S.tab === "card" || S.tab === "todo" || S.tab === "pipe";
+  document.getElementById("frameBox").hidden = fixed;
+  document.getElementById("frames").innerHTML = BDE.FRAMES.map(([k, l]) => `<button aria-pressed="${S.frame === k}" data-frame="${k}">${l}</button>`).join("");
+  document.getElementById("foot").textContent = `Speed to lead refreshed ${t(S.payload.touchRefreshedAt)}. Every number follows the BD Dashboard's rules, and ranks are among all ${E.shopsAll.length} reps. Each deal belongs to the shop's primary BDE for that month (2026 BDE roster).`;
+  S.drills = {}; dk = 0;
+  const v = document.getElementById("view");
+  if (!S.shop) { v.innerHTML = `<div class="empty">No reps match these filters. Pick another region or shop.</div>`; return; }
+  if (S.tab === "comm" && !S.comm && !S.commErr) loadComm();
+  try { v.innerHTML = ({ month: viewMonth, card: viewCard, todo: viewTodo, pipe: viewPipe, closing: viewClosing, lost: viewLost, sources: viewSources, comm: viewComm })[S.tab](); }
+  catch (e) { console.error(e); v.innerHTML = `<div class="err">This view hit a problem: ${esc(e.message)}</div>`; }
+}
+
+/* ---------- drill dialog ---------- */
+const DEAL = [
+  { k: "name", label: "Deal", l: 1, html: (o) => cp(o), csv: (o) => o.name },
+  { k: "sh", label: "Shop", l: 1 }, { k: "stage", label: "Stage", l: 1 }, { k: "status", label: "Status", l: 1 }, { k: "src", label: "Lead source", l: 1 },
+  { k: "c", label: "Created", f: fmtDay, day: 1 }, { k: "s", label: "Signed", f: fmtDay, day: 1 }, { k: "ra", label: "Agreement sent", f: fmtDay, day: 1 },
+  { k: "v", label: "Value", f: (x) => (x ? fmtMoney(x) : "–") },
+];
+const col = (k, label, f, extra = {}) => ({ k, label, f, ...extra });
+let DR = null;
+function openDrill(spec) {
+  DR = { ...spec, sortK: spec.sortK ?? null, dir: spec.dir ?? -1, q: "" };
+  if (spec.views) Object.assign(DR, { rows: spec.views[0].rows, cols: spec.views[0].cols, sortK: spec.views[0].sortK ?? null, vi: 0 });
+  drawViews();
+  document.getElementById("drTitle").textContent = spec.title;
+  document.getElementById("drSub").textContent = spec.sub || "";
+  document.getElementById("drCalc").innerHTML = (spec.calc || []).map(([label, val, how]) => `<div>${esc(label)}<b>${val}</b>${how ? `<i>${esc(how)}</i>` : ""}</div>`).join("");
+  document.getElementById("drCalc").hidden = !(spec.calc || []).length;
+  document.getElementById("drSearch").value = "";
+  drawDrill(); document.getElementById("dr").hidden = false; document.getElementById("drClose").focus();
+}
+function drillRows() {
+  let rows = DR.rows || [];
+  if (DR.q) { const q = DR.q.toLowerCase(); rows = rows.filter((r) => DR.cols.some((c) => String(c.csv ? c.csv(r) : r[c.k] ?? "").toLowerCase().includes(q))); }
+  if (DR.sortK != null) { const c = DR.cols.find((x) => x.k === DR.sortK); const val = (r) => (c && c.sv ? c.sv(r) : r[DR.sortK]); rows = rows.slice().sort((a, b) => { const x = val(a), y = val(b); if (x == null) return 1; if (y == null) return -1; return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * DR.dir; }); }
+  return rows;
+}
+function drawDrill() {
+  const rows = drillRows(), cols = DR.cols || [];
+  document.getElementById("drCount").textContent = `${rows.length} ${rows.length === 1 ? "record" : "records"}`;
+  document.querySelector(".dr-tools").hidden = !cols.length;
+  const cell = (c, r) => (c.html ? c.html(r) : c.f ? c.f(r[c.k], r) : esc(r[c.k] ?? "–"));
+  document.getElementById("drTbl").innerHTML = cols.length ? `<thead><tr>${cols.map((c) => `<th class="${c.l ? "l" : ""}" data-k="${c.k}"${DR.sortK === c.k ? ` data-dir="${DR.dir > 0 ? "asc" : "desc"}"` : ""}>${esc(c.label)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.length ? rows.slice(0, 1500).map((r) => `<tr${r.__me ? ' class="me"' : ""}>${cols.map((c) => `<td class="${c.l ? "l" : ""}">${cell(c, r)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="empty">No records.</td></tr>`}</tbody>` : "";
+}
+function csvDrill() {
+  const rows = drillRows(), cols = DR.cols, q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const hasDeal = cols.some((c) => c.k === "name") && rows.some((r) => r.id);
+  const head = cols.map((c) => q(c.label)).concat(hasDeal ? [q("ContactPoint link")] : []).join(",");
+  const body = rows.map((r) => cols.map((c) => q(c.csv ? c.csv(r) : c.day ? (r[c.k] == null ? "" : new Date(r[c.k] * 864e5).toISOString().slice(0, 10)) : c.f && typeof r[c.k] !== "string" ? c.f(r[c.k], r) : r[c.k])).concat(hasDeal ? [q(cpUrl(r))] : []).join(","));
+  const blob = new Blob([[head, ...body].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = (DR.title || "records").replace(/[^\w]+/g, "_") + ".csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const closeDrill = () => { document.getElementById("dr").hidden = true; DR = null; };
+const dealDrill = (title, sub, rows, calc, extra = [], sortK = "c") => openDrill({ title, sub, calc, rows, cols: DEAL.concat(extra), sortK });
+
+/* ranks among every shop for one metric */
+function rankDrill(title, rows, key, fmt, dir, extraCols = []) {
+  const sh = Object.fromEntries(S.E.D.shops.map((s) => [s.shop, s]));
+  const list = rows.map((r) => ({ ...r, shopName: (sh[r.shop] || {}).shop_name || r.shop, region: (sh[r.shop] || {}).region || "", __me: r.shop === S.shop, rk: r.ranks ? r.ranks[key] : r.rank ? r.rank[key] : r.overall }));
+  openDrill({ title, sub: `Every rep ranked; ${dir > 0 ? "higher" : "lower"} is better. Your row is highlighted.`, rows: list, sortK: "rk", dir: 1,
+    cols: [col("rk", "Rank", (v) => (v == null ? "–" : v)), col("shopName", "Rep", null, { l: 1 }), col("region", "Region", null, { l: 1 }), col(key, "Value", (v, r) => fmt(v, r))].concat(extraCols) });
+}
+
+/* ---------- Summary ---------- */
+function viewMonth() {
+  const E = S.E, pr = E.periodFor(S.frame), P = E.pace(S.shop, pr), fl = frameLabel();
+  const badge = E.rankBadge(pr), me = badge.get(S.shop);
+  const max = Math.max(P.budget, P.signed, P.expected, 1) * 1.05, pos = (v) => Math.min(100, (v / max) * 100);
+  const ph = P.graded ? health(P.pace) : "mute";
+  const bb = () => E.budgetBreakdown([S.shop], pr.start, pr.end, pr.elapsedEnd);
+  const expDrill = drill(() => openDrill({ title: `Expected by today, ${fl}`, sub: "Each month's budget × the share of that month's signups that usually land by this work day (month-end-weighted curve from the last 24 complete months).",
+    calc: [["Expected by today", fmtN(P.expected, 2), "Sum of the month rows below"], ["Budget for the period", fmtN(P.budget, 2), ""], ["Signed", fmtN(P.signed), ""], ["Pace", fmtP(P.pace), "Signed ÷ expected"]],
+    rows: bb(), sortK: "ms", dir: 1, cols: [col("ms", "Month", (v) => new Date(v * 864e5).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }), { l: 1 }), col("budget", "Month budget", (v) => fmtN(v)), col("a1", "Work days in period", (v, r) => `${r.a1 - r.a0} of ${r.wm}`), col("ae", "Work days elapsed", (v, r) => `${Math.max(r.ae - r.a0, 0)}`), col("eShare", "Share expected", (v) => fmtP(v, 1)), col("exp", "Expected", (v) => fmtN(v, 2)), col("full", "Budget in period", (v) => fmtN(v, 2))] }));
+  const sigDrill = drill(() => dealDrill(`Signed, ${fl}`, "Stage Rental Agreement Signed with a sign date in the period and Sold/Lost/Keep Unknown. Future sign dates don't count yet.", P.sig,
+    [["Signed", fmtN(P.signed), ""], ["Revenue signed", fmtMoney(P.revenue), P.signed ? fmtMoney(P.revenue / P.signed) + " per unit" : ""]], [col("dts", "Days to sign", (v, r) => (r.s > r.c ? r.s - r.c : "–"), { sv: (r) => r.s - r.c })], "s"));
+  const oppDrill = drill(() => dealDrill(`Opportunities created, ${fl}`, "Created in the period; Not Fit for Program and Realtor Projections are excluded.", P.opp, [["Opportunities", fmtN(P.opps), ""], ["Same dates last year", fmtN(P.lyOpps), ""]]));
+  const ag = E.activeAgreements(S.shop);
+  const agDrill = drill(() => dealDrill("Agreements out now", "Stage Rental Agreement Sent, open, sent in the last 60 days. Not limited by the time frame.", ag.active, [["Agreements out", fmtN(ag.active.length), ""], ["If all sign", fmtP(P.ifAllSign), "(signed + agreements out) ÷ budget"]], [col("age", "Days out", (v) => v)], "age"));
+  const open = E.openDeals(S.shop), openMed = BDE.median(open.map((o) => E.today - o.c));
+  const openDr = drill(() => dealDrill("Open pipeline today", "Open opportunities in one of the five open stages. A snapshot of today; the time frame doesn't apply.", open, [["Open deals", fmtN(open.length), ""], ["Median days open", openMed == null ? "–" : fmtN(openMed), "Today − created"]], [col("age", "Days open", (v, o) => E.today - o.c, { sv: (o) => -o.c })], "c"));
+  const projDrill = drill(() => openDrill({ title: `Projected finish, ${fl}`, sub: "Pace × the period's budget. Finished periods show what was signed.", calc: [["Projected finish", fmtN(Math.round(P.projected)), `${fmtP(P.pace)} × ${fmtN(P.budget, 1)}`], ["Still needed", fmtN(Math.round(P.needed)), "Budget − signed"], ["Per work day", fmtN(P.perDay, 1), `${P.remainingWd} work days left`]], cols: [] }));
+  const sfW = pr.ongoing ? [pr.start, pr.end, lc(fl)] : [BDE.mStart(E.today), BDE.mEnd(E.today), "this month"];
+  const sf = E.sufficiency(S.shop, sfW[0], sfW[1]), sfH = sf.bud > 0 && sf.value != null ? health(sf.value) : "mute", sfDr = drill(() => suffDrill(sfW[0], sfW[1], sfW[2]));
+  const rankDr = drill(() => { const rows = badge.rows.map((r) => ({ ...r, ov: r.overall })); rankDrill(`${fl} ranking`, rows, "ov", (v) => v, -1, [col("att", "Attainment", (v) => fmtP(v)), col("resp", "Response", (v) => fmtMin(v)), col("opps", "Opps", (v) => fmtN(v)), col("sig", "Signups", (v) => fmtN(v))]); });
+  const hero = `<section class="panel pace">
+    <div class="pace-head"><span class="big" ${sigDrill}>${fmtN(P.signed)}</span><span class="of" ${expDrill}>${pr.ongoing ? `signed of ${fmtN(P.expected, 1)} expected by today` : `signed of ${fmtN(P.budget, 1)} budgeted`}</span>
+      ${P.budget > 0 ? `<span class="pill ${ph}">${P.graded ? fmtP(pr.ongoing ? P.pace : P.attainment) + (pr.ongoing ? " of pace" : " attainment") : "Not graded yet"}</span>` : `<span class="pill mute">No budget loaded</span>`}
+      <span class="tf">${fl}</span><span ${rankDr}>${rkb(me.overall, badge.n, fl + " ranking")}</span></div>
+    <div class="track">${P.budget > 0 ? `<div class="fill" style="width:${pos(P.signed)}%"></div>${pr.ongoing ? `<div class="mk exp" style="left:${pos(P.expected)}%"><span>Expected ${fmtN(P.expected, 1)}</span></div>` : ""}<div class="mk bud" style="left:${pos(P.budget)}%"><span>Budget ${fmtN(P.budget, 1)}</span></div>` : ""}</div>
+    <div class="stats">
+      <div ${projDrill}><span>${pr.ongoing ? "Projected finish" : "Attainment"}</span><b>${pr.ongoing ? fmtN(Math.round(P.projected)) : fmtP(P.attainment)}</b>${pr.ongoing && P.budget ? `<em class="${P.projected >= P.budget ? "up" : "down"}">${Math.round(P.projected - P.budget) === 0 ? "On budget" : (P.projected >= P.budget ? "+" : "") + fmtN(Math.round(P.projected - P.budget)) + " vs budget"}</em>` : ""}</div>
+      <div ${projDrill}><span>Still needed</span><b>${fmtN(Math.round(P.needed))}</b>${P.perDay != null ? `<em>${fmtN(P.perDay, 1)} per work day</em>` : ""}</div>
+      <div ${agDrill}><span>Agreements out</span><b>${fmtN(ag.active.length)}</b>${P.ifAllSign != null ? `<em>${fmtP(P.ifAllSign)} if all sign</em>` : ""}</div>
+      <div ${oppDrill}><span>Opportunities created</span><b>${fmtN(P.opps)}</b><em class="${P.opps >= P.lyOpps ? "up" : "down"}">${fmtN(P.lyOpps)} last year</em></div>
+      <div ${openDr}><span>Open pipeline today</span><b>${fmtN(open.length)}</b>${openMed != null ? `<em>median ${fmtN(openMed)} days open</em>` : ""}</div>
+      <div ${sfDr}><span>Pipeline sufficiency</span><b class="c-${sfH}">${sf.bud > 0 ? fmtP(sf.value) : "–"}</b><em>${sf.bud > 0 ? `${fmtN(Math.round(sf.signed + sf.exp))} of ${fmtN(Math.round(sf.bud))} budget${pr.ongoing ? "" : ", this month"}` : "No budget"}</em></div>
+      <div ${sigDrill}><span>Revenue signed</span><b>${fmtMoney(P.revenue)}</b>${P.signed ? `<em>${fmtMoney(P.revenue / P.signed)} per unit</em>` : ""}</div>
+    </div></section>`;
+
+  const cards = [["mtd", "This month"], ["tq", "This quarter"], ["ytd", "Year to date"], ["ty", "Full year"]].map(([k, l]) => {
+    const p2 = E.periodFor(k), x = E.pace(S.shop, p2), full = k === "ty";
+    const v = full ? x.attainment : x.pace, hh = full ? health(x.attainment) : x.graded ? health(x.pace) : "mute";
+    const d = drill(() => dealDrill(`Signed, ${l}`, full ? "Signed ÷ the whole year's budget." : "Signed ÷ expected by today.", x.sig, [["Signed", fmtN(x.signed), ""], ["Expected by today", fmtN(x.expected, 1), ""], ["Budget", fmtN(x.budget, 1), ""]], [], "s"));
+    const mx = Math.max(x.budget, x.signed, 1);
+    return `<div class="panel att" ${d}><h3>${l}</h3><div class="num"><b class="c-${hh}">${fmtP(v)}</b><span>${full ? "of budget" : "of pace"}</span></div>
+      <div class="minitrack"><i style="width:${Math.min(100, (x.signed / mx) * 100)}%;background:var(--${hh === "mute" ? "line" : hh})"></i>${!full && x.budget ? `<u style="left:${Math.min(100, (x.expected / mx) * 100)}%"></u>` : ""}</div>
+      <div class="foot2"><span>${fmtN(x.signed)} signed</span><span>${full ? `budget ${fmtN(x.budget, 1)}` : `${fmtN(x.expected, 1)} expected`}</span></div></div>`;
+  }).join("");
+  const [yr] = BDE.ymd(E.today);
+  const months = E.monthlyGrid(S.shop, yr);
+  const heat = `<div class="tw"><table class="heat"><thead><tr><th class="l"></th>${months.map((g) => `<th>${g.label}</th>`).join("")}</tr></thead><tbody><tr><td>Attainment</td>${months.map((g) => {
+    const hh = g.future || g.value == null ? "mute" : health(g.value);
+    const txt = g.future ? "–" : g.current && g.value == null ? `${g.signed} so far` : fmtP(g.value);
+    const d = g.future ? "" : drill(() => { const w = E.windowFor(g.ms, BDE.mEnd(g.ms)); const x = E.pace(S.shop, w); dealDrill(`Signed, ${g.label} ${yr}`, g.current ? "Current month: signed ÷ expected by today." : "Signed ÷ the month's budget.", x.sig, [["Signed", fmtN(x.signed), ""], ["Budget", fmtN(x.budget, 1), ""], ["Expected", fmtN(x.expected, 1), ""]], [], "s"); });
+    return `<td style="background:var(--${hh}-bg);color:var(--${hh === "mute" ? "muted" : hh})" ${d}>${txt}</td>`;
+  }).join("")}</tr></tbody></table></div>`;
+  const year = `<div class="grid k4">${cards}</div><section class="panel" style="margin-bottom:14px"><h2>Monthly attainment <span class="tf">${yr}</span></h2><p class="note">Signed ÷ the month's budget. The current month compares with expected by today and shows "N so far" while under 1.5 units are expected.</p>${heat}</section>`;
+
+  const lm = BDE.addMonths(E.today, -1), lb = E.leaderboard(lm), prev = E.leaderboard(BDE.addMonths(E.today, -2));
+  const mine = lb.get(S.shop), mv = prev.get(S.shop).overall - mine.overall;
+  const mName = new Date(lm * 864e5).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  const lbRows = [["att", "Budget attainment", (v) => fmtP(v), 1], ["resp", "Response time", (v) => fmtMin(v), -1], ["opps", "Opportunities created", (v) => fmtN(v), 1], ["sig", "Signups", (v) => fmtN(v), 1]];
+  const board = `<section class="panel"><h2>BD leaderboard <span class="tf">${mName}</span></h2><p class="note">Average of four ranks among all reps, re-ranked. Movement compares with the month before.</p>
+    <div class="pace-head" style="margin-bottom:10px"><span class="big" ${drill(() => rankDrill(`${mName} leaderboard`, lb.rows.map((r) => ({ ...r, ov: r.overall })), "ov", (v) => v, -1, lbRows.map(([k, l, f]) => col(k, l, f))))}>${mine.overall}<span class="of">/${lb.n}</span></span>${mvChip(mv)}</div>
+    <div class="tw"><table class="lb"><thead><tr><th>Metric</th><th>Yours</th><th>Rank</th></tr></thead><tbody>
+    ${lbRows.map(([k, l, f, dir]) => `<tr><td>${l}</td><td>${f(mine[k])}</td><td ${drill(() => rankDrill(`${l}, ${mName}`, lb.rows, k, f, dir))}><div class="rkc"><b>${mine.ranks[k]}</b><small>of ${lb.n}</small></div></td></tr>`).join("")}</tbody></table></div></section>`;
+  return hero + year + board;
+}
+
+/* ---------- BD scorecard ---------- */
+const LI = [
+  ["resp", "Response time", "Lower is better", -1, (r) => fmtMin(r.resp, r.respAtCap), "Median minutes to the first manual call or text, capped at the 95th percentile or 72 hours."],
+  ["sgl", "Self-generated per budgeted unit", "Higher is better", 1, (r) => (r.sgl == null ? "–" : r.sgl.toFixed(2)), "Self-generated opportunities ÷ budget for the window."],
+  ["tts", "Time to sale", "Lower is better", -1, (r) => (r.tts == null ? "–" : fmtN(r.tts) + " days"), "Median days from created to signed (same-day and integrated deals left out)."],
+  ["suff", "Pipeline sufficiency", "Higher is better", 1, (r) => fmtP(r.suff), "This month: (signed + units expected from open deals likely to sign) ÷ budget."],
+  ["rpc", "Realtor projection coverage", "Higher is better", 1, (r) => fmtP(r.rpc), "Projections sent in the last 30 days ÷ projections needed per month."],
+];
+function liRecords(k, r, a, b) {
+  const E = S.E, opps = E.byShop[S.shop];
+  const li = S.lastLi;
+  if (k === "resp") return dealDrill("Response time", "Leads created in the window with a first manual touch of 1+ minutes; prior-touch, bulk-upload and integrated deals are left out.", E.eligibleOpps(opps, a, b).map((o) => ({ ...o, capped: Math.min(o.ft, li.cap) })),
+    [["Response time", fmtMin(r.resp, r.respAtCap), "Median of capped minutes"], ["Cap", fmtMin(li.cap), "95th percentile of every shop's leads, max 72 hours"], ["Leads counted", fmtN(r.respN), ""]], [col("ft", "Minutes to first touch", (v) => fmtMin(v)), col("capped", "Counted as", (v) => fmtMin(v))], "ft");
+  if (k === "sgl") return dealDrill("Self-generated per budgeted unit", "Self-generated opportunities created in the window ÷ budget for the window.", E.created(opps, a, b).filter((o) => SGL.includes(o.src)),
+    [["Per budgeted unit", r.sgl == null ? "–" : r.sgl.toFixed(2), `${r.sglN} ÷ ${fmtN(r.bud, 1)}`]]);
+  if (k === "tts") return dealDrill("Time to sale", "Median days from created to signed for signups in the window.", E.signups(opps, a, b).filter((o) => o.s > o.c),
+    [["Time to sale", r.tts == null ? "–" : fmtN(r.tts, 1) + " days", "Median"]], [col("dts", "Days to sign", (v, o) => o.s - o.c, { sv: (o) => o.s - o.c })], "s");
+  if (k === "suff") return suffDrill(BDE.mStart(E.today), BDE.mEnd(E.today), "this month");
+  if (k === "rpc") { const m = E.rpcModel().per[S.shop]; return openDrill({ title: "Realtor projection coverage", sub: "Applies when realtor referrals are at least 5% of your signups.", rows: E.rprojBy[S.shop].filter((x) => x.d >= E.today - 29), sortK: "d",
+    calc: [["Coverage", m.coverage == null ? "Not applicable" : fmtP(m.coverage), `${fmtN(m.sent30)} sent ÷ ${fmtN(m.need, 1)} needed`], ["Needed per month", fmtN(m.need, 1), `Next 3 months' budget ${fmtN(m.budget3, 1)} × share ${fmtP(m.share, 1)} ÷ 3 ÷ ${fmtP(m.ySig, 2)} signups per projection`], ["Projections, 12 months", fmtN(m.p12), m.lowYield ? "Low yield flag" : ""]],
+    cols: [{ k: "name", label: "Projection", l: 1, html: (o) => cp(o), csv: (o) => o.name }, col("d", "Created", fmtDay, { day: 1 }), col("v", "Value", (v) => (v ? fmtMoney(v) : "–"))] }); }
+}
+function drawViews() {
+  const el = document.getElementById("drViews");
+  el.hidden = !(DR && DR.views);
+  el.innerHTML = DR && DR.views ? DR.views.map((v, i) => `<button type="button" class="btn" data-dv="${i}" aria-pressed="${DR.vi === i}">${esc(v.label)}</button>`).join("") : "";
+}
+function suffDrill(ps, pe, label) {
+  const E = S.E, t = E.today, s = E.sufficiency(S.shop, ps, pe);
+  const vals = E.shopsAll.map((x) => E.sufficiency(x, ps, pe).value), ranked = vals.filter((v) => v != null).length, rk = E.rankValues(vals, 1)[E.shopsAll.indexOf(S.shop)];
+  const open = E.openDeals(S.shop), sig = E.signups(E.byShop[S.shop], ps, Math.min(pe, t)), inSet = new Set(s.deals);
+  const age = col("age", "Days old", (v, o) => t - o.c, { sv: (o) => o.c }), due = col("due", "Follow-up due", fmtDay, { day: 1 });
+  const nm = (E.D.shops.find((x) => x.shop === S.shop) || {}).shop_name || S.shop;
+  const gap = Math.max(s.bud - s.signed - s.exp, 0);
+  openDrill({ title: `${nm}: pipeline sufficiency`, sub: `${label[0].toUpperCase() + label.slice(1)}, ${fmtDay(ps)} – ${fmtDay(pe)}`,
+    calc: [["Unit budget", s.bud > 0 ? fmtN(s.bud, 1) : "No budget", "Budget for the window"],
+      ["Units signed so far", fmtN(s.signed), ""],
+      ["Open deals still likely to sign", fmtN(s.counted), `${s.counted} of ${open.length} open deals: younger than your typical days to sign (75th percentile over the last 12 months, ${fmtN(s.p75)} days). Not Contacted, Contacted and Agreement Sent deals always count up to 45 days old. Follow-up deals with a due date count when it falls between today and the end of the window.`],
+      ["Expected units from open pipeline", fmtN(s.exp, 1), `${fmtN(s.counted)} qualifying open deals × your trailing 12-month conversion (${fmtP(s.conv, 1)})`],
+      ["Pipeline sufficiency", s.value == null ? "–" : fmtP(s.value, 1), `(${fmtN(s.signed)} signed + ${fmtN(s.exp, 1)} expected) ÷ ${fmtN(s.bud, 1)} budget. 100%+ on track, 80–99% at risk, under 80% short.`],
+      ["Gap to budget", fmtN(gap, 1), "Budget − signed − expected"],
+      ["Rank", s.value == null ? "Not ranked" : `#${rk} of ${ranked}`, `Among ${ranked} reps with a budget · higher is better`]],
+    views: [
+      { label: `Open deals counted as expected (${s.deals.length})`, rows: s.deals, cols: DEAL.concat([age, due]), sortK: "c" },
+      { label: `All open deals (${open.length})`, rows: open, cols: DEAL.concat([age, due, col("counted", "Counted", (v, o) => (inSet.has(o) ? "Yes" : "No"), { l: 1, sv: (o) => (inSet.has(o) ? 1 : 0) })]), sortK: "c" },
+      { label: `Signups so far (${sig.length})`, rows: sig, cols: DEAL, sortK: "s" }] });
+}
+function viewCard() {
+  const E = S.E, t = E.today, ms = BDE.mStart(t), me = BDE.mEnd(t);
+  const wins = [[90, "3 mo"], [181, "6 mo"], [364, "12 mo"]].map(([d, l]) => ({ d, l, li: E.liCompute(t - d, t, [ms, me]) }));
+  const w0 = wins[0], r3 = w0.li.get(S.shop), n = w0.li.n; S.lastLi = w0.li;
+  const tier = r3.tier === "Top third" ? "top" : r3.tier === "Bottom third" ? "bot" : "mid";
+  const cards = LI.map(([k, label, dir, d, f, how]) => {
+    const rk = r3.rank[k], nn = k === "rpc" ? w0.li.rpcN : n, q = rk == null ? "q0" : quart(rk, nn), posPct = rk == null ? null : ((rk - 0.5) / nn) * 100;
+    const recDr = drill(() => liRecords(k, r3, t - 90, t));
+    const rankDr = drill(() => rankDrill(`${label}, last 3 months`, w0.li.rows.filter((x) => k !== "rpc" || x.rpc != null), k, (v, rr) => f(rr), d));
+    return `<div class="lic"><div ${recDr} style="cursor:pointer"><h3>${label}</h3><div class="dir">${dir}</div></div>
+      <div class="big"><b ${recDr}>${f(r3)}</b><span class="badge ${q}" ${rankDr}>${rk == null ? "–" : rk}<small>${rk == null ? "not ranked" : "of " + nn}</small></span></div>
+      <div class="libar">${posPct == null ? "" : `<i style="left:${posPct}%"></i>`}</div><div class="libar-l"><span>Top 25%</span><span>Bottom 25%</span></div>
+      <div class="lbl">${how}</div>
+      ${wins.map((w) => { const r = w.li.get(S.shop), rr = r.rank[k], n2 = k === "rpc" ? w.li.rpcN : w.li.n; return `<div class="row"><span>${w.l}</span><b ${drill(() => { S.lastLi = w.li; liRecords(k, r, t - w.d, t); })}>${f(r)}<span class="chip2 ${rr == null ? "q0" : quart(rr, n2)}">${rr == null ? "–" : rr + "/" + n2}</span></b></div>`; }).join("")}</div>`;
+  }).join("");
+  const extra = [["att", "Budget attainment", (r) => fmtP(r.att)], ["signed", "Signed", (r) => fmtN(r.signed)], ["opps", "Opportunities created", (r) => fmtN(r.opps)]];
+  const s1 = E.sufficiency(S.shop, ms, me), nm = BDE.addMonths(t, 1), s2 = E.sufficiency(S.shop, nm, BDE.mEnd(nm));
+  const sx = (s, l, ps, pe) => `<div class="panel kc" ${drill(() => suffDrill(ps, pe, l.toLowerCase()))}>
+    <h3>${l}</h3><b class="c-${health(s.value)}">${s.bud > 0 ? fmtP(s.value) : "No budget"}</b><span class="sub2">${fmtN(s.signed)} signed + ${fmtN(s.exp, 1)} expected from ${fmtN(s.counted)} open deals = ${fmtN(s.signed + s.exp, 1)} of ${fmtN(s.bud, 1)}</span></div>`;
+  return `<section class="panel" style="margin-bottom:14px"><div class="lic-head"><div><h2>Leading indicators <span class="tf">Last 3 months</span></h2><div class="meta">Ranked among all ${n} reps. Click a value for the records behind it, or a rank for every rep's rank.</div></div>
+      <div class="ovlvl"><span class="dim">Overall</span><span class="lirk" ${drill(() => rankDrill("Overall leading indicator rank, last 3 months", w0.li.rows.map((r) => ({ ...r, ov: r.overall })), "ov", (v, r) => r.avgRank.toFixed(2) + " avg", -1, [col("tier", "Tier", null, { l: 1 })]))}>${r3.overall}</span><span class="dim">of ${n}</span><span class="litier ${tier}">${r3.tier}</span>
+      <span class="dim">6 mo ${wins[1].li.get(S.shop).overall}, 12 mo ${wins[2].li.get(S.shop).overall}</span></div></div>
+      <div class="lic-grid">${cards}</div>
+      <div class="likey"><span><i class="q1"></i>Top 25%</span><span><i class="q2"></i>Second</span><span><i class="q3"></i>Third</span><span><i class="q4"></i>Bottom 25%</span></div></section>
+    <section class="panel" style="margin-bottom:14px"><h2>Shown, not ranked</h2><p class="note">Context for the indicators above.</p><div class="tw"><table><thead><tr><th>Metric</th>${wins.map((w) => `<th>${w.l}</th>`).join("")}</tr></thead><tbody>
+      ${extra.map(([k, l, f]) => `<tr><td>${l}</td>${wins.map((w) => { const r = w.li.get(S.shop); return `<td ${drill(() => (k === "opps" ? dealDrill(`Opportunities created, ${w.l}`, "", E.created(E.byShop[S.shop], t - w.d, t)) : dealDrill(`Signed, ${w.l}`, "", E.signups(E.byShop[S.shop], t - w.d, t), [["Signed", fmtN(r.signed), ""], ["Budget", fmtN(r.bud, 1), ""], ["Opportunities", fmtN(r.opps), ""]], [], "s")))}>${f(r)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div></section>
+    <div class="grid g2e">${sx(s1, "This month", ms, me)}${sx(s2, "Next month", nm, BDE.mEnd(nm))}</div>`;
+}
+
+/* ---------- To-do ---------- */
+function viewTodo() {
+  const E = S.E, t = E.today, open = E.openDeals(S.shop);
+  const fu = open.filter((o) => o.stage === "Follow-up At a Later Time" && o.due != null);
+  const overdue = fu.filter((o) => o.due < t), soon = fu.filter((o) => o.due >= t && o.due <= t + 14);
+  const nc = E.freshNotContacted(S.shop), ag = E.activeAgreements(S.shop), qc = E.quarterCoverage(S.shop);
+  const tile = (label, list, note, extra, sortK, val) => `<button class="tile" ${drill(() => dealDrill(label, note, list, [[label, fmtN(list.length), ""]], extra, sortK))}><b class="${list.length ? "c-warn" : "c-good"}">${val ?? fmtN(list.length)}</b><span>${label}</span></button>`;
+  const ageCol = col("age", "Days old", (v, o) => t - o.c, { sv: (o) => o.c });
+  const dueCol = col("due", "Due", fmtDay, { day: 1 });
+  const tbl = (list, extra) => list.length ? `<div class="tw"><table><thead><tr><th>Deal</th><th class="l">Stage</th><th class="l">Lead source</th><th>Created</th>${extra.map((e) => `<th>${e[0]}</th>`).join("")}<th>Value</th></tr></thead><tbody>${list.slice(0, 25).map((o) => `<tr><td>${cp(o)}</td><td class="l">${esc(o.stage)}</td><td class="l">${esc(o.src)}</td><td>${fmtDay(o.c)}</td>${extra.map((e) => `<td>${e[1](o)}</td>`).join("")}<td>${o.v ? fmtMoney(o.v) : "–"}</td></tr>`).join("")}</tbody></table></div>${list.length > 25 ? `<p class="note" style="margin-top:8px">Showing 25 of ${list.length}. Click the tile above for all of them.</p>` : ""}` : `<div class="empty">You're clear here.</div>`;
+  const buckets = [[0, 30], [31, 90], [91, 180], [181, 1e9]], bl = ["0–30 days", "31–90", "91–180", "180+"];
+  const stageRows = BDE.OPEN_STAGES.map((st) => { const l = open.filter((o) => o.stage === st); return `<tr><td>${st}</td>${buckets.map(([a, b], i) => { const x = l.filter((o) => t - o.c >= a && t - o.c <= b); return `<td ${drill(() => dealDrill(`${st}, ${bl[i]}`, "Open deals by days since created.", x, [], [ageCol]))}>${fmtN(x.length)}</td>`; }).join("")}<td ${drill(() => dealDrill(st, "All open deals in this stage.", l, [], [ageCol]))}><b>${fmtN(l.length)}</b></td></tr>`; }).join("");
+  const [yr] = BDE.ymd(t), clean = E.cleanup(S.shop, BDE.toDay(yr, 0, 1), t);
+  const qcDr = drill(() => dealDrill("Quota coverage this quarter", "Fresh open opportunities (open stage, created in the last 90 days) ÷ units still needed this quarter.", E.fresh90(S.shop), [["Coverage", qc.value == null ? "Budget met" : qc.value.toFixed(1) + "×", `${fmtN(qc.fresh)} ÷ ${fmtN(qc.gap, 1)}`], ["Quarter budget", fmtN(qc.budget, 1), ""], ["Signed this quarter", fmtN(qc.signed), ""]], [ageCol]));
+  return `<div class="tiles">${tile("Follow-ups past due", overdue.sort((a, b) => a.due - b.due), "Follow-up at a later time with a due date that has passed.", [dueCol], "due")}
+      ${tile("Due in the next 14 days", soon.sort((a, b) => a.due - b.due), "Follow-ups due today through 14 days out.", [dueCol], "due")}
+      ${tile("Not contacted yet", nc, "Open opportunities from the last 30 days with no manual call or text logged.", [ageCol], "c")}
+      ${tile("Agreements out", ag.active, "Rental agreement sent in the last 60 days.", [col("age", "Days out", (v) => v)], "age")}
+      <button class="tile" ${qcDr}><b class="c-${qc.value == null ? "good" : qc.value >= 3 ? "good" : qc.value >= 2 ? "warn" : "bad"}">${qc.value == null ? "Met" : qc.value.toFixed(1) + "×"}</b><span>Quota coverage this quarter</span></button></div>`
+    + `<div class="grid g2e"><section class="panel"><h2>Follow-ups past due</h2><p class="note">Call, then update the due date or the stage in ContactPoint.</p>${tbl(overdue, [["Due", (o) => fmtDay(o.due)]])}</section>
+      <section class="panel"><h2>Not contacted yet</h2><p class="note">Created in the last 30 days with no manual call or text.</p>${tbl(nc.sort((a, b) => a.c - b.c), [["Days old", (o) => t - o.c]])}</section></div>
+    <div class="grid g2e"><section class="panel"><h2>Agreements out</h2><p class="note">Oldest first. After 60 days an agreement counts as stale.</p>${tbl(ag.active.sort((a, b) => b.age - a.age), [["Days out", (o) => o.age]])}</section>
+      <section class="panel"><h2>Due in the next 14 days</h2><p class="note">Plan these calls now.</p>${tbl(soon, [["Due", (o) => fmtDay(o.due)]])}</section></div>
+    <section class="panel" style="margin-bottom:14px"><h2>Open pipeline by stage and age</h2><p class="note">Every open deal in an open stage, by days since created.</p><div class="tw"><table><thead><tr><th>Stage</th>${bl.map((b) => `<th>${b}</th>`).join("")}<th>Total</th></tr></thead><tbody>${stageRows}</tbody></table></div></section>
+    <section class="panel"><h2>Clean up in ContactPoint <span class="tf">${yr}</span></h2><p class="note">Records that change how your numbers count. Fixes show up here after the next data load.</p>
+      ${clean.length ? `<div class="bars">${clean.map((c) => `<div class="bar click" ${drill(() => dealDrill(c.what, "Fix these in ContactPoint.", c.list))}><span class="lab">${esc(c.what)}</span><span class="tr"><i style="width:${Math.min(100, c.list.length * 5)}%;background:var(--warn)"></i></span><span class="val"><b>${c.list.length}</b> records</span></div>`).join("")}</div>` : `<div class="empty">Nothing to fix.</div>`}</section>`;
+}
+
+/* ---------- shared chart helpers ---------- */
+const niceMax = (m) => { if (!(m > 4)) return 4; const s = m / 4, p = Math.pow(10, Math.floor(Math.log10(s))), f = s / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p * 4; };
+const lc = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+const isLost = (o) => o.status === "lost" || o.status === "abandoned" || o.stage === "Cold/Missed Leads";
+const isActive = (o) => o.status === "open" && BDE.OPEN_STAGES.includes(o.stage);
+const outcomeOf = (o) => (o.s != null ? "sig" : isActive(o) ? (o.stage === "Rental Agreement Sent" ? "out" : "work") : isLost(o) ? "lost" : "oth");
+const OUT = { sig: ["Signed", "var(--c-sig)"], out: ["Agreement out", "var(--c-out)"], work: ["Still being worked", "var(--c-work)"], lost: ["Lost or cold", "var(--c-lost)"], oth: ["Other closed", "var(--c-oth)"] };
+const SHORT_STAGE = { "Leads - Not Contacted": "Not contacted", "Contacted Leads": "Contacted", "Follow-up At a Later Time": "Follow-up later", "Overdue": "Overdue", "Rental Agreement Sent": "Agreement sent" };
+const ageCol2 = () => col("age", "Days open", (v, o) => S.E.today - o.c, { sv: (o) => -o.c });
+const lostCol = col("lost", "Lost reason", (v) => esc(v || "–"), { l: 1 });
+/* one-series vertical bars: items [{label, val, list, txt}] */
+function vbars(items, fmtV, onClick) {
+  const m = niceMax(Math.max(0, ...items.map((x) => x.val)));
+  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  return `<div class="vchart"><div class="yax">${ticks.map((t) => `<span style="bottom:${t * 100}%">${fmtV(m * t, true)}</span>`).join("")}</div>
+    <div class="plot">${ticks.slice(1).map((t) => `<div class="gl" style="bottom:${t * 100}%"></div>`).join("")}<div class="cols">${items.map((x, i) => `<div class="col" ${drill(() => onClick(x, i))} title="${esc(x.label)}: ${esc(fmtV(x.val))}"><span class="v">${x.val ? fmtV(x.val) : ""}</span><div class="b" style="height:${(x.val / m) * 100}%"></div></div>`).join("")}</div></div>
+    <div class="xl">${items.map((x) => `<span>${esc(x.label)}</span>`).join("")}</div></div>`;
+}
+/* stacked vertical bars: cols [{label, parts:{key:list}}], keys [[key,label,color]] */
+function vstack(colsData, keys, onClick) {
+  const tot = (c) => keys.reduce((t, [k]) => t + c.parts[k].length, 0);
+  const m = niceMax(Math.max(0, ...colsData.map(tot))), ticks = [0, 0.25, 0.5, 0.75, 1];
+  return `<div class="vchart"><div class="yax">${ticks.map((t) => `<span style="bottom:${t * 100}%">${fmtN(m * t)}</span>`).join("")}</div>
+    <div class="plot">${ticks.slice(1).map((t) => `<div class="gl" style="bottom:${t * 100}%"></div>`).join("")}<div class="cols">${colsData.map((c) => `<div class="col" style="cursor:default"><span class="v">${fmtN(tot(c))}</span><div class="stk" style="height:${(tot(c) / m) * 100}%">${keys.map(([k, l, color]) => c.parts[k].length ? `<i style="height:${(c.parts[k].length / Math.max(tot(c), 1)) * 100}%;background:${color}" title="${esc(c.label)} · ${esc(l)}: ${c.parts[k].length}" ${drill(() => onClick(c, k, l))}></i>` : "").join("")}</div></div>`).join("")}</div></div>
+    <div class="xl">${colsData.map((c) => `<span>${esc(c.label)}</span>`).join("")}</div></div>`;
+}
+const legend = (keys) => `<div class="lgd">${keys.map(([, l, color]) => `<span><i style="background:${color}"></i>${esc(l)}</span>`).join("")}</div>`;
+const ttBtn = (id) => `<button type="button" class="btn" data-tt="${id}" aria-pressed="false">Data table</button>`;
+const ttWrap = (id, chart, table) => `<div id="${id}-c">${chart}</div><div id="${id}-t" hidden>${table}</div>`;
+const simpleTbl = (head, rows) => `<div class="tw"><table><thead><tr>${head.map((h, i) => `<th class="${i ? "" : "l"}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+
+/* ---------- Active pipeline ---------- */
+const AP_BY = [["age", "Age"], ["stage", "Stage"], ["src", "Lead source"], ["val", "Projected value"], ["beds", "Bedrooms"], ["month", "Created month"]];
+const AGE_B = [["0–7 days", 0, 7], ["8–30", 8, 30], ["31–60", 31, 60], ["61–90", 61, 90], ["91–180", 91, 180], ["181–365", 181, 365], ["Over 1 year", 366, 1e9]];
+const VAL_B = [["No value", -1, 0], ["Under $25K", 1, 24999], ["$25K–50K", 25000, 49999], ["$50K–100K", 50000, 99999], ["$100K–250K", 100000, 249999], ["$250K+", 250000, 1e12]];
+const BED_B = ["Studio", "1 bed", "2 beds", "3 beds", "4 beds", "5 beds", "6+ beds", "Unknown"];
+const AP_SER = [["act", "Active", "var(--ap)"], ["won", "Won", "var(--c-sig)"], ["lost", "Lost", "var(--c-lost)"]];
+const serOf = (o) => (isActive(o) ? "act" : o.s != null ? "won" : "lost");
+function apKey(o, by, t) {
+  if (by === "age") { const a = t - o.c; return (AGE_B.find(([, lo, hi]) => a >= lo && a <= hi) || AGE_B[0])[0]; }
+  if (by === "stage") return o.stage || "Unknown";
+  if (by === "src") return o.src || "Unknown";
+  if (by === "val") { const v = Number(o.v) || 0; return (VAL_B.find(([, lo, hi]) => v >= lo && v <= hi) || VAL_B[0])[0]; }
+  if (by === "beds") { const b = o.beds == null || o.beds === "" ? NaN : Number(o.beds); return isNaN(b) ? "Unknown" : b <= 0 ? "Studio" : b >= 6 ? "6+ beds" : b === 1 ? "1 bed" : `${Math.floor(b)} beds`; }
+  const [y, m] = BDE.ymd(o.c); return y * 100 + m;
+}
+const monthLbl = (k) => new Date(Date.UTC(Math.floor(k / 100), k % 100, 1)).toLocaleString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" });
+function apDeals() {
+  const E = S.E, t = E.today, all = E.byShop[S.shop], ys = BDE.toDay(BDE.ymd(t)[0], 0, 1), set = S.ap.set;
+  const act = all.filter(isActive), closed = all.filter((o) => !isActive(o) && o.c >= ys && o.c <= t && (o.s != null || isLost(o)));
+  return set === "active" ? act : set === "closed" ? closed : act.concat(closed);
+}
+function apGroups(deals, by, t) {
+  const m = new Map(); for (const o of deals) { const k = apKey(o, by, t); if (!m.has(k)) m.set(k, []); m.get(k).push(o); }
+  let order;
+  if (by === "age") order = AGE_B.map((b) => b[0]);
+  else if (by === "val") order = VAL_B.map((b) => b[0]);
+  else if (by === "beds") order = BED_B.filter((b) => m.has(b));
+  else if (by === "stage") order = BDE.OPEN_STAGES.concat([...m.keys()].filter((k) => !BDE.OPEN_STAGES.includes(k)).sort((a, b) => m.get(b).length - m.get(a).length)).filter((k) => m.has(k) || (S.ap.set !== "closed" && BDE.OPEN_STAGES.includes(k)));
+  else if (by === "month") order = [...m.keys()].sort((a, b) => a - b);
+  else order = [...m.keys()].sort((a, b) => m.get(b).length - m.get(a).length);
+  let g = order.map((k) => ({ key: k, label: by === "month" ? monthLbl(k) : by === "stage" ? SHORT_STAGE[k] || k : k, full: by === "month" ? monthLbl(k) : k, list: m.get(k) || [] }));
+  if (by === "month" && g.length > 15) { const old = g.slice(0, g.length - 14); g = [{ key: "earlier", label: "Earlier", full: `Before ${g[g.length - 14].label}`, list: [].concat(...old.map((x) => x.list)) }].concat(g.slice(-14)); }
+  return g;
+}
+function pchart(groups, sers, sel) {
+  const part = (g, k) => g.list.filter((o) => serOf(o) === k).length;
+  const tot = (g) => sers.reduce((s, [k]) => s + part(g, k), 0);
+  const m = niceMax(Math.max(0, ...groups.map(tot))), ticks = [0, 0.25, 0.5, 0.75, 1];
+  return `<div class="vchart pch"><div class="yax">${ticks.map((t) => `<span style="bottom:${t * 100}%">${fmtN(m * t)}</span>`).join("")}</div>
+    <div class="plot">${ticks.slice(1).map((t) => `<div class="gl" style="bottom:${t * 100}%"></div>`).join("")}<div class="cols">${groups.map((g, i) => `<div class="col${sel != null && sel !== String(g.key) ? " dimc" : ""}${sel === String(g.key) ? " selc" : ""}" data-apsel="${esc(String(g.key))}" title="${esc(g.full)}: ${fmtN(tot(g))}"><span class="v">${tot(g) ? fmtN(tot(g)) : ""}</span><div class="stk" style="height:${(tot(g) / m) * 100}%">${sers.map(([k, l, c]) => (part(g, k) ? `<i style="height:${(part(g, k) / Math.max(tot(g), 1)) * 100}%;background:${c}" title="${esc(g.full)} · ${l}: ${part(g, k)}"></i>` : "")).join("")}</div></div>`).join("")}</div></div>
+    <div class="xl">${groups.map((g) => `<span>${esc(g.label)}</span>`).join("")}</div></div>`;
+}
+function viewPipe() {
+  const E = S.E, t = E.today, open = E.openDeals(S.shop), ap = (S.ap ||= { set: "active", by: "age", sel: null, tbl: false });
+  if (!AP_BY.some((x) => x[0] === ap.by)) ap.by = "age";
+  const med = BDE.median(open.map((o) => t - o.c)), val = open.reduce((s, o) => s + (Number(o.v) || 0), 0);
+  const ag = E.activeAgreements(S.shop), p75 = E.sufficiency(S.shop, BDE.mStart(t), BDE.mEnd(t)).p75;
+  const past = p75 != null ? open.filter((o) => t - o.c > p75) : [];
+  const tile = (label, list, b, note, extra = [ageCol2()], sortK = "c", cls = "") => `<button class="tile" ${drill(() => dealDrill(label, note, list, [[label, b, ""]], extra, sortK))}><b class="${cls}">${b}</b><span>${label}</span></button>`;
+  const tiles = `<div class="tiles">
+    ${tile("Open deals today", open, fmtN(open.length), "Open opportunities in one of the five open stages.")}
+    ${tile("Projected value", open, fmtMoney(val), "Sum of the projected value on open opportunities.", [ageCol2()], "v")}
+    ${tile("Median days open", open, med == null ? "–" : fmtN(med), "Days since created for every open opportunity; the middle value.")}
+    ${tile("Agreements out", ag.active, fmtN(ag.active.length), "Rental Agreement Sent in the last 60 days.", [col("age", "Days out", (v) => v)], "age")}
+    ${tile("Older than your usual time to sign", past, fmtN(past.length), p75 == null ? "Not enough signups in the last 12 months to set a usual time to sign." : `Open longer than ${fmtN(p75)} days: 75% of your signups over the last 12 months signed faster than that. Close these out or move them forward.`, [ageCol2()], "c", past.length ? "c-warn" : "c-good")}
+  </div>`;
+  const deals = apDeals(), sers = AP_SER.filter(([k]) => (ap.set === "active" ? k === "act" : ap.set === "closed" ? k !== "act" : true));
+  const groups = apGroups(deals, ap.by, t);
+  if (ap.sel != null && !groups.some((g) => String(g.key) === ap.sel)) ap.sel = null;
+  const cnt = (k) => deals.filter((o) => serOf(o) === k).length;
+  const yr = BDE.ymd(t)[0];
+  const head = `<div class="ph-head"><h2>Deals pipeline</h2><span class="tf">Today</span></div>
+    <p class="note" style="margin:6px 0 0"><b>Active</b> = open today in one of the five open stages (a snapshot of today: the time frame doesn't apply). <b>Closed</b> = created in ${yr} year to date and now closed: <b>Won</b> (signed) or <b>Lost</b> (lost, abandoned or Cold/Missed). Lost deals have no closed date in ContactPoint, so closed deals are counted by the day they were created. Click a bar to show just those deals in the table below.</p>
+    <p class="phsum"><b>${fmtN(deals.length)}</b> deals${sers.map(([k, l, c]) => ` · <i style="background:${c}"></i>${l} <b>${fmtN(cnt(k))}</b>`).join("")}</p>`;
+  const ctl = `<div class="phctl"><div class="seg">${[["active", "Active"], ["closed", "Closed"], ["both", "Both"]].map(([k, l]) => `<button type="button" data-apset="${k}" aria-pressed="${ap.set === k}">${l}</button>`).join("")}</div>
+    <div class="seg">${AP_BY.map(([k, l]) => `<button type="button" data-apby="${k}" aria-pressed="${ap.by === k}">${l}</button>`).join("")}</div></div>`;
+  const byLbl = AP_BY.find((x) => x[0] === ap.by)[1];
+  const tbl = simpleTbl([byLbl].concat(sers.map((s) => s[1]), ["Total", "Projected value"]), groups.map((g) => `<tr class="${ap.sel === String(g.key) ? "ldsel" : ""}" data-apsel="${esc(String(g.key))}" style="cursor:pointer"><td class="l">${esc(g.full)}</td>${sers.map(([k]) => `<td>${fmtN(g.list.filter((o) => serOf(o) === k).length)}</td>`).join("")}<td><b>${fmtN(g.list.length)}</b></td><td>${fmtMoney(g.list.reduce((s, o) => s + (Number(o.v) || 0), 0))}</td></tr>`)
+    .concat([`<tr><td class="l"><b>Total</b></td>${sers.map(([k]) => `<td><b>${fmtN(cnt(k))}</b></td>`).join("")}<td><b>${fmtN(deals.length)}</b></td><td><b>${fmtMoney(deals.reduce((s, o) => s + (Number(o.v) || 0), 0))}</b></td></tr>`]));
+  const card = `<section class="panel" style="margin-bottom:14px">${head}${ctl}
+    <div class="phtools"><div class="lgdb">${sers.map(([, l, c]) => `<span class="btn"><i style="background:${c}"></i>${l}</span>`).join("")}</div><button type="button" class="btn" data-aptbl="1" aria-pressed="${ap.tbl}">${ap.tbl ? "Chart" : "Data table"}</button></div>
+    ${deals.length ? (ap.tbl ? tbl : pchart(groups, sers, ap.sel)) : `<div class="empty">No deals in this view.</div>`}</section>`;
+  const dl = (S.dl ||= { q: "", sortK: "c", dir: -1, n: 100 });
+  const selG = ap.sel != null ? groups.find((g) => String(g.key) === ap.sel) : null;
+  const dtbl = `<section class="panel"><div class="cardhead"><div><h2>Deals <span class="tf">${{ active: "Active", closed: "Closed, " + yr + " YTD", both: "Active + closed " + yr + " YTD" }[ap.set]}</span></h2><p class="note" style="margin:4px 0 0">The deals behind the chart above. Use Active, Closed or Both to switch, click a bar to narrow, and click a header to sort.</p></div></div>
+    <div class="dltools">${selG ? `<span class="chip">${esc(byLbl)}: ${esc(selG.full)}<button type="button" class="chipx" data-apsel="" aria-label="Clear bar filter">×</button></span>` : ""}<input id="dlQ" type="search" placeholder="Search deals, stage, source, reason" value="${esc(dl.q)}" aria-label="Search deals"><span class="dim" id="dlCount"></span><span style="flex:1"></span><button type="button" class="btn" id="dlFull">Open full table and CSV</button></div>
+    <div class="tw"><table id="dlTbl"></table></div><div id="dlMore"></div></section>`;
+  setTimeout(drawDeals, 0);
+  return tiles + card + dtbl;
+}
+const DL_COLS = [
+  ["name", "Deal", 1, (o) => cp(o), (o) => o.name],
+  ["sh", "Shop", 1, (o) => esc(o.sh || ""), (o) => o.sh || ""],
+  ["outc", "Outcome", 1, (o) => { const k = serOf(o); return `<span class="outc ${k === "won" ? "sig" : k === "lost" ? "lost" : "act"}">${{ act: "Active", won: "Won", lost: "Lost" }[k]}</span>`; }, (o) => serOf(o)],
+  ["stage", "Stage", 1, (o) => esc(o.stage), (o) => o.stage],
+  ["src", "Lead source", 1, (o) => esc(o.src), (o) => o.src],
+  ["c", "Created", 0, (o) => fmtDay(o.c), (o) => o.c],
+  ["age", "Days open", 0, (o) => (isActive(o) ? fmtN(S.E.today - o.c) : o.s != null && o.s > o.c ? fmtN(o.s - o.c) + " to sign" : "–"), (o) => (isActive(o) ? S.E.today - o.c : o.s != null ? o.s - o.c : null)],
+  ["s", "Signed", 0, (o) => (o.s != null ? fmtDay(o.s) : "–"), (o) => o.s],
+  ["v", "Value", 0, (o) => (o.v ? fmtMoney(o.v) : "–"), (o) => Number(o.v) || 0],
+  ["lost", "Lost reason", 1, (o) => esc(o.lost || "–"), (o) => o.lost || ""],
+];
+function dealList() {
+  const dl = S.dl, ap = S.ap, t = S.E.today;
+  let rows = apDeals();
+  if (ap.sel != null) { const g = apGroups(rows, ap.by, t).find((x) => String(x.key) === ap.sel); if (g) rows = g.list.slice(); }
+  if (dl.q) { const q = dl.q.toLowerCase(); rows = rows.filter((o) => [o.name, o.stage, o.status, o.src, o.lost].join(" ").toLowerCase().includes(q)); }
+  const c = DL_COLS.find((x) => x[0] === dl.sortK) || DL_COLS[4];
+  return rows.sort((a, b) => { const x = c[4](a), y = c[4](b); if (x == null || x === "") return 1; if (y == null || y === "") return -1; return (typeof x === "number" ? x - y : String(x).localeCompare(String(y))) * dl.dir; });
+}
+function drawDeals() {
+  const el = document.getElementById("dlTbl"); if (!el || !S.dl) return;
+  const dl = S.dl, rows = dealList(), shown = rows.slice(0, dl.n);
+  el.innerHTML = `<thead><tr>${DL_COLS.map(([k, l, left]) => `<th class="${left ? "l" : ""}" data-dlk="${k}"${dl.sortK === k ? ` data-dir="${dl.dir > 0 ? "asc" : "desc"}"` : ""}>${l}</th>`).join("")}</tr></thead>
+    <tbody>${shown.length ? shown.map((o) => `<tr>${DL_COLS.map(([, , left, h]) => `<td class="${left ? "l" : ""}">${h(o)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${DL_COLS.length}" class="empty">No deals match.</td></tr>`}</tbody>`;
+  document.getElementById("dlCount").textContent = `${fmtN(rows.length)} ${rows.length === 1 ? "deal" : "deals"}${rows.length > shown.length ? `, showing ${fmtN(shown.length)}` : ""}`;
+  document.getElementById("dlMore").innerHTML = rows.length > shown.length ? `<p style="margin:10px 0 0"><button type="button" class="btn" data-dlmore="1">Show ${fmtN(Math.min(200, rows.length - shown.length))} more</button></p>` : "";
+}
+
+/* ---------- Closing ---------- */
+const TTS_B = [["1–7 days", 1, 7], ["8–14", 8, 14], ["15–30", 15, 30], ["31–60", 31, 60], ["61–90", 61, 90], ["91–120", 91, 120], ["120+", 121, 1e9]];
+const PA_B = [["0–30 days", 0, 30, "#b9dcdd"], ["31–90", 31, 90, "#3a9c9f"], ["91–180", 91, 180, "#0e4f5f"], ["180+", 181, 1e9, "#cc3f55"]];
+function viewClosing() {
+  const E = S.E, t = E.today, pr = E.periodFor(S.frame), fl = frameLabel(), mine = E.byShop[S.shop];
+  const sigs = E.signups(mine, pr.start, pr.asOf), timed = sigs.filter((o) => o.s > o.c), days = timed.map((o) => o.s - o.c);
+  const med = BDE.median(days), raSig = sigs.filter((o) => o.ra != null && o.s >= o.ra), raMed = BDE.median(raSig.map((o) => o.s - o.ra));
+  const dtsCol = col("dts", "Days to sign", (v, o) => o.s - o.c, { sv: (o) => o.s - o.c }), raCol = col("rad", "RA sent to signed", (v, o) => (o.ra != null && o.s >= o.ra ? o.s - o.ra : "–"), { sv: (o) => (o.ra != null ? o.s - o.ra : null) });
+  const tb = TTS_B.map(([l, a, b]) => ({ label: l, list: timed.filter((o) => o.s - o.c >= a && o.s - o.c <= b) })).map((g) => ({ ...g, val: g.list.length }));
+  const tbDr = (g) => dealDrill(`Time to sign · ${g.label}, ${fl}`, "Signups in the time frame that took this many days from created to signed.", g.list, [["Signups", fmtN(g.list.length), ""], ["Share of timed signups", timed.length ? fmtP(g.list.length / timed.length) : "–", ""]], [dtsCol, raCol], "s");
+  const left = sigs.length - timed.length;
+  const tts = `<section class="panel" style="margin-bottom:14px"><div class="cardhead"><div><h2>Time to sign <span class="tf">${fl}</span></h2>
+      <p class="note" style="margin:4px 0 0"><span ${drill(() => dealDrill(`Signups, ${fl}`, "Every signup in the time frame.", sigs, [["Signups", fmtN(sigs.length), ""], ["Median days to sign", med == null ? "–" : fmtN(med), `${fmtN(timed.length)} timed signups`], ["RA sent to signed, median", raMed == null ? "–" : fmtN(raMed) + " days", `${fmtN(raSig.length)} signups with an RA date`]], [dtsCol, raCol], "s"))} style="cursor:pointer"><b>${fmtN(sigs.length)}</b> signups in ${esc(lc(fl))}.</span> Median <b>${med == null ? "–" : fmtN(med)}</b> days. RA sent to signed median <b>${raMed == null ? "–" : fmtN(raMed)}</b> days. Same-day signups and integrated deals are left out of time to sign but still count as signups${left ? ` (${fmtN(left)} here)` : ""}.</p></div>
+      <div class="cardtools">${ttBtn("tts")}</div></div>${legend([[0, "Signups", "var(--ap)"]])}
+    ${ttWrap("tts", vbars(tb, (v) => fmtN(v), (g) => tbDr(g)), simpleTbl(["Days to sign", "Signups", "Share"], tb.map((g) => `<tr><td class="l" ${drill(() => tbDr(g))}>${g.label}</td><td ${drill(() => tbDr(g))}>${fmtN(g.val)}</td><td>${timed.length ? fmtP(g.val / timed.length) : "–"}</td></tr>`)))}</section>`;
+
+  const open = E.openDeals(S.shop);
+  const paDr = (st, b, list) => dealDrill(`${st}${b ? ", " + b : ""}`, "Open deals today by days since created. Not limited by the time frame.", list, [["Deals", fmtN(list.length), ""]], [ageCol2()], "c");
+  const stRows = BDE.OPEN_STAGES.map((st) => ({ st, list: open.filter((o) => o.stage === st) }));
+  const mx = Math.max(1, ...stRows.map((r) => r.list.length));
+  const pa = `<section class="panel" style="margin-bottom:14px"><div class="cardhead"><div><h2>Open pipeline by stage and age</h2><p class="note" style="margin:4px 0 0">Current open opportunities by days since created, not restricted by the time frame.</p></div><div class="cardtools">${ttBtn("pa")}</div></div>
+    ${legend(PA_B.map(([l, , , c]) => [0, l, c]))}
+    ${ttWrap("pa", `<div class="hstk">${stRows.map((r) => `<div class="r"><span class="lab" ${drill(() => paDr(r.st, "", r.list))} style="cursor:pointer">${esc(r.st)}</span><div class="tr" style="width:${Math.max(2, (r.list.length / mx) * 100)}%">${PA_B.map(([l, a, b, c]) => { const x = r.list.filter((o) => t - o.c >= a && t - o.c <= b); return x.length ? `<i style="flex:${x.length};background:${c}" title="${esc(r.st)} · ${l}: ${x.length}" ${drill(() => paDr(r.st, l, x))}>${x.length}</i>` : ""; }).join("")}</div><span class="tot">${fmtN(r.list.length)}</span></div>`).join("")}</div>`,
+      simpleTbl(["Stage"].concat(PA_B.map((b) => b[0]), ["Total"]), stRows.map((r) => `<tr><td class="l">${esc(r.st)}</td>${PA_B.map(([l, a, b]) => { const x = r.list.filter((o) => t - o.c >= a && t - o.c <= b); return `<td ${drill(() => paDr(r.st, l, x))}>${fmtN(x.length)}</td>`; }).join("")}<td ${drill(() => paDr(r.st, "", r.list))}><b>${fmtN(r.list.length)}</b></td></tr>`)))}</section>`;
+
+  const keys = ["sig", "out", "work", "lost", "oth"].map((k) => [k, OUT[k][0], OUT[k][1]]);
+  const coh = []; for (let i = 11; i >= 0; i--) { const ms = BDE.addMonths(t, -i), me = BDE.mEnd(ms), list = E.created(mine, ms, me), parts = {}; keys.forEach(([k]) => (parts[k] = list.filter((o) => outcomeOf(o) === k))); coh.push({ ms, label: new Date(ms * 864e5).toLocaleString("en-US", { month: "short", year: "2-digit", timeZone: "UTC" }), list, parts }); }
+  const cohDr = (c, k, l) => dealDrill(`${c.label} opportunities · ${l}`, "Opportunities created in this month, by where they stand today.", c.parts[k], [[l, fmtN(c.parts[k].length), `of ${fmtN(c.list.length)} created`]], [lostCol], "c");
+  const cohort = `<section class="panel" style="margin-bottom:14px"><div class="cardhead"><div><h2>Where each month's opportunities stand today</h2><p class="note" style="margin:4px 0 0">The last 12 creation months, by current status. Recent months haven't settled yet, so they show more deals still being worked. Click a segment for the deals.</p></div><div class="cardtools">${ttBtn("coh")}</div></div>
+    ${legend(keys)}
+    ${ttWrap("coh", vstack(coh, keys, cohDr), simpleTbl(["Created"].concat(keys.map((k) => k[1]), ["Total"]), coh.map((c) => `<tr><td class="l">${c.label}</td>${keys.map(([k, l]) => `<td ${drill(() => cohDr(c, k, l))}>${fmtN(c.parts[k].length)}</td>`).join("")}<td ${drill(() => dealDrill(`${c.label} opportunities`, "Every opportunity created this month.", c.list, [], [lostCol], "c"))}><b>${fmtN(c.list.length)}</b></td></tr>`)))}</section>`;
+
+  const ag = E.activeAgreements(S.shop), stale = !!S.showStale, list = (stale ? ag.active.concat(ag.stale) : ag.active).slice().sort((a, b) => a.age - b.age);
+  const agt = `<section class="panel"><div class="cardhead"><div><h2>Agreements out: ${fmtN(ag.active.length)} active</h2><p class="note" style="margin:4px 0 0">Current open Rental Agreement Sent deals, newest first. ${fmtN(ag.stale.length)} more have sat over 60 days. * No RA date: age is counted from created.</p></div>
+      <div class="cardtools"><button type="button" class="btn" data-stale="1" aria-pressed="${stale}">${stale ? "Hide stale" : "Show stale"}</button><button type="button" class="btn" ${drill(() => dealDrill("Agreements out", "Open Rental Agreement Sent deals.", list, [["Active", fmtN(ag.active.length), "Sent in the last 60 days"], ["Stale", fmtN(ag.stale.length), "Over 60 days"]], [col("age", "Days out", (v) => v)], "age"))}>Full table and CSV</button></div></div>
+    ${list.length ? `<div class="tw"><table><thead><tr><th class="l">Opportunity</th><th class="l">Source</th><th>RA sent</th><th>Days out</th><th>Value</th></tr></thead><tbody>${list.map((o) => `<tr${o.age > 60 ? ' class="dim"' : ""}><td class="l">${cp(o)}</td><td class="l">${esc(o.src)}</td><td>${o.ra != null ? fmtDay(o.ra) : fmtDay(o.c) + " *"}</td><td>${fmtN(o.age)}</td><td>${o.v ? fmtMoney(o.v) : "–"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">No agreements out right now.</div>`}</section>`;
+  return tts + pa + cohort + agt;
+}
+
+/* ---------- Lost deals ---------- */
+const noReason = (r) => !r || !String(r).trim() || /^other/i.test(String(r).trim());
+function viewLost() {
+  const E = S.E, pr = E.periodFor(S.frame), fl = frameLabel(), mine = E.byShop[S.shop];
+  const made = E.created(mine, pr.start, pr.asOf), lost = made.filter(isLost);
+  const reasons = new Map(); for (const o of lost) { const k = o.lost && String(o.lost).trim() ? String(o.lost).trim() : "(blank)"; if (!reasons.has(k)) reasons.set(k, []); reasons.get(k).push(o); }
+  const rs = [...reasons.entries()].map(([k, list]) => ({ k, list, gray: noReason(k === "(blank)" ? "" : k) })).sort((a, b) => b.list.length - a.list.length);
+  const bad = lost.filter((o) => noReason(o.lost)), q = lost.length ? bad.length / lost.length : null;
+  const rDr = (r) => dealDrill(`Lost: ${r.k}, ${fl}`, "Opportunities created in the time frame that are lost or cold with this reason.", r.list, [["Deals", fmtN(r.list.length), ""], ["Share of lost deals", fmtP(r.list.length / lost.length), ""]], [lostCol], "c");
+  const allDr = drill(() => dealDrill(`Lost or cold, ${fl}`, "Created in the time frame and lost, abandoned, or in Cold/Missed Leads.", lost, [["Lost or cold", fmtN(lost.length), `of ${fmtN(made.length)} created`], ["Share", made.length ? fmtP(lost.length / made.length) : "–", "Lost or cold ÷ created"]], [lostCol], "c"));
+  const why = `<section class="panel"><h2>Why deals are lost <span class="tf">${fl}</span></h2>
+    <p class="note"><span ${allDr} style="cursor:pointer"><b>${fmtN(lost.length)}</b> of ${fmtN(made.length)} opportunities created in ${esc(lc(fl))} are lost or cold${made.length ? ` (${fmtP(lost.length / made.length)})` : ""}.</span> Bars show each reason's share of all lost deals; gray bars carry no usable reason.</p>
+    ${rs.length ? `<div class="bars">${rs.map((r) => `<div class="bar click" ${drill(() => rDr(r))} style="grid-template-columns:190px minmax(0,1fr) 96px"><span class="lab" title="${esc(r.k)}">${esc(r.k)}</span><span class="tr"><i class="${r.gray ? "gray" : ""}" style="width:${(r.list.length / lost.length) * 100}%;background:var(--bad)"></i></span><span class="val"><b>${fmtN(r.list.length)}</b> · ${fmtP(r.list.length / lost.length)}</span></div>`).join("")}</div>` : `<div class="empty">No lost or cold deals in this time frame.</div>`}</section>`;
+  const qh = q == null ? "mute" : q < 0.15 ? "good" : q < 0.3 ? "warn" : "bad";
+  const qDr = drill(() => dealDrill(`No usable reason, ${fl}`, "Lost or cold deals with a blank reason or one that starts with \"Other\". Add a specific reason in ContactPoint.", bad, [["No usable reason", fmtN(bad.length), `of ${fmtN(lost.length)} lost`]], [lostCol], "c"));
+  const srcs = new Map(); for (const o of made) { if (!srcs.has(o.src)) srcs.set(o.src, { made: [], lost: [] }); srcs.get(o.src).made.push(o); if (isLost(o)) srcs.get(o.src).lost.push(o); }
+  const sr = [...srcs.entries()].filter(([, v]) => v.made.length >= 3).map(([k, v]) => ({ k, ...v, r: v.lost.length / v.made.length })).sort((a, b) => b.r - a.r || b.made.length - a.made.length);
+  const srDr = (x) => dealDrill(`${x.k}: lost or cold, ${fl}`, "Opportunities from this source created in the time frame. Lost rate = lost or cold ÷ created.", x.made, [["Lost rate", fmtP(x.r), `${fmtN(x.lost.length)} ÷ ${fmtN(x.made.length)}`]], [col("outc", "Lost or cold", (v, o) => (isLost(o) ? "Yes" : "No"), { l: 1, sv: (o) => (isLost(o) ? 1 : 0) }), lostCol], "c");
+  const side = `<div><section class="panel" style="margin-bottom:14px"><h2>Reason quality</h2><p class="note">Share of lost deals marked "Other" or left blank. These can't be coached on.</p>
+      <div class="qbig c-${qh}" ${qDr}>${q == null ? "–" : fmtP(q)}</div><p class="note" style="margin:6px 0 0">${fmtN(bad.length)} lost ${bad.length === 1 ? "deal has" : "deals have"} no specific reason. Under 15% is a healthy target.</p></section>
+    <section class="panel"><h2>Lost rate by lead source</h2><p class="note">Lost or cold ÷ opportunities created, same window. Sources with at least 3 opportunities.</p>
+      ${sr.length ? `<div class="bars">${sr.map((x) => `<div class="bar click" ${drill(() => srDr(x))} style="grid-template-columns:120px minmax(0,1fr) 92px"><span class="lab" title="${esc(x.k)}">${esc(x.k)}</span><span class="tr"><i style="width:${x.r * 100}%;background:var(--bad)"></i></span><span class="val">${fmtN(x.lost.length)} / ${fmtN(x.made.length)} · <b>${fmtP(x.r)}</b></span></div>`).join("")}</div>` : `<div class="empty">No source has 3+ opportunities in this time frame.</div>`}</section></div>`;
+  const tbl = `<section class="panel" style="margin-top:14px"><div class="cardhead"><div><h2>Lost deals <span class="tf">${fl}</span></h2><p class="note" style="margin:4px 0 0">Every opportunity created in the time frame that is lost or cold. Fix missing reasons in ContactPoint.</p></div><div class="cardtools"><button type="button" class="btn" ${allDr}>Full table and CSV</button></div></div>
+    ${lost.length ? `<div class="tw"><table><thead><tr><th class="l">Deal</th><th class="l">Lost reason</th><th class="l">Stage</th><th class="l">Status</th><th class="l">Lead source</th><th>Created</th><th>Value</th></tr></thead><tbody>${lost.slice().sort((a, b) => b.c - a.c).slice(0, 100).map((o) => `<tr><td class="l">${cp(o)}</td><td class="l${noReason(o.lost) ? " c-warn" : ""}">${esc(o.lost || "(blank)")}</td><td class="l">${esc(o.stage)}</td><td class="l">${esc(o.status)}</td><td class="l">${esc(o.src)}</td><td>${fmtDay(o.c)}</td><td>${o.v ? fmtMoney(o.v) : "–"}</td></tr>`).join("")}</tbody></table></div>${lost.length > 100 ? `<p class="note" style="margin-top:8px">Showing the newest 100 of ${fmtN(lost.length)}. Use Full table and CSV for all of them.</p>` : ""}` : `<div class="empty">No lost or cold deals in this time frame.</div>`}</section>`;
+  return `<div class="g21">${why}${side}</div>${tbl}`;
+}
+
+/* new-tab events */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-apset],[data-apby],[data-apsel],[data-aptbl],[data-tt],[data-dlk],[data-dlmore],[data-stale],#dlFull");
+  if (!b || !S.E) return;
+  if (b.dataset.apset) { S.ap.set = b.dataset.apset; S.ap.sel = null; S.dl.n = 100; return render(); }
+  if (b.dataset.apby) { S.ap.by = b.dataset.apby; S.ap.sel = null; S.dl.n = 100; return render(); }
+  if (b.dataset.apsel != null) { const k = b.dataset.apsel, y = scrollY; S.ap.sel = !k || S.ap.sel === k ? null : k; S.dl.n = 100; render(); scrollTo(0, y); return; }
+  if (b.dataset.aptbl) { S.ap.tbl = !S.ap.tbl; return render(); }
+  if (b.dataset.stale) { S.showStale = !S.showStale; return render(); }
+  if (b.dataset.tt) { const id = b.dataset.tt, on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); document.getElementById(id + "-c").hidden = on; document.getElementById(id + "-t").hidden = !on; return; }
+  if (b.dataset.dlk) { const k = b.dataset.dlk; if (S.dl.sortK === k) S.dl.dir = -S.dl.dir; else { S.dl.sortK = k; S.dl.dir = ["c", "s", "v", "age"].includes(k) ? -1 : 1; } return drawDeals(); }
+  if (b.dataset.dlmore) { S.dl.n += 200; return drawDeals(); }
+  if (b.id === "dlFull") { const rows = dealList(); return dealDrill("Deals", "Every deal in the current view of the Deals table.", rows, [["Deals", fmtN(rows.length), ""]], [col("outc", "Outcome", (v, o) => ({ act: "Active", won: "Won", lost: "Lost" })[serOf(o)], { l: 1, sv: serOf }), ageCol2(), lostCol], S.dl.sortK === "name" ? "name" : "c"); }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "dlQ" && S.dl) { S.dl.q = e.target.value; S.dl.n = 100; drawDeals(); } });
+
+/* ---------- Lead source pacing ---------- */
+const SRC_ORDER = ["Realtor Referral", "Direct Mail", "Online", "Addition or Return", "Internal Referral", "Owner Referral", "Physical Ads", "Cold Outreach", "Ads", "Email Mktg", "HOA/CAM", "Unknown", "Events", "Previous Guest"];
+function viewSources() {
+  const E = S.E, pr = E.periodFor(S.frame), fl = frameLabel(), plan = E.sourcePlan(S.shop, pr), mine = E.byShop[S.shop];
+  const rows = plan.rows.slice().sort((x, y) => SRC_ORDER.indexOf(x.src) - SRC_ORDER.indexOf(y.src));
+  const opps = E.created(mine, pr.start, pr.asOf), sigs = E.signups(mine, pr.start, pr.asOf);
+  const [y, m, d] = BDE.ymd(pr.start), pa = BDE.toDay(y - 1, m, d), pb = pr.start - 1;
+  const pOpps = E.created(mine, pa, pb), pSigs = E.signups(mine, pa, pb);
+  const share = plan.budget > 0 ? plan.expected / plan.budget : 0;
+  const sum = (k) => rows.reduce((t, r) => t + r[k], 0);
+  const T = { src: "Total", alloc: sum("alloc"), need: sum("need"), expOpps: sum("expOpps"), expSig: sum("expSig"), actOpps: opps.length, actSig: sigs.length };
+  T.conv = T.need > 0 ? T.alloc / T.need : null;
+  const cols = rows.concat([T]), isT = (r) => r === T, lbl = (r) => (isT(r) ? "All sources" : r.src);
+  const of = (r, list) => (isT(r) ? list : list.filter((o) => o.src === r.src));
+  const pct = (a, e) => (e > 0 ? fmtP(a / e, 1) : "–");
+  const perHow = (r) => (isT(r) ? "Opportunities needed ÷ unit adds budget" : r.sig ? `${fmtN(r.opp)} opportunities ÷ ${fmtN(r.sig)} signups in the 12 months before this period` : "No signups from this source in the prior 12 months, so the default of 3.33 is used");
+  const per = (r) => (r.conv > 0 ? 1 / r.conv : null);
+  const needDr = (r) => dealDrill(`${lbl(r)}: opportunities needed, ${fl}`, "Opportunities created in the 12 months before this period. How many it took per signup sets how many each budgeted unit needs.", of(r, pOpps),
+    [["Opportunities needed", fmtN(r.need, 1), `${fmtN(r.alloc)} units × ${per(r) == null ? "–" : fmtN(per(r), 2)} opportunities per signup`], ["Unit adds budget", fmtN(r.alloc), ""], ["Opportunities per signup", per(r) == null ? "–" : fmtN(per(r), 2), perHow(r)]]);
+  const budDr = (r) => dealDrill(`${lbl(r)}: unit adds budget, ${fl}`, "Signups in the 12 months before this period. Each source's share of them splits your budget.", of(r, pSigs),
+    [["Unit adds budget", fmtN(r.alloc), isT(r) ? `Your ${fl.toLowerCase()} budget (${fmtN(plan.budget, 1)}), rounded` : `${fmtP(r.share, 1)} share × ${fmtN(Math.round(plan.budget))} units, rounded so sources add up to the total`], ["Signups, prior 12 months", fmtN(of(r, pSigs).length), `of ${fmtN(pSigs.length)} total`]], [], "s");
+  const oppDr = (r) => dealDrill(`${lbl(r)}: opportunities, ${fl}`, "Opportunities created so far this period.", of(r, opps),
+    [["Opps expected to date", fmtN(r.expOpps, 1), `${fmtN(r.need, 1)} needed × ${fmtP(share, 1)} of the signing curve elapsed`], ["Actual opps", fmtN(r.actOpps), ""], ["Pipeline health", pct(r.actOpps, r.expOpps), "Actual ÷ expected"]]);
+  const sigDr = (r) => dealDrill(`${lbl(r)}: unit adds, ${fl}`, "Signups so far this period.", of(r, sigs),
+    [["Unit adds expected to date", fmtN(r.expSig, 1), `${fmtN(r.alloc)} budgeted × ${fmtP(share, 1)} of the signing curve elapsed`], ["Actual unit adds", fmtN(r.actSig), ""], ["Unit adds health", pct(r.actSig, r.expSig), "Actual ÷ expected"]], [], "s");
+  const hcell = (a, e, dr) => { if (!(e > 0)) return `<td class="dim" ${dr}>–</td>`; const h = e >= 1.5 ? health(a / e) : "mute"; return `<td ${dr}><span class="dot ${h}"></span><b class="${h === "mute" ? "dim" : "c-" + h}">${fmtP(a / e, 1)}</b></td>`; };
+  const head = `<colgroup><col class="first">${cols.map(() => "<col>").join("")}</colgroup><thead><tr><th>Lead sources</th>${cols.map((r) => `<th>${esc(r.src)}</th>`).join("")}</tr></thead>`;
+  const tr = (label, f) => `<tr><td>${label}</td>${cols.map(f).join("")}</tr>`;
+  const tbl = (body) => `<div class="tw"><table style="min-width:${Math.max(560, 200 + 86 * cols.length)}px">${head}<tbody>${body}</tbody></table></div>`;
+  const nm = (E.D.shops.find((x) => x.shop === S.shop) || {}).shop_name || S.shop;
+  return `<section class="panel ls"><h2>Lead source pacing <span class="tf">${fl}</span></h2>
+    <p class="meta">${esc(nm)} · ${fmtDay(pr.start)} – ${fmtDay(pr.end)} · BD adds budget <b>${fmtN(plan.budget, 1)}</b> · Signing-curve share elapsed <b>${fmtP(share, 1)}</b> · Through ${fmtDay(Math.max(pr.elapsedEnd, pr.start))}</p>
+    ${plan.budget > 0 ? "" : `<p class="note">No budget is loaded for this period, so only actuals are shown.</p>`}
+    <h3>Budget <small>plan for the period</small></h3>${tbl(
+      tr("Opportunities needed", (r) => `<td ${drill(() => needDr(r))}>${fmtN(r.need)}</td>`) +
+      tr("Unit adds budget", (r) => `<td ${drill(() => budDr(r))}>${fmtN(r.alloc)}</td>`))}
+    <h3>Pipeline <small>opportunities to date vs expected</small></h3>${tbl(
+      tr("Opps expected to date", (r) => `<td ${drill(() => oppDr(r))}>${fmtN(r.expOpps)}</td>`) +
+      tr("Actual opps", (r) => `<td ${drill(() => oppDr(r))}>${fmtN(r.actOpps)}</td>`) +
+      tr("Pipeline health", (r) => hcell(r.actOpps, r.expOpps, drill(() => oppDr(r)))))}
+    <h3>Unit adds <small>signups to date vs expected</small></h3>${tbl(
+      tr("Unit adds expected to date", (r) => `<td ${drill(() => sigDr(r))}>${fmtN(r.expSig)}</td>`) +
+      tr("Actual unit adds", (r) => `<td ${drill(() => sigDr(r))}>${fmtN(r.actSig)}</td>`) +
+      tr("Unit adds health", (r) => hcell(r.actSig, r.expSig, drill(() => sigDr(r)))))}
+    <p class="note" style="margin-top:14px">The unit adds budget is your shop budget, split across sources by each source's share of signups over the 12 months before this period (${fmtN(pSigs.length)} signups). Opportunities needed = each source's budgeted units × the opportunities it took per signup over the same 12 months (3.33 when a source has no signups). Expected to date is the plan × the share of this period's signing curve that has elapsed. Sources with no budget and no activity are hidden. Click any number to see how it was calculated and the records behind it.
+    Health: <span class="dot good"></span>100%+ <span class="dot warn"></span>80–99% <span class="dot bad"></span>under 80% <span class="dot mute"></span>under 1.5 expected (too small to grade).</p></section>`;
+}
+
+/* ---------- Commission (estimate) ---------- */
+async function loadComm() {
+  try { const r = await fetch(api("/api/comm", S.commRefresh ? "&refresh=1" : "")); S.commRefresh = false; const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); S.comm = j; S.commErr = null; }
+  catch (e) { S.commErr = e.message; }
+  if (S.tab === "comm") render();
+}
+const bedsOf = (b) => { if (b == null || String(b).trim() === "") return ""; const t = String(b).trim(); if (/^lot$/i.test(t)) return "lot"; if (/^studio/i.test(t)) return 0; const m = t.match(/^\d+(\.\d+)?/); return m ? Number(m[0]) : t; };
+function commModel() {
+  if (S.commModel && S.commModel.raw === S.raw && S.commModel.src === S.comm && S.commModel.prev === S.previewRate) return S.commModel;
+  const raw = S.raw, R = rosterIdx(raw), C = S.comm.config || {}, st = C.settings || {}, year = st.planYear || 2026;
+  const alias = C.aliases || {}, pay = (n) => (n ? alias[n] || n : "");
+  const rates = (S.comm.rates || []).map(([rep, rate, f, t]) => ({ k: String(rep).toLowerCase(), rate: rate == null ? "" : Number(rate), f: f || "0000-01-01", t: t || "9999-12-31" }));
+  const rateFor = (rep, d) => { const k = String(rep).toLowerCase(), x = rates.find((r) => r.k === k && (d == null || (r.f <= d && d < r.t))); return x ? x.rate : S.previewRate != null ? S.previewRate : undefined; };
+  const units = [];
+  for (const r of raw.rows || []) {
+    if (r[3] !== "Rental Agreement Signed" || r[17] == null || (r[12] !== "Unknown" && r[12] !== "Sold Keep")) continue;
+    const x = R.at(r[1], dayYm(r[17]));
+    units.push({ unitKey: r[0], id: r[0], loc: r[18], name: r[2], shop: r[1], propertyName: r[2], raDate: COMM.iso(r[17]), rep: pay(x ? x.rep : ""), rosterRep: x ? x.rep : "",
+      bedrooms: bedsOf(r[9]), bedsRaw: r[9], value: r[8] == null ? "" : Number(r[8]), saveKeep: r[12] === "Sold Keep" ? "yes" : "", struck: r[4] === "lost" || r[4] === "abandoned" ? "Y" : "", c: r[5], src: r[11] });
+  }
+  units.sort((a, b) => (a.raDate < b.raDate ? -1 : a.raDate > b.raDate ? 1 : a.c - b.c || String(a.id).localeCompare(String(b.id))));
+  units.forEach((u, i) => (u.rowNo = i + 1));
+  const bdes = [];
+  for (const shop of Object.keys(R.by)) for (let q = 1; q <= 4; q++) {
+    const cnt = {}; let last = null;
+    for (let m = 3 * (q - 1); m < 3 * q; m++) { const e = R.exact(shop, year * 12 + m); if (e) { cnt[e.rep] = (cnt[e.rep] || 0) + 1; last = e.rep; } }
+    const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (b === last) - (a === last))[0];
+    if (best) bdes.push({ quarter: `${year}-Q${q}`, code: shop, bde: pay(best) });
+  }
+  for (const o of C.bdeOverrides || []) { const i = bdes.findIndex((b) => b.quarter === o.quarter && b.code === o.code); if (i >= 0) bdes.splice(i, 1); bdes.push(o); }
+  const quotas = (raw.budget || []).map(([shop, ym, u]) => ({ code: shop, quarter: ym.slice(0, 4) + "-Q" + Math.ceil(+ym.slice(5, 7) / 3), budget: Number(u) || 0 }));
+  const cfg = { planYear: year, lotAmount: st.lotAmount ?? 250, elpRate: st.elpRate ?? 0.065, bandPct: st.bandPct || [110, 120, 130], bandMult: st.bandMult || [1, 2, 3], rateFor,
+    specialPay: C.specialPay || [], tadTier: C.tadTier || [], payOverrides: C.payOverrides || [], shops: C.shops || [], bdes, quotas, saveCredit: C.saveCredit || [],
+    accelRemap: C.accelRemap || [], accelCredit: C.accelCredit || [], formerBDE: C.formerBDE || [] };
+  return (S.commModel = { raw, src: S.comm, units, cfg, pay, memo: new Map(), rateCount: rates.length, prev: S.previewRate, hasRate: (rep) => rates.some((r) => r.k === String(rep).toLowerCase()) });
+}
+const usd = (v) => (v == null || !Number.isFinite(v) ? "–" : (v < 0 ? "−$" : "$") + Math.abs(COMM.round2(v)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const usd0 = (v) => (v == null || !Number.isFinite(v) ? "–" : (v < 0 ? "−$" : "$") + Math.round(Math.abs(v)).toLocaleString("en-US"));
+function unitNote(r) {
+  if (r.struckY) return "Lost or abandoned in ContactPoint: not paid";
+  if (r.rateRule === "Not on master") return "No commission rate on file";
+  if (r.payOverride === "No") return "Pay override: not paid";
+  if (!r.raDateOK) return "RA date outside the plan year";
+  if (r.bedsUsed === "") return "No bedrooms in ContactPoint: $0 until filled in";
+  if (!r.hasBeds && !r.isLot) return `Bedrooms "${r.bedsRaw}" not a number: $0`;
+  if (String(r.bedsRaw).trim() !== String(r.bedsUsed)) return `Bedrooms read as ${r.bedsUsed} from "${r.bedsRaw}"`;
+  if (r.isSave) return "Save: paid like an add, never accelerated";
+  return "";
+}
+const COMM_COLS = [
+  col("raDate", "RA signed", (v) => fmtDay(Math.round(Date.parse(v + "T00:00:00Z") / 864e5)), { csv: (r) => r.raDate }),
+  col("shop", "Shop", null, { l: 1 }),
+  { k: "name", label: "Deal", l: 1, html: (o) => cp(o), csv: (o) => o.name },
+  col("type", "Type", (v, r) => (r.struckY ? "Struck" : r.isSave ? "Save" : "Add"), { l: 1, csv: (r) => (r.struckY ? "Struck" : r.isSave ? "Save" : "Add"), sv: (r) => (r.struckY ? 2 : r.isSave ? 1 : 0) }),
+  col("bedsUsed", "Bedrooms", (v, r) => (r.isLot ? "Lot" : r.bedsUsed === "" ? "–" : esc(r.bedsUsed)), { csv: (r) => r.bedsUsed }),
+  col("rate", "Rate", (v, r) => (r.isLot ? "$250 lot" : r.rateRule === "Not on master" ? "–" : usd0(v) + "/bed"), { csv: (r) => r.rate }),
+  col("commission", "Commission", (v) => usd(v), { csv: (r) => r.commission }),
+  col("quotaPosition", "Quota position", (v) => (v === "" ? "–" : fmtN(v, v % 1 ? 1 : 0)), { csv: (r) => r.quotaPosition }),
+  col("multiplier", "Multiplier", (v, r) => (r.countsForBDE ? (v ? v + "×" : "0×") : "–"), { csv: (r) => r.multiplier }),
+  col("accelAmount", "Accelerator", (v) => usd(v), { csv: (r) => r.accelAmount }),
+  col("note", "Note", (v, r) => esc(unitNote(r)), { l: 1, csv: (r) => unitNote(r), sv: (r) => unitNote(r) }),
+];
+function accelStatus(M, rep, q, d) {
+  const K = (x) => String(x || "").toLowerCase(), plan = COMM.planAtDay(M.units, M.cfg, d, M.memo);
+  const codes = M.cfg.bdes.filter((b) => b.quarter === q && K(b.bde) === K(rep)).map((b) => b.code);
+  return [...new Set(codes)].map((code) => {
+    const pool = plan.filter((r) => K(r.accelCode) === K(code) && r.quarter === q), own = pool.filter((r) => r.countsForBDE && K(r.rep) === K(rep));
+    const helpers = pool.filter((r) => r.helperCounts), saves = pool.filter((r) => K(r.rep) === K(rep) && r.saveCreditUsed > 0);
+    const Q = M.cfg.quotas.filter((x) => K(x.code) === K(code) && x.quarter === q).reduce((s, x) => s + x.budget, 0);
+    const tg = M.cfg.bandPct.map((p) => Math.trunc((Q * p) / 100));
+    const pos = own.length + helpers.length + saves.reduce((s, r) => s + r.saveCreditUsed, 0);
+    const tier = Q <= 0 ? 0 : pos >= tg[2] ? 3 : pos >= tg[1] ? 2 : pos >= tg[0] ? 1 : 0;
+    return { code, Q, tg, pos, tier, own, helpers, saves, accel: own.reduce((s, r) => s + r.accelAmount, 0) };
+  });
+}
+function viewComm() {
+  if (S.commErr) return `<div class="err">The commission settings didn't load: ${esc(S.commErr)}. Select Refresh to try again.</div>`;
+  if (!S.comm) return `<div class="loading">Loading commission settings…</div>`;
+  const E = S.E, M = commModel(), t = E.today, pr = E.periodFor(S.frame), fl = frameLabel(), K = (x) => String(x || "").toLowerCase();
+  const rep = M.pay(S.shop), nm = S.shop;
+  const special = (M.cfg.specialPay.find((x) => K(x.name) === K(rep)) || {}).rule, rateNow = M.cfg.rateFor(rep, COMM.iso(t));
+  const head = `<section class="panel cm-head"><div class="cardhead"><div><h2>Estimated commission <span class="tf">${esc(fl)}</span> <span class="tf est">Estimate</span></h2>
+    <p class="note" style="margin:4px 0 0">${esc(nm)}${rep !== nm ? ` (paid as ${esc(rep)})` : ""} · ${special === "TAD-TIER" ? "Per-bed tier pay" : special === "ELP-PCT" ? "ELP % pay" : M.hasRate(rep) ? `${usd0(rateNow)} per bedroom` : S.previewRate != null ? `test rate ${usd0(S.previewRate)} per bedroom` : "No rate on file"} · Bedroom commission on every unit you signed, plus the quarterly accelerator once your shop passes quota. Payroll is final.</p></div></div></section>`;
+  const real = !!special || M.hasRate(rep), pv = S.previewRate, nl = M.rateCount ? "" : " (Bonus Master rates aren't loaded yet)";
+  const warn = real ? "" : `<div class="${pv != null ? "pvbox" : "err"}" style="margin-bottom:14px">${pv != null ? `<b>Preview:</b> no rate is on file for ${esc(rep)}${nl}, so these numbers use the test rate you entered, ${usd0(pv)} per bedroom. Nothing is saved.` : `No commission rate is on file for ${esc(rep)}${nl}, so amounts show $0 and the accelerator can't run. To check the math now, enter a test rate:`}
+    <span class="pvin">$<input id="cmRate" type="number" min="0" step="25" value="${pv ?? ""}" placeholder="350" aria-label="Test rate per bedroom"> per bedroom <button type="button" class="btn" id="cmApply">${pv != null ? "Update" : "Preview"}</button>${pv != null ? ` <button type="button" class="btn" id="cmClear">Clear</button>` : ""}</span></div>`;
+  if (pr.start > t) return head + warn + `<div class="empty">This period hasn't started yet.</div>`;
+  const a = pr.start, b = Math.min(pr.end, t), P = COMM.payFor(M.units, M.cfg, rep, a, b, M.memo);
+  const rows = P.rows.slice().sort((x, y) => (x.raDate < y.raDate ? 1 : x.raDate > y.raDate ? -1 : 0));
+  const adds = rows.filter((r) => r.isAdd), saves = rows.filter((r) => r.isSave && !r.struckY), beds = rows.filter((r) => r.eligible).reduce((s, r) => s + (r.isLot ? 0 : r.bedsNum), 0);
+  const accRows = P.allRows.filter((r) => r.accelAmount && r.raDate >= COMM.iso(a) && r.raDate <= COMM.iso(b));
+  const span = `${fmtDay(a)} – ${fmtDay(b)}`;
+  const cDr = drill(() => openDrill({ title: `Commission, ${fl}`, sub: `Units with an RA signed date ${span}. Commission = bedrooms × your rate on the RA date (lots $250 flat).`, rows, cols: COMM_COLS, sortK: "raDate",
+    calc: [["Commission", usd(P.commission), `${fmtN(rows.filter((r) => r.commission).length)} paid units`], ["Bedrooms paid", fmtN(beds), ""], ["Adds", fmtN(adds.length), ""], ["Saves", fmtN(saves.length), "Paid like adds"]] }));
+  const aDr = drill(() => openDrill({ title: `Accelerator, ${fl}`, sub: "Live run-rate: accelerator earned this quarter at today's position, minus what was already earned before the period started. Units past quota are paid again × 1, 2 or 3.", rows: accRows, cols: COMM_COLS, sortK: "raDate",
+    calc: [["Accelerator", usd(P.accelerator), "Sum over the quarters in the period"]].concat(P.byQ.map((x) => [x.q, usd(x.accel), `Quarter to date ${usd(x.qtd)}`])) }));
+  const tile = (label, val, dr, cls = "") => `<button class="tile" ${dr}><b class="${cls}">${val}</b><span>${label}</span></button>`;
+  const tiles = `<div class="tiles">${tile("Commission", usd(P.commission), cDr)}${tile("Accelerator", usd(P.accelerator), aDr, P.accelerator < 0 ? "c-bad" : "")}${tile("Estimated total", usd(P.total), cDr, "c-good")}
+    ${tile("Units signed", `${fmtN(adds.length)}${saves.length ? `<small> + ${fmtN(saves.length)} saves</small>` : ""}`, cDr)}${tile("Bedrooms paid", fmtN(beds), cDr)}</div>`;
+  const [y] = BDE.ymd(t), qNow = COMM.qOf(COMM.iso(t));
+  const per = [["Month to date", BDE.mStart(t)], ["Quarter to date", COMM.qStart(qNow)], ["Year to date", BDE.toDay(y, 0, 1)]].map(([l, s]) => [l, s, COMM.payFor(M.units, M.cfg, rep, s, t, M.memo)]);
+  const nine = `<section class="panel" style="margin-bottom:14px"><h2>Pay to date <span class="tf">as of ${fmtDay(t)}</span></h2><p class="note">Earned basis: commission lands in the month the RA was signed. Accelerator month to date = quarter to date now − quarter to date at last month-end, so it can go down if a unit is struck.</p>
+    <div class="tw"><table><thead><tr><th class="l"></th><th>Commission</th><th>Accelerator</th><th>Total</th></tr></thead><tbody>${per.map(([l, s, x]) => `<tr><td class="l">${l}</td><td ${drill(() => openDrill({ title: `Commission, ${l.toLowerCase()}`, sub: `${fmtDay(s)} – ${fmtDay(t)}`, rows: x.rows, cols: COMM_COLS, sortK: "raDate", calc: [["Commission", usd(x.commission), ""]] }))}>${usd(x.commission)}</td><td>${usd(x.accelerator)}</td><td><b>${usd(x.total)}</b></td></tr>`).join("")}</tbody></table></div></section>`;
+  const qs4 = [1, 2, 3, 4].map((n) => `${y}-Q${n}`).filter((q) => COMM.qStart(q) <= t);
+  const st = qs4.map((q) => ({ q, d: Math.min(COMM.qEnd(q), t), list: accelStatus(M, rep, q, Math.min(COMM.qEnd(q), t)) }));
+  const cur = st.find((x) => x.q === qNow);
+  const bar = (s) => { const mx = Math.max(s.tg[2] + 2, s.pos + 1, 1), pct = (v) => Math.min(100, (v / mx) * 100);
+    const nextT = s.tg.findIndex((x) => s.pos < x), need = nextT < 0 ? 0 : s.tg[nextT] - s.pos;
+    return `<div class="accrow"><div class="acchead"><b>${esc(s.code)}</b><span>Position <b>${fmtN(s.pos, s.pos % 1 ? 1 : 0)}</b> of quota ${fmtN(s.Q)} · tier ${s.tier} reached · ${usd(s.accel)} so far</span></div>
+      <div class="accbar"><i style="width:${pct(s.pos)}%"></i><u style="left:${pct(s.Q)}%" title="Quota ${s.Q}"></u>${s.tg.map((x, i) => `<u class="t" style="left:${pct(x)}%" title="Tier ${i + 1} at ${x}"></u>`).join("")}</div>
+      <div class="acclbl"><span>${fmtN(s.own.length)} own adds + ${fmtN(s.helpers.length)} other adds counted${s.saves.length ? ` + ${fmtN(s.saves.reduce((q, r) => q + r.saveCreditUsed, 0), 1)} save credit` : ""}</span><span>Tiers at ${s.tg.join(" / ")} (1× / 2× / 3×)${s.Q > 0 ? (nextT < 0 ? " · top tier reached" : ` · ${fmtN(need, need % 1 ? 1 : 0)} more to tier ${nextT + 1}`) : " · no quota this quarter"}</span></div></div>`; };
+  const accel = `<section class="panel" style="margin-bottom:14px"><h2>Accelerator <span class="tf">${qNow}</span></h2><p class="note">Each unit past quota is paid its commission again: 1× in tier 1, 2× in tier 2, 3× in tier 3, capped at the highest tier your quarter has reached. Other adds at your shop (by people who aren't a BDE) lift your position until the shop hits 100% of quota.</p>
+    ${cur && cur.list.length ? cur.list.map(bar).join("") : `<div class="empty">You aren't the BDE of a shop with a quota this quarter, so there's no accelerator.</div>`}
+    ${st.length > 1 ? `<div class="tw" style="margin-top:12px"><table><thead><tr><th class="l">Quarter</th><th class="l">Shop</th><th>Quota</th><th>Position</th><th>Tier reached</th><th>Accelerator</th></tr></thead><tbody>${st.flatMap((x) => x.list.map((s) => `<tr><td class="l">${x.q}</td><td class="l">${esc(s.code)}</td><td>${fmtN(s.Q)}</td><td>${fmtN(s.pos, s.pos % 1 ? 1 : 0)}</td><td>${s.tier}</td><td ${drill(() => openDrill({ title: `Accelerator, ${x.q} ${s.code}`, sub: "Your accelerated units for the quarter.", rows: s.own, cols: COMM_COLS, sortK: "raDate", calc: [["Accelerator", usd(s.accel), ""], ["Position", fmtN(s.pos, 1), `${s.own.length} own + ${s.helpers.length} other adds + save credit`], ["Quota / tiers", `${s.Q} / ${s.tg.join(" / ")}`, "Tiers = quota × 110 / 120 / 130%, rounded down"]] }))}>${usd(s.accel)}</td></tr>`)).join("") || `<tr><td colspan="6" class="empty">No accelerator quarters yet.</td></tr>`}</tbody></table></div>` : ""}</section>`;
+  const tbl = `<section class="panel"><div class="cardhead"><div><h2>Units <span class="tf">${esc(fl)}</span></h2><p class="note" style="margin:4px 0 0">Every unit credited to you with an RA signed date ${span}. Quota position and multiplier are as of ${fmtDay(b)}.</p></div><div class="cardtools"><button type="button" class="btn" ${cDr}>Full table and CSV</button></div></div>
+    ${rows.length ? `<div class="tw"><table><thead><tr>${COMM_COLS.map((c) => `<th class="${c.l ? "l" : ""}">${esc(c.label)}</th>`).join("")}</tr></thead><tbody>${rows.slice(0, 150).map((r) => `<tr>${COMM_COLS.map((c) => `<td class="${c.l ? "l" : ""}">${c.html ? c.html(r) : c.f ? c.f(r[c.k], r) : esc(r[c.k] ?? "–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${rows.length > 150 ? `<p class="note" style="margin-top:8px">Showing the newest 150 of ${fmtN(rows.length)}. Use Full table and CSV for all of them.</p>` : ""}` : `<div class="empty">No units credited to you in this period.</div>`}</section>`;
+  const foot = `<p class="note cm-foot">How this is estimated: units are ContactPoint Rental Agreement Signed deals (Sold/Lost/Keep Unknown = add, Sold Keep = save; lost or abandoned = not paid), credited to the shop's primary BDE for the RA month on the 2026 BDE roster, then run through the BD commission plan rules (rate in effect on the RA date, quarterly accelerator at 110 / 120 / 130% of quota). Not included: adjustments and one-offs, payroll timing (late adds, true-ups), joint or split credit, and manual corrections made in the Master sheet. Bedrooms that aren't a plain number in ContactPoint are read as the leading number ("2+loft" = 2) and flagged.</p>`;
+  return head + warn + tiles + nine + accel + tbl + foot;
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.id === "cmApply") { const v = Number(document.getElementById("cmRate").value); S.previewRate = v > 0 ? v : null; render(); }
+  else if (e.target.id === "cmClear") { S.previewRate = null; render(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "cmRate") { e.preventDefault(); document.getElementById("cmApply").click(); } });
+
+/* ---------- events ---------- */
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("[data-drill]");
+  if (d && S.drills[d.dataset.drill]) { if (e.target.closest("a")) return; e.preventDefault(); S.drills[d.dataset.drill](); return; }
+  const dv = e.target.closest("[data-dv]");
+  if (dv && DR && DR.views) { const i = +dv.dataset.dv, v = DR.views[i]; Object.assign(DR, { rows: v.rows, cols: v.cols, sortK: v.sortK ?? null, dir: -1, vi: i }); drawViews(); drawDrill(); return; }
+  const cr = e.target.closest("tr.callrow");
+  if (cr && !e.target.closest("a")) { const x = cr.nextElementSibling; x.hidden = !x.hidden; cr.classList.toggle("ldsel", !x.hidden); return; }
+  const th = e.target.closest("#drTbl th");
+  if (th && DR) { const k = th.dataset.k; if (DR.sortK === k) DR.dir = -DR.dir; else { DR.sortK = k; DR.dir = 1; } drawDrill(); return; }
+  if (e.target.id === "dr") return closeDrill();
+  const t = e.target.closest("[data-tab],[data-frame]"); if (!t || !S.E) return;
+  if (t.dataset.tab) S.tab = t.dataset.tab; else { S.frame = t.dataset.frame; store.set("frame", S.frame); }
+  render();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && DR) closeDrill(); });
+document.getElementById("drClose").addEventListener("click", closeDrill);
+document.getElementById("drCsv").addEventListener("click", csvDrill);
+document.getElementById("drSearch").addEventListener("input", (e) => { if (DR) { DR.q = e.target.value; drawDrill(); } });
+const shopLabel = (s) => `${s.shop}${s.codes && s.codes.length ? " (" + s.codes.join(", ") + ")" : ""}`;
+function drawShopBtn() { const s = (S.shopList || []).find((x) => x.shop === S.shop); document.getElementById("shopBtn").textContent = s ? shopLabel(s) : "Choose a rep"; }
+function drawShopOpts() {
+  const q = document.getElementById("shopQ").value.trim().toLowerCase();
+  const list = (S.shopList || []).filter((s) => !q || [s.shop, (s.codes || []).join(" "), (s.names || []).join(" "), s.region, s.bdm, s.rvp].join(" ").toLowerCase().includes(q));
+  S.shopAct = Math.min(S.shopAct || 0, Math.max(list.length - 1, 0)); S.shopMatches = list;
+  document.getElementById("shopOpts").innerHTML = list.length ? list.map((s, i) => `<button type="button" data-shop="${esc(s.shop)}" class="${i === S.shopAct ? "act" : ""}${s.shop === S.shop ? " cur" : ""}">${esc(s.shop)} <small>${esc((s.codes || []).join(", "))}${s.region ? " · " + esc(s.region) : ""}</small></button>`).join("") : `<div class="empty" style="padding:12px">No reps match.</div>`;
+}
+function openShops(open) { const p = document.getElementById("shopPop"); p.hidden = !open; if (open) { document.getElementById("shopQ").value = ""; S.shopAct = 0; drawShopOpts(); document.getElementById("shopQ").focus(); } }
+function pickShop(code) { S.shop = code; store.set("rep", code); openShops(false); drawShopBtn(); render(); }
+document.getElementById("shopBtn").addEventListener("click", () => openShops(document.getElementById("shopPop").hidden));
+document.getElementById("shopQ").addEventListener("input", () => { S.shopAct = 0; drawShopOpts(); });
+document.getElementById("shopQ").addEventListener("keydown", (e) => {
+  const n = (S.shopMatches || []).length;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) { S.shopAct = (S.shopAct + (e.key === "ArrowDown" ? 1 : n - 1)) % n; drawShopOpts(); document.querySelector("#shopOpts .act")?.scrollIntoView({ block: "nearest" }); } }
+  else if (e.key === "Enter") { e.preventDefault(); const s = (S.shopMatches || [])[S.shopAct]; if (s) pickShop(s.shop); }
+  else if (e.key === "Escape") { openShops(false); document.getElementById("shopBtn").focus(); }
+});
+document.getElementById("shopOpts").addEventListener("click", (e) => { const b = e.target.closest("[data-shop]"); if (b) pickShop(b.dataset.shop); });
+document.addEventListener("mousedown", (e) => { if (!e.target.closest("#shopMs")) document.getElementById("shopPop").hidden = true; });
+document.getElementById("refreshBtn").addEventListener("click", () => { document.getElementById("view").innerHTML = `<div class="loading">Refreshing…</div>`; load(true); });
+S.frame = BDE.FRAMES.some((f) => f[0] === store.get("frame")) ? store.get("frame") : "mtd";
+load(false);
+setInterval(() => { if (document.visibilityState === "visible" && S.E && !DR) load(false); }, 30 * 60 * 1000);
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@
 		"publish": true
 	},
 	"dependencies": {
+		"@neondatabase/serverless": "1.2.2",
 		"@opennextjs/cloudflare": "1.21.2",
 		"@village-realty-holdings/awayday-id": "0.0.31",
 		"next": "16.5.3",
@@ -25,6 +26,7 @@
 		"@types/react-dom": "19.2.3",
 		"eslint": "9.39.2",
 		"eslint-config-next": "16.0.7",
+		"playwright": "1.66.1",
 		"tailwindcss": "4.1.17",
 		"typescript": "5.9.3",
 		"wrangler": "4.177.0"
@@ -40,6 +42,7 @@
 		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
 		"start": "next start",
 		"awayday-id:push": "awayday-id push src/lib/access.ts --if-configured",
-		"awayday-id:push:dev": "awayday-id push src/lib/access.ts --environment dev --optional --load-env .env.local"
+		"awayday-id:push:dev": "awayday-id push src/lib/access.ts --environment dev --optional --load-env .env.local",
+		"test:bde": "node bde-view/tests/page_checksum.mjs"
 	}
 }

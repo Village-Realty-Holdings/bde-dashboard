@@ -52,7 +52,7 @@ People sign in with the app's own Microsoft Entra registration, and Atlas decide
 | --- | --- |
 | `src/lib/access.ts` | The catalog. App slug `bde-dashboard` with one permission, `app:access`. Roles: `member` (`app:access`) and `admin`, the access admin (`app:access` plus `access:view`, `access:assignments:manage`, `access:roles:manage`). |
 | `src/lib/awayday-id.ts` | `createAwaydayIdApp({ access, requiredPermission: "app:access" })` |
-| `src/proxy.ts` | The gate in front of every page and API route. Signed-out pages redirect to `/sign-in`, signed-out `/api/*` calls get 401, and missing `app:access` gets 403. `/sign-in`, `/auth/start`, `/auth/callback` and sign-out stay reachable signed out; `_next/static`, `_next/image` and `favicon.ico` are excluded by the matcher. |
+| `src/proxy.ts` | The gate in front of every page and API route. Signed-out pages redirect to `/sign-in`, signed-out `/api/*` calls get 401, and missing `app:access` gets 403. `/sign-in`, `/auth/start`, `/auth/callback` and sign-out stay reachable signed out; `_next/static`, `_next/image` and `favicon.ico` are excluded by the matcher. `/api/parity` is the one public path, guarded by its own shared secret (see BDE View). |
 | `src/app/auth/start`, `src/app/auth/callback`, `src/app/api/awayday/id/sign-out` | One-line route re-exports |
 | `src/app/sign-in/page.tsx` | The sign-in page, with a link to `/auth/start` |
 | `.npmrc` | Atlas registry lines. The token is read from the environment, never written. |
@@ -92,6 +92,51 @@ In Entra, add a **Web** redirect URI per environment: `<app-origin>/auth/callbac
 
 - Without credentials: `npm run lint`, `npx tsc --noEmit`, and `npx opennextjs-cloudflare build`, then `npm run preview`. Signed out, `/` should redirect to `/sign-in`, `/api/*` should answer 401, and `/sign-in` and static assets should load.
 - With live Entra and Atlas (dev): a person with a role lands on the page they asked for; a person without a role is refused; sign-out returns to `/sign-in`, and the next page load asks to sign in again.
+
+## BDE View (phase 1: identical lift-and-shift)
+
+The BDE View moved here from the Neon Function `bdeview`. Phase 1 serves the page exactly as before; nothing on the page changes.
+
+| Path | What |
+| --- | --- |
+| `bde-view/page.html` | The whole front end, served **byte for byte** at `/` (and `/index.html`). md5 `60d569289b0544c5937c6b0d5861cd9d`. Never reformat it: `.gitattributes` (`-text`), `.prettierignore` and the ESLint ignores keep tools off it. |
+| `scripts/embed-bde-page.mjs` | Run by `next.config.ts` before every `next dev`/`build`/`typegen`. Checks the md5 and the three inline-script CSP hashes, then writes `src/generated/` (git-ignored): the page as a string, and inline script 0 (the BDE engine) as a module for the parity job. |
+| `src/app/route.ts`, `src/app/index.html/route.ts` | `GET /`: the page, with `content-type: text/html; charset=utf-8`, `cache-control: no-cache`, `x-robots-tag: noindex`, `referrer-policy: no-referrer` and a CSP using the page's script hashes. The page sends `?k=`; it is ignored. It reads `rep`, `shop` and `tab` itself. |
+| `src/app/api/data`, `src/app/api/comm` | The SQL from the Neon Function, verbatim (`src/lib/bde/sql.ts`), run in a read-only repeatable-read transaction with `@neondatabase/serverless`. The JSON text is returned unchanged. 20-minute in-memory cache; `?refresh=1` bypasses it. A database error answers 503 `{"error": "Could not reach the database (...). Try again in a minute."}`. `/api/comm` is pay data. |
+| `src/app/api/parity`, `custom-worker.ts` | The daily self-check, at 14:35 UTC (`triggers.crons` in `wrangler.jsonc`). The scheduled handler POSTs `/api/parity` with the `x-parity-secret` header. That route skips Entra sign-in (`publicPaths`) and answers 403 without the secret. It writes one row to `bde_dashboard.parity_log`, at most once per 10 minutes. |
+| `src/app/account/page.tsx` | Who is signed in, and **Sign out** (the BDE View page itself has no sign-out button). |
+
+Every other route keeps the Entra gate and requires `app:access`.
+
+Why `@neondatabase/serverless` and not Prisma:
+- The routes run raw SQL only, with no models.
+- The payload is built inside Postgres and passed through as text, so an ORM adds nothing.
+- The Neon HTTP driver runs the same read-only transaction the Neon Function used, and works on Workers without a connection pool.
+
+### Variables
+
+| Variable | Kind | Value |
+| --- | --- | --- |
+| `DATABASE_URL` | runtime secret | Neon connection string for the least-privilege `bde_view` role (`v1/sql/04_read_only_role_template.sql`, kept outside the repo) |
+| `PARITY_SECRET` | runtime secret | `openssl rand -hex 32`. Shared by the cron and `/api/parity`. |
+| `BDEVIEW_URL`, `BDEVIEW_ACCESS_KEY` | tests only | The old Neon site (its URL is in the handoff) and its access key, for the parity tests. Never runtime variables. |
+
+OpenNext copies values from `.env*` files into the build output (`.open-next/`). Build anything you deploy from a checkout without real `.env` files, as Workers Builds does, and set runtime secrets on the Worker.
+
+### Tests
+
+Run from the repo root.
+
+| Test | Command | Needs |
+| --- | --- | --- |
+| Page md5 | `npm run test:bde` | nothing |
+| Commission engine = spec example 6.12-B | `node v1/tests/commission_engine_spec_test.mjs bde-view/page.html` | the handoff package in `v1/` (local only: the fixture holds commission plan parameters) |
+| Served page is byte-identical | `node bde-view/tests/page_checksum.mjs http://localhost:3000/ --state bde-view/tests/new.auth.json` | a signed-in session |
+| APIs match the old site | `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/api_parity.mjs` | `DATABASE_URL`, `BDEVIEW_URL`, `BDEVIEW_ACCESS_KEY`, a signed-in session |
+| What users see matches the old site (105 views) | `node bde-view/tests/capture_old.mjs`, then `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/visual_parity.mjs` | as above, plus `npx playwright install chromium` |
+
+- **Signed-in session:** run `node bde-view/tests/save_auth_state.mjs` and sign in yourself in the window that opens; it saves the session to `bde-view/tests/new.auth.json`.
+- **Clean up after the parity tests:** delete `data/`, `out/` and `*.auth.json`. The captures hold deal and pay data, and the auth file holds a live session. All three are git-ignored.
 
 ## Deploying To Production
 

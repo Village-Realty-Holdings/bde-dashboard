@@ -7,6 +7,8 @@ export { access }
 const auth = createAwaydayIdApp({
   access,
   requiredPermission: "app:access",
+  // Daily parity job: no Entra session, guarded by its own shared secret (x-parity-secret).
+  publicPaths: ["/api/parity"],
 })
 
 export const {

@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
 		"build/**",
 		"next-env.d.ts",
 		"env.d.ts",
+		"src/generated/**",
+		"bde-view/page.html",
+		"v1/**",
 	]),
 ]);
 

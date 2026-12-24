@@ -201,3 +201,17 @@ dist
 ### OpenNext ###
 .open-next/
 next-env.d.ts
+
+# BDE View
+# Generated from bde-view/page.html by scripts/embed-bde-page.mjs (prebuild/predev)
+/src/generated/
+# v1 handoff package: roster data, pay spec, handoff and runbook stay local
+/v1/
+# Visual parity captures and screenshots hold deal and pay data; delete after use
+/data/
+/out/
+/bde-view/tests/data/
+/bde-view/tests/out/
+/bde-view/tests/*.auth.json
+.dev.vars*
+!.dev.vars.example
