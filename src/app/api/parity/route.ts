@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto"
 
+import { safeMessage } from "@/lib/bde/db"
 import { parity } from "@/lib/bde/parity"
 
 export const dynamic = "force-dynamic"
@@ -19,7 +20,8 @@ export async function POST(request: Request) {
 	try {
 		return Response.json(await parity())
 	} catch (error) {
-		console.error("parity", error)
-		return Response.json({ error: error instanceof Error ? error.message : String(error) }, { status: 500 })
+		const message = safeMessage(error)
+		console.error("parity", message)
+		return Response.json({ error: message }, { status: 500 })
 	}
 }

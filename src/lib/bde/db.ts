@@ -47,10 +47,19 @@ const text = async (query: string) => {
 export const getData = (force: boolean) => cached("data", force, () => text(PAYLOAD_SQL))
 export const getComm = (force: boolean) => cached("comm", force, () => text(COMM_SQL))
 
+// Error text that is safe to log and return: the Neon driver quotes the whole connection string, password
+// included, in some errors (e.g. a malformed DATABASE_URL), so connection strings are replaced.
+export function safeMessage(error: unknown) {
+	const message = error instanceof Error ? error.message : String(error)
+	return message
+		.replace(/connection string:[^)]*/gi, "connection string: [redacted]")
+		.replace(/postgres(?:ql)?:\/\/[^\s'"`]*/gi, "[connection string redacted]")
+}
+
 // The page shows `error` from this exact shape when the database is unreachable.
 export function databaseError(error: unknown) {
-	console.error(error)
-	const message = error instanceof Error ? error.message : String(error)
+	const message = safeMessage(error)
+	console.error("database error:", message)
 	return Response.json({ error: `Could not reach the database (${message}). Try again in a minute.` }, { status: 503 })
 }
 
