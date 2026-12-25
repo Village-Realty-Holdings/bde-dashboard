@@ -1,4 +1,6 @@
-// Compares the byte-identical v1 page (/legacy) with the React port (/) on the SAME server and the SAME data.
+// Compares the v1 page (fixtures/v1-page.html, byte for byte) with the React port (/) on the SAME origin and the SAME data.
+// The app no longer serves v1: the harness answers <BASE>legacy with the fixture and v1's original headers (including its
+// inline-script hash CSP), so both pages share the origin, localStorage and the API intercepts.
 // Both pages get /api/data and /api/comm answered from one captured snapshot (data/payload.json, data/comm.json),
 // so any difference comes from the port, not from data timing.
 // Run from bde-view/tests against a signed-in session or an ungated local copy that is never committed:
@@ -11,10 +13,20 @@
 // data/ and out/ hold deal and pay data: they are gitignored; delete both after the run.
 import { chromium } from "playwright";
 import sharp from "sharp";
+import { createHash } from "node:crypto";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 
 const BASE = process.env.BASE || "http://localhost:3000/";
 const payload = readFileSync("data/payload.json", "utf8"), comm = readFileSync("data/comm.json", "utf8");
+const V1 = readFileSync(new URL("fixtures/v1-page.html", import.meta.url));
+if (createHash("md5").update(V1).digest("hex") !== "60d569289b0544c5937c6b0d5861cd9d") throw new Error("fixtures/v1-page.html is not the v1 page");
+// v1's response headers (handoff section 4.2): the CSP allows exactly the page's three inline scripts.
+const V1_HEADERS = {
+	"content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-robots-tag": "noindex", "referrer-policy": "no-referrer",
+	"content-security-policy": [`script-src 'self' ${[...V1.toString("utf8").matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`).join(" ")}`, "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com", "connect-src 'self'", "img-src 'self' data:"].join("; "),
+};
+const LEGACY_PATH = new URL("legacy", BASE).pathname;
+const serveV1 = (ctx) => ctx.route((u) => u.pathname === LEGACY_PATH, (r) => r.fulfill({ status: 200, headers: V1_HEADERS, body: V1 }));
 const REPS = process.env.REPS ? process.env.REPS.split(",") : [...new Set(JSON.parse(payload).roster.map((r) => r[1]))].sort().filter((_, i, a) => i % Math.max(1, Math.floor(a.length / 5)) === 0).slice(0, 5);
 const TABS = (process.env.TABS || "month,card,todo,pipe,closing,lost,comm").split(",");
 const FRAMES = (process.env.FRAMES || "mtd,lq,ty").split(",");
@@ -75,6 +87,7 @@ async function context(browser, vp, scheme) {
 	const ctx = await browser.newContext({ viewport: VIEWPORTS[vp], deviceScaleFactor: 1, colorScheme: scheme, reducedMotion: "reduce", timezoneId: "America/Denver", acceptDownloads: true, ...(process.env.STATE ? { storageState: process.env.STATE } : {}) });
 	await ctx.route("**/api/data**", (r) => r.fulfill({ contentType: "application/json", body: payload }));
 	await ctx.route("**/api/comm**", (r) => r.fulfill({ contentType: "application/json", body: comm }));
+	await serveV1(ctx);
 	return ctx;
 }
 
@@ -194,6 +207,7 @@ async function compareInteractions(browser) {
 	await ctx.close();
 	// data error: the API answers 503 like the server does when the database is unreachable
 	const ectx = await browser.newContext({ viewport: VIEWPORTS.desktop, deviceScaleFactor: 1, reducedMotion: "reduce", timezoneId: "America/Denver", ...(process.env.STATE ? { storageState: process.env.STATE } : {}) });
+	await serveV1(ectx);
 	await ectx.route("**/api/data**", (r) => r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Database unavailable", detail: "test" }) }));
 	const E = [];
 	for (const path of ["legacy", "./"]) { const p = await ectx.newPage(); await p.goto(new URL(path, BASE).toString(), { waitUntil: "networkidle" }); await p.waitForTimeout(800); E.push(p); }

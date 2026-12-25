@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-// Root layout for BDE View only. It reproduces the <head> of v1 (bde-view/page.html) and loads none of the
+// Root layout for BDE View only. It reproduces the <head> of v1 (bde-view/tests/fixtures/v1-page.html) and loads none of the
 // app's Tailwind styles or fonts, so the page renders pixel for pixel like v1. v1's stylesheet is linked as a
 // static file (public/bde-view/v1.css) because importing it would let Next's CSS minifier rewrite its rules.
 export const metadata: Metadata = { title: "BDE View" }

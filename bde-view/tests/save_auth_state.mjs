@@ -9,7 +9,8 @@ const ctx = await browser.newContext();
 const page = await ctx.newPage();
 await page.goto(NEW_BASE);
 console.log("Sign in in the browser window. Waiting for the BDE View to load (10 minutes max)...");
-await page.waitForFunction(() => typeof S !== "undefined", null, { timeout: 600000 });
+// The BDE View (v1 or React) has loaded once the header shows the rep instead of "Loading…".
+await page.waitForFunction(() => { const m = document.getElementById("mastSub"); return m && m.textContent !== "Loading…"; }, null, { timeout: 600000 });
 await ctx.storageState({ path: out });
 await browser.close();
 console.log(`Saved the session to ${out}`);

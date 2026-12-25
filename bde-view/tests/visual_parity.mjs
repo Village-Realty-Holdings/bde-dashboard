@@ -24,7 +24,7 @@ async function snap(base, label, statePath) {
     const u = new URL(base); u.searchParams.set("rep", rep);
     await page.addInitScript((f) => { try { localStorage.setItem("bde:frame", f); localStorage.removeItem("bde:fRegion"); localStorage.removeItem("bde:fShop"); } catch {} }, frame);
     await page.goto(u.toString(), { waitUntil: "networkidle" });
-    await page.waitForFunction(() => typeof S !== "undefined" && S.E, null, { timeout: 30000 });
+    await page.waitForFunction(() => { const m = document.getElementById("mastSub"); return m && m.textContent !== "Loading…"; }, null, { timeout: 30000 });
     for (const tab of TABS) {
       await page.click(`[data-tab="${tab}"]`); await page.waitForTimeout(tab === "comm" ? 1500 : 300);
       out[`${rep}|${frame}|${tab}`] = await page.evaluate(() => document.querySelector("header").innerText + "\n" + document.getElementById("view").innerText);

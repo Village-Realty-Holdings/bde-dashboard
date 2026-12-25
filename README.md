@@ -95,7 +95,7 @@ In Entra, add a **Web** redirect URI per environment: `<app-origin>/auth/callbac
 
 ## BDE View
 
-The BDE View moved here from the Neon Function `bdeview`. The page is now React components, ported line for line from the v1 page so it looks and behaves exactly the same. The v1 page itself is still served, unchanged, at `/legacy` for side-by-side review.
+The BDE View moved here from the Neon Function `bdeview`. The page is now React components, ported line for line from the v1 page so it looks and behaves exactly the same. The v1 page is kept only as a test fixture; the app no longer serves it.
 
 | Path | What |
 | --- | --- |
@@ -104,7 +104,7 @@ The BDE View moved here from the Neon Function `bdeview`. The page is now React 
 | `src/components/bde/` | The page. `app.tsx` is the shell: filters, rep picker, time frames, tabs, drill dialog and data loading. `views/*.tsx` holds the seven tabs. `lib.tsx` has the shared formatters, drills and charts, and `store.ts` holds v1's `S` state, `render()` and the `bde:*` localStorage keys. Markup, class names, ids and `data-*` attributes are v1's. |
 | `src/lib/bde/engine.ts`, `commission.ts` | TypeScript ports of v1's `window.BDE` and `window.COMM`, shared by the page and `/api/parity`. |
 | `src/proxy.ts`, `src/lib/bde/csp.ts` | The Entra gate, plus, for `/`, a per-request nonce CSP: `script-src 'self' 'nonce-…'`. Otherwise the CSP has the same sources as v1: Google Fonts for styles and fonts, `connect-src 'self'`, `img-src 'self' data:`, plus `object-src 'none'` and `base-uri 'none'`. It also sets v1's `x-robots-tag: noindex` and `referrer-policy: no-referrer`. Development adds `'unsafe-eval'` and `font-src 'self'` for Next's error overlay. |
-| `bde-view/page.html`, `src/app/legacy/route.ts` | **Legacy, for review only.** The v1 page, served **byte for byte** at `/legacy` (md5 `60d569289b0544c5937c6b0d5861cd9d`), with its original hash-based CSP. Never reformat it: `.gitattributes` (`-text`), `.prettierignore` and the ESLint ignores keep tools off it. `scripts/embed-bde-page.mjs` (run by `next.config.ts`) checks the md5 and script hashes and embeds it into `src/generated/`. Remove all of these once the React page is signed off. |
+| `bde-view/tests/fixtures/v1-page.html` | **Test reference only, not deployed.** The v1 page byte for byte (md5 `60d569289b0544c5937c6b0d5861cd9d`). `engine_equivalence.mjs`, `react_parity.mjs` and the commission spec test compare against it. Never reformat it: `.gitattributes` (`-text`), `.prettierignore` and the ESLint ignores keep tools off it. |
 | `src/app/api/data`, `src/app/api/comm` | The SQL from the Neon Function, verbatim (`src/lib/bde/sql.ts`), run in a read-only repeatable-read transaction with `@neondatabase/serverless`. The JSON text is returned unchanged. 20-minute in-memory cache; `?refresh=1` bypasses it. A database error answers 503 `{"error": "Could not reach the database (...). Try again in a minute."}`. `/api/comm` is pay data. The page sends `?k=`; it is ignored. |
 | `src/app/api/parity`, `custom-worker.ts` | The daily self-check, at 14:35 UTC (`triggers.crons` in `wrangler.jsonc`). The scheduled handler POSTs `/api/parity` with the `x-parity-secret` header. That route skips Entra sign-in (`publicPaths`) and answers 403 without the secret. It writes one row to `bde_dashboard.parity_log`, at most once per 10 minutes. |
 | `src/app/(app)/account/page.tsx` | Who is signed in, and **Sign out** (the BDE View page itself has no sign-out button, as in v1). |
@@ -133,11 +133,10 @@ Run from the repo root.
 
 | Test | Command | Needs |
 | --- | --- | --- |
-| Page md5 | `npm run test:bde` | nothing |
+| v1 reference page md5 | `npm run test:bde` | nothing |
 | TS engines = v1 page engines (every function, deep-compared) | `node bde-view/tests/engine_equivalence.mjs` | a captured `bde-view/tests/data/payload.json` and `comm.json` |
-| Commission engine = spec example 6.12-B | `node v1/tests/commission_engine_spec_test.mjs bde-view/page.html`, and `node v1/tests/commission_engine_spec_test_ts.mjs` for the TS port | the handoff package in `v1/` (local only: the fixture holds commission plan parameters) |
-| React page = legacy page: DOM, text, pixels, drill dialogs, CSV bytes and shell interactions | `cd bde-view/tests && BASE=http://localhost:3000/ STATE=new.auth.json node react_parity.mjs` (options: `REPS`, `FRAMES`, `TABS`, `QUICK=1`) | captured `data/payload.json` and `comm.json` (both pages are served from them), a signed-in session, `npx playwright install chromium` |
-| Served legacy page is byte-identical | `node bde-view/tests/page_checksum.mjs http://localhost:3000/legacy --state bde-view/tests/new.auth.json` | a signed-in session |
+| Commission engine = spec example 6.12-B | `node v1/tests/commission_engine_spec_test.mjs bde-view/tests/fixtures/v1-page.html`, and `node v1/tests/commission_engine_spec_test_ts.mjs` for the TS port | the handoff package in `v1/` (local only: the fixture holds commission plan parameters) |
+| React page = v1 page: DOM, text, pixels, drill dialogs, CSV bytes and shell interactions (the harness serves the v1 fixture at `<BASE>legacy` itself) | `cd bde-view/tests && BASE=http://localhost:3000/ STATE=new.auth.json node react_parity.mjs` (options: `REPS`, `FRAMES`, `TABS`, `QUICK=1`) | captured `data/payload.json` and `comm.json` (both pages are served from them), a signed-in session, `npx playwright install chromium` |
 | APIs match the old site | `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/api_parity.mjs` | `DATABASE_URL`, `BDEVIEW_ACCESS_KEY`, a signed-in session |
 | What users see matches the old site (105 views) | `node bde-view/tests/capture_old.mjs`, then `NEW=http://localhost:3000/ NEW_STATE=bde-view/tests/new.auth.json node bde-view/tests/visual_parity.mjs` | as above, plus `npx playwright install chromium` |
 

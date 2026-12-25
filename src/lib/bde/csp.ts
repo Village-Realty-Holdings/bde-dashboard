@@ -1,4 +1,4 @@
-// CSP for the React BDE View page (/). Same sources as v1 (bde-view/page.html, handoff section 4.2), but scripts
+// CSP for the React BDE View page (/). Same sources as v1 (bde-view/tests/fixtures/v1-page.html, handoff section 4.2), but scripts
 // are allowed by a per-request nonce instead of v1's inline-script hashes, which Next's scripts can't match.
 // style-src keeps 'unsafe-inline' (v1 uses inline style attributes); adding a nonce there would disable it.
 export function bdePageCsp(nonce: string, dev = process.env.NODE_ENV === "development") {

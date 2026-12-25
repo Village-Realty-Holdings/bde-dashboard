@@ -1,6 +1,6 @@
 /* BDE View calculation engine. Pure functions, no DOM.
    Every rule follows DATA-AND-METRICS-GUIDE V2 (BD Dashboard, 1 Dec 2026). Section numbers in comments.
-   TypeScript port of inline script 0 of bde-view/page.html (window.BDE): same functions, same order, same
+   TypeScript port of inline script 0 of bde-view/tests/fixtures/v1-page.html (window.BDE): same functions, same order, same
    floating-point evaluation order. bde-view/tests/engine_equivalence.mjs checks it against the page. Only
    erasable TypeScript syntax is used so Node can run this file directly. */
 

@@ -7,7 +7,7 @@ import { BDE } from "@/lib/bde/engine"
 
 import { KEY, S, update, useBde, type Row } from "./store"
 
-// Shared helpers for the BDE View views, ported line for line from the v1 page (bde-view/page.html, script 2).
+// Shared helpers for the BDE View views, ported line for line from the v1 page (bde-view/tests/fixtures/v1-page.html, script 2).
 // v1 built HTML strings; here the same helpers return React elements. Column formatters (col().f) still return the
 // v1 strings, because the drill dialog's CSV export uses them and must stay byte-identical.
 export const { fmtN, fmtP, fmtMin, fmtMoney, fmtDay, health, SGL } = BDE as any

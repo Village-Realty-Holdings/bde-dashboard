@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react"
 
 import { BDE } from "@/lib/bde/engine"
 
-// Client state for BDE View, ported from the v1 page (bde-view/page.html, script 2). The v1 code keeps one mutable
+// Client state for BDE View, ported from the v1 page (bde-view/tests/fixtures/v1-page.html, script 2). The v1 code keeps one mutable
 // object S and redraws from it; the React port keeps the same object so every rule stays line for line.
 // render() is v1's render(): it remounts the current view (v1 replaced #view's innerHTML). update() is a lighter redraw
 // for the parts v1 patched in place (deals table, drill dialog, rep picker, data-table toggles).

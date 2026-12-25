@@ -3,7 +3,7 @@ import { BDE } from "./engine"
 import { PARITY_SQL } from "./sql"
 
 // Ported from parity() in the Neon Function (v1 source/index.mjs). Runs the BDE engine (./engine, the typed port
-// of inline script 0 of bde-view/page.html, checked by bde-view/tests/engine_equivalence.mjs) on a fresh payload and
+// of inline script 0 of bde-view/tests/fixtures/v1-page.html, checked by bde-view/tests/engine_equivalence.mjs) on a fresh payload and
 // compares it with the BD Dashboard's saved pace (bd_dashboard.pace_snapshot) and with independent SQL for YTD
 // signups, opportunities, time to sale and response time. Writes one row to bde_dashboard.parity_log.
 

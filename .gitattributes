@@ -1,2 +1,2 @@
-bde-view/page.html -text
+bde-view/tests/fixtures/v1-page.html -text
 public/bde-view/v1.css -text

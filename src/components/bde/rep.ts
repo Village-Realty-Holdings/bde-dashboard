@@ -6,7 +6,7 @@ import type { Row } from "./store"
 /* ---------- rep view: every number is one rep's (2026 BDE roster) ----------
    A deal belongs to the shop's primary BDE for the month it was signed; open deals belong to today's
    primary BDE; everything else to the month it was created. Budget follows the same roster months.
-   Ported line for line from the v1 page (bde-view/page.html, script 2). */
+   Ported line for line from the v1 page (bde-view/tests/fixtures/v1-page.html, script 2). */
 export const ymIdx = (ym: any) => +String(ym).slice(0, 4) * 12 + (+String(ym).slice(5, 7) - 1)
 export const dayYm = (n: number) => { const [y, m] = BDE.ymd(n); return y * 12 + m }
 export function rosterIdx(raw: Row) {

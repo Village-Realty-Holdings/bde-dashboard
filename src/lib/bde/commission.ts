@@ -2,7 +2,7 @@
    computePlan is a direct port of Appendix A of the BD Commissions & Accelerator spec
    (same operation order, first-match lookups, quirks kept). Units come from ContactPoint;
    each unit is credited to the shop's primary BDE for its RA month (2026 BDE roster).
-   TypeScript port of inline script 1 of bde-view/page.html (window.COMM); bde-view/tests/engine_equivalence.mjs
+   TypeScript port of inline script 1 of bde-view/tests/fixtures/v1-page.html (window.COMM); bde-view/tests/engine_equivalence.mjs
    checks it against the page. Only erasable TypeScript syntax is used so Node can run this file directly. */
 
 /** A signed unit fed to computePlan. Extra fields are copied onto the plan row untouched. */

@@ -16,7 +16,7 @@ import { viewMonth } from "./views/month"
 import { viewPipe } from "./views/pipe"
 import { viewTodo } from "./views/todo"
 
-// BDE View, ported from the v1 page (bde-view/page.html). The markup, class names and ids are v1's, so the v1
+// BDE View, ported from the v1 page (bde-view/tests/fixtures/v1-page.html). The markup, class names and ids are v1's, so the v1
 // stylesheet applies unchanged; data, events and rules follow v1's script line for line.
 
 function buildRep() {

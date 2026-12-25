@@ -1,5 +1,5 @@
 // Equivalence test: the TypeScript engine ports (src/lib/bde/engine.ts, commission.ts) against the engines inlined in
-// bde-view/page.html (inline scripts 0 and 1), run on a captured /api/data payload and /api/comm response.
+// bde-view/tests/fixtures/v1-page.html (inline scripts 0 and 1), run on a captured /api/data payload and /api/comm response.
 // Every engine function is called with the same arguments on both sides and the results are deep-compared
 // (key order, Map/Set contents, NaN, ±Infinity, -0 and undefined all count). The test holds no data: it prints only
 // counts, PASS/FAIL and, for a failure, the function, an argument description and the first differing path.
@@ -20,13 +20,13 @@ const { BDE: TBDE } = await import("../../src/lib/bde/engine.ts");
 const { COMM: TCOMM } = await import("../../src/lib/bde/commission.ts");
 
 // Legacy engines: inline scripts 0 and 1 of the page, run exactly as the browser would.
-const html = readFileSync(new URL("bde-view/page.html", root), "utf8");
+const html = readFileSync(new URL("bde-view/tests/fixtures/v1-page.html", root), "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 const G = {};
 new Function("window", "globalThis", scripts[0])(G, G);
 new Function("window", "globalThis", scripts[1])(G, G);
 const L = { BDE: G.BDE, COMM: G.COMM }, T = { BDE: TBDE, COMM: TCOMM };
-if (!L.BDE || !L.COMM) throw new Error("legacy engines not found in bde-view/page.html");
+if (!L.BDE || !L.COMM) throw new Error("legacy engines not found in bde-view/tests/fixtures/v1-page.html");
 
 const raw = JSON.parse(readFileSync(payloadPath, "utf8"));
 const comm = existsSync(commPath) ? JSON.parse(readFileSync(commPath, "utf8")) : null;
