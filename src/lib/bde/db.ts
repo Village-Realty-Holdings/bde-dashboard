@@ -1,4 +1,5 @@
-import { neon } from "@neondatabase/serverless"
+import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { Client } from "pg"
 
 import { COMM_SQL, PAYLOAD_SQL } from "./sql"
 
@@ -6,18 +7,36 @@ import { COMM_SQL, PAYLOAD_SQL } from "./sql"
 // same read-only repeatable-read transaction the Neon HTTP endpoint ran with Neon-Batch-Read-Only.
 const DATA_TTL = 20 * 60 * 1000
 
-function database() {
-	const url = process.env.DATABASE_URL
-	if (!url) throw new Error("DATABASE_URL is not set")
-	return neon(url, { arrayMode: true, fullResults: false })
+// Through the HYPERDRIVE binding (wrangler.jsonc). In next dev and local previews the binding connects
+// straight to CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE (next.config.ts sets it from DATABASE_URL).
+async function connect() {
+	const { env } = await getCloudflareContext({ async: true })
+	const connectionString = env.HYPERDRIVE?.connectionString
+	if (!connectionString) throw new Error("the HYPERDRIVE binding is not configured")
+	// A client per call, never a pool shared across requests: Workers can't reuse a socket between requests,
+	// and Hyperdrive does the pooling.
+	const client = new Client({ connectionString })
+	await client.connect()
+	return client
 }
 
 // One statement, returning its rows as arrays. readOnly runs it as a read-only transaction.
 export async function sql(query: string, params: unknown[] = [], { readOnly = false } = {}): Promise<unknown[][]> {
-	const db = database()
-	if (!readOnly) return (await db.query(query, params)) as unknown[][]
-	const [rows] = await db.transaction([db.query(query, params)], { readOnly: true, isolationLevel: "RepeatableRead" })
-	return rows as unknown[][]
+	const client = await connect()
+	try {
+		if (!readOnly) return (await client.query({ text: query, values: params, rowMode: "array" })).rows
+		await client.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
+		try {
+			const { rows } = await client.query({ text: query, values: params, rowMode: "array" })
+			await client.query("COMMIT")
+			return rows
+		} catch (error) {
+			await client.query("ROLLBACK").catch(() => {})
+			throw error
+		}
+	} finally {
+		await client.end().catch(() => {})
+	}
 }
 
 type Entry = { val?: string; at?: number; inflight?: Promise<string> | null }
@@ -47,8 +66,8 @@ const text = async (query: string) => {
 export const getData = (force: boolean) => cached("data", force, () => text(PAYLOAD_SQL))
 export const getComm = (force: boolean) => cached("comm", force, () => text(COMM_SQL))
 
-// Error text that is safe to log and return: the Neon driver quotes the whole connection string, password
-// included, in some errors (e.g. a malformed DATABASE_URL), so connection strings are replaced.
+// Error text that is safe to log and return: database drivers can quote the whole connection string, password
+// included, in some errors (e.g. a malformed one), so connection strings are replaced.
 export function safeMessage(error: unknown) {
 	const message = error instanceof Error ? error.message : String(error)
 	return message

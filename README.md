@@ -70,13 +70,18 @@ npm install @village-realty-holdings/awayday-id@0.0.31
 
 Copy `.env.example` to `.env.local` for `next dev`, or to `.dev.vars` for `npm run preview` (workerd). Both are git-ignored. Never commit real values.
 
+On the deployed Worker:
+- **Committed in `wrangler.jsonc`:** the `ENTRA_*` IDs (`vars`) and the `HYPERDRIVE` database binding. A deploy overwrites dashboard edits to these.
+- **Set by hand as Worker secrets** (`wrangler secret put` or the dashboard): `ATLAS_API_KEY`, `AWAYDAY_ID_SESSION_SECRET`, `ENTRA_CLIENT_SECRET`, `PARITY_SECRET`. Add `APP_ORIGIN` (and `AWAYDAY_ID_ENVIRONMENT` outside production) to `vars` in `wrangler.jsonc` once known, or as secrets: a deploy removes plain-text variables added in the dashboard, while secrets persist.
+- **Workers Builds build variable only:** `AWAYDAY_PACKAGES_TOKEN`. Never a Worker variable or secret, and never in `wrangler.jsonc`.
+
 | Variable | Kind | Value |
 | --- | --- | --- |
 | `ATLAS_API_KEY` | runtime secret | Atlas API key for the environment (dev keys start `atk_dev_`) |
 | `AWAYDAY_ID_SESSION_SECRET` | runtime secret | `openssl rand -hex 32`, a different one per environment. Required in staging and production. Never derive it from the API key. |
 | `AWAYDAY_ID_ENVIRONMENT` | runtime | `next dev` is always `dev`. Set `dev` for local `npm run preview` and `staging` on staging; leave it unset in production. |
 | `APP_ORIGIN` | runtime | `https://…` public origin, no path. Required outside `dev`. |
-| `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID` | runtime | From the single-tenant Entra app registration |
+| `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID` | Worker `vars` in `wrangler.jsonc` (committed; not secrets) | From the single-tenant Entra app registration. `next dev` reads them from `.env`/`.env.local`; under `npm run preview`, `.dev.vars` overrides the committed values. |
 | `ENTRA_CLIENT_SECRET` | runtime secret | Entra client secret |
 
 In Entra, add a **Web** redirect URI per environment: `<app-origin>/auth/callback`, plus `http://localhost:3000/auth/callback` for `next dev` (and `http://localhost:8787/auth/callback` to sign in under `npm run preview`). Request only `openid profile email`.
@@ -105,22 +110,26 @@ The BDE View moved here from the Neon Function `bdeview`. The page is now React 
 | `src/lib/bde/engine.ts`, `commission.ts` | TypeScript ports of v1's `window.BDE` and `window.COMM`, shared by the page and `/api/parity`. |
 | `src/proxy.ts`, `src/lib/bde/csp.ts` | The Entra gate, plus, for `/`, a per-request nonce CSP: `script-src 'self' 'nonce-…'`. Otherwise the CSP has the same sources as v1: Google Fonts for styles and fonts, `connect-src 'self'`, `img-src 'self' data:`, plus `object-src 'none'` and `base-uri 'none'`. It also sets v1's `x-robots-tag: noindex` and `referrer-policy: no-referrer`. Development adds `'unsafe-eval'` and `font-src 'self'` for Next's error overlay. |
 | `bde-view/tests/fixtures/v1-page.html` | **Test reference only, not deployed.** The v1 page byte for byte (md5 `60d569289b0544c5937c6b0d5861cd9d`). `engine_equivalence.mjs`, `react_parity.mjs` and the commission spec test compare against it. Never reformat it: `.gitattributes` (`-text`), `.prettierignore` and the ESLint ignores keep tools off it. |
-| `src/app/api/data`, `src/app/api/comm` | The SQL from the Neon Function, verbatim (`src/lib/bde/sql.ts`), run in a read-only repeatable-read transaction with `@neondatabase/serverless`. The JSON text is returned unchanged. 20-minute in-memory cache; `?refresh=1` bypasses it. A database error answers 503 `{"error": "Could not reach the database (...). Try again in a minute."}`. `/api/comm` is pay data. The page sends `?k=`; it is ignored. |
+| `src/app/api/data`, `src/app/api/comm` | The SQL from the Neon Function, verbatim (`src/lib/bde/sql.ts`), run in a read-only repeatable-read transaction with `pg` through the `HYPERDRIVE` binding (`wrangler.jsonc`), one client per call. The JSON text is returned unchanged. 20-minute in-memory cache; `?refresh=1` bypasses it. A database error answers 503 `{"error": "Could not reach the database (...). Try again in a minute."}`. `/api/comm` is pay data. The page sends `?k=`; it is ignored. |
 | `src/app/api/parity`, `custom-worker.ts` | The daily self-check, at 14:35 UTC (`triggers.crons` in `wrangler.jsonc`). The scheduled handler POSTs `/api/parity` with the `x-parity-secret` header. That route skips Entra sign-in (`publicPaths`) and answers 403 without the secret. It writes one row to `bde_dashboard.parity_log`, at most once per 10 minutes. |
 | `src/app/(app)/account/page.tsx` | Who is signed in, and **Sign out** (the BDE View page itself has no sign-out button, as in v1). |
 
 Every other route keeps the Entra gate and requires `app:access`.
 
-Why `@neondatabase/serverless` and not Prisma:
+Database access goes through Cloudflare Hyperdrive (`HYPERDRIVE` binding, config `f0a947db9f9b4724bdb229b69e88c80c`) with `pg`, the driver Cloudflare recommends for Hyperdrive. Why not Prisma:
 - The routes run raw SQL only, with no models.
 - The payload is built inside Postgres and passed through as text, so an ORM adds nothing.
-- The Neon HTTP driver runs the same read-only transaction the Neon Function used, and works on Workers without a connection pool.
+
+Hyperdrive query caching is disabled on that config, so the routes' 20-minute cache and `?refresh=1` are the only freshness control. (The payload and commission queries also call `now()`, which Hyperdrive never caches.) Keep it that way: a cached Hyperdrive config could serve `?refresh=1` a stale result.
+
+Locally (`next dev`, `opennextjs-cloudflare preview`) the binding connects straight to the database instead of through Hyperdrive. `next.config.ts` sets `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` from `DATABASE_URL` in `.env`; for a preview, export that variable yourself.
 
 ### Variables
 
 | Variable | Kind | Value |
 | --- | --- | --- |
-| `DATABASE_URL` | runtime secret | Neon connection string for the least-privilege `bde_view` role (`v1/sql/04_read_only_role_template.sql`, kept outside the repo) |
+| `HYPERDRIVE` | binding (`wrangler.jsonc`) | The production database connection. Its credentials live in the Hyperdrive config, not in a Worker secret. It should use the least-privilege `bde_view` role (`v1/sql/04_read_only_role_template.sql`, kept outside the repo), with write access only to `parity_log`. |
+| `DATABASE_URL` | local dev and tests only | Connection string for `next dev`, local previews and the tests. Not a Worker secret. |
 | `PARITY_SECRET` | runtime secret | `openssl rand -hex 32`. Shared by the cron and `/api/parity`. |
 | `BDEVIEW_ACCESS_KEY` | tests only | The old Neon site's access key, for the parity tests. Never a runtime variable. |
 | `BDEVIEW_URL` | tests only, optional | The old Neon site. Defaults to `https://br-morning-union-b5yznxmz-bdeview.compute.c-7.us-east-2.aws.neon.tech/`. |

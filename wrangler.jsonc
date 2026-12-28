@@ -16,6 +16,19 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	// Public Entra app registration IDs (not secrets). Secrets are set on the Worker by hand; see README.
+	"vars": {
+		"ENTRA_CLIENT_ID": "bb95ae5b-56a3-488d-a7c6-51cd71513562",
+		"ENTRA_TENANT_ID": "34b336e5-1f8c-4a90-ab9d-819749be6b27"
+	},
+	// BDE View database (Neon). Local dev/preview connect directly instead: set
+	// CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE (next.config.ts derives it from DATABASE_URL).
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "f0a947db9f9b4724bdb229b69e88c80c"
+		}
+	],
 	// Daily BDE View parity check (custom-worker.ts scheduled handler -> POST /api/parity)
 	"triggers": {
 		"crons": ["35 14 * * *"]
