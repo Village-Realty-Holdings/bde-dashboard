@@ -16,8 +16,10 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
-	// Public Entra app registration IDs (not secrets). Secrets are set on the Worker by hand; see README.
+	// Non-secret Worker settings. Secrets are set on the Worker by hand; see README.
 	"vars": {
+		"APP_ORIGIN": "https://bde-dashboard.tech-dd8.workers.dev",
+		"AWAYDAY_ID_ENVIRONMENT": "dev",
 		"ENTRA_CLIENT_ID": "bb95ae5b-56a3-488d-a7c6-51cd71513562",
 		"ENTRA_TENANT_ID": "34b336e5-1f8c-4a90-ab9d-819749be6b27"
 	},

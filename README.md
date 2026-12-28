@@ -71,20 +71,20 @@ npm install @village-realty-holdings/awayday-id@0.0.31
 Copy `.env.example` to `.env.local` for `next dev`, or to `.dev.vars` for `npm run preview` (workerd). Both are git-ignored. Never commit real values.
 
 On the deployed Worker:
-- **Committed in `wrangler.jsonc`:** the `ENTRA_*` IDs (`vars`) and the `HYPERDRIVE` database binding. A deploy overwrites dashboard edits to these.
-- **Set by hand as Worker secrets** (`wrangler secret put` or the dashboard): `ATLAS_API_KEY`, `AWAYDAY_ID_SESSION_SECRET`, `ENTRA_CLIENT_SECRET`, `PARITY_SECRET`. Add `APP_ORIGIN` (and `AWAYDAY_ID_ENVIRONMENT` outside production) to `vars` in `wrangler.jsonc` once known, or as secrets: a deploy removes plain-text variables added in the dashboard, while secrets persist.
+- **Committed in `wrangler.jsonc`:** `APP_ORIGIN`, `AWAYDAY_ID_ENVIRONMENT` and the `ENTRA_*` IDs (`vars`), and the `HYPERDRIVE` database binding. A deploy overwrites dashboard edits to these, and removes any other plain-text variables added in the dashboard (secrets persist).
+- **Set by hand as Worker secrets** (`wrangler secret put` or the dashboard): `ATLAS_API_KEY`, `AWAYDAY_ID_SESSION_SECRET`, `ENTRA_CLIENT_SECRET`, `PARITY_SECRET`.
 - **Workers Builds build variable only:** `AWAYDAY_PACKAGES_TOKEN`. Never a Worker variable or secret, and never in `wrangler.jsonc`.
 
 | Variable | Kind | Value |
 | --- | --- | --- |
 | `ATLAS_API_KEY` | runtime secret | Atlas API key for the environment (dev keys start `atk_dev_`) |
-| `AWAYDAY_ID_SESSION_SECRET` | runtime secret | `openssl rand -hex 32`, a different one per environment. Required in staging and production. Never derive it from the API key. |
-| `AWAYDAY_ID_ENVIRONMENT` | runtime | `next dev` is always `dev`. Set `dev` for local `npm run preview` and `staging` on staging; leave it unset in production. |
-| `APP_ORIGIN` | runtime | `https://…` public origin, no path. Required outside `dev`. |
+| `AWAYDAY_ID_SESSION_SECRET` | runtime secret | `openssl rand -hex 32`, a different one per environment. Required in staging and production. In `dev` sign-in works without it, but sessions are then signed with keys derived from `ATLAS_API_KEY`, so anyone holding that key could forge one: set it on the deployed Worker anyway. Never derive it from the API key. |
+| `AWAYDAY_ID_ENVIRONMENT` | Worker `vars` (committed): `dev` | The Atlas environment, matching the `atk_dev_` key. `next dev` is always `dev`. Use `staging` on staging; remove it (or set `production`) in production. |
+| `APP_ORIGIN` | Worker `vars` (committed): `https://bde-dashboard.tech-dd8.workers.dev` | Public origin, no path; Entra redirects to `<APP_ORIGIN>/auth/callback`. Required outside `dev`. `next dev` doesn't see Worker vars: leave it empty in `.env` to use the request's origin (`http://localhost:3000`). For `npm run preview`, set `APP_ORIGIN=http://localhost:8787` in `.dev.vars`, or the sign-in redirect goes to the deployed Worker. |
 | `ENTRA_TENANT_ID`, `ENTRA_CLIENT_ID` | Worker `vars` in `wrangler.jsonc` (committed; not secrets) | From the single-tenant Entra app registration. `next dev` reads them from `.env`/`.env.local`; under `npm run preview`, `.dev.vars` overrides the committed values. |
 | `ENTRA_CLIENT_SECRET` | runtime secret | Entra client secret |
 
-In Entra, add a **Web** redirect URI per environment: `<app-origin>/auth/callback`, plus `http://localhost:3000/auth/callback` for `next dev` (and `http://localhost:8787/auth/callback` to sign in under `npm run preview`). Request only `openid profile email`.
+In Entra, add a **Web** redirect URI per environment: `<app-origin>/auth/callback` (deployed: `https://bde-dashboard.tech-dd8.workers.dev/auth/callback`), plus `http://localhost:3000/auth/callback` for `next dev` (and `http://localhost:8787/auth/callback` to sign in under `npm run preview`). Request only `openid profile email`.
 
 ### First dev sign-in
 
