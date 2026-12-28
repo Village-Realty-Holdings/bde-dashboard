@@ -23,12 +23,15 @@
 		"ENTRA_CLIENT_ID": "bb95ae5b-56a3-488d-a7c6-51cd71513562",
 		"ENTRA_TENANT_ID": "34b336e5-1f8c-4a90-ab9d-819749be6b27"
 	},
-	// BDE View database (Neon). Local dev/preview connect directly instead: set
-	// CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE (next.config.ts derives it from DATABASE_URL).
+	// BDE View database (Neon). localConnectionString is a placeholder that is never connected to: Wrangler's
+	// platform proxy (opennextjs-cloudflare deploy, next build) refuses to start without one. next dev overrides it
+	// with CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE (next.config.ts derives it from DATABASE_URL);
+	// export that variable for local previews too.
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "f0a947db9f9b4724bdb229b69e88c80c"
+			"id": "f0a947db9f9b4724bdb229b69e88c80c",
+			"localConnectionString": "postgres://unused:unused@127.0.0.1:1/unused"
 		}
 	],
 	// Daily BDE View parity check (custom-worker.ts scheduled handler -> POST /api/parity)
